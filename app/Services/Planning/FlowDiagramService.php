@@ -183,6 +183,19 @@ class FlowDiagramService
                 'audience' => 'Dirección · Planificación · TI',
                 'status' => 'nuevo',
             ],
+            'asistencia-control-personal' => [
+                'title' => 'Módulo de Asistencia · Control de Personal',
+                'description' => 'Presentación técnica del módulo reimplementado en cfla: autorización con is_attendance, importación CSV verificable, horarios jerárquicos, formatos y PDF matricial, gestión de personal y reglas de permisos y observaciones.',
+                'badge' => 'Asistencia · CFLA 2026',
+                'order' => 7,
+                'accent' => 'emerald',
+                'tags' => ['Asistencia', 'Personal', 'CSV', 'Horarios', 'PDF'],
+                'label' => 'Abrir la presentación del módulo de Asistencia y Control de Personal',
+                'category' => 'Asistencia',
+                'duration' => '6 min',
+                'audience' => 'Administración · Dirección · TI',
+                'status' => 'nuevo',
+            ],
         ];
 
         $fallback = [

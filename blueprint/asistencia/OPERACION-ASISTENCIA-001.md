@@ -67,6 +67,21 @@ Reglas aplicadas en los tres formatos:
 
 ## 6. Horarios
 
+Los horarios del select (`Horarios` en `/report` y `/schedules`) se insertan mediante la migración de datos:
+
+```
+database/migrations/2026_12_01_000001_seed_assit_schedules_from_legacy.php
+```
+
+- Incluye los 18 horarios de `s2526` con sus IDs originales (1–18), necesarios porque los roles de `s2627` ya los referencian.
+- Datos incrustados: no depende de que la conexión `s2526` esté disponible en el despliegue.
+- `upsert` por ID: es idempotente y no elimina registros. Solo toca `assit_schedules`.
+- No se importaron semanas, días ni cargos.
+- El select muestra únicamente los 11 horarios con `status='true'`.
+
+Como alternativa manual existe el comando `php8.2 artisan attendance:import-schedules-from-legacy --dry-run` (y sin `--dry-run` para ejecutarlo), que lee desde la conexión `s2526`.
+
+
 - Jerarquía: horario → semana → día → turno → hora.
 - La baja de un horario es lógica (`status='false'`), no física, para conservar el histórico.
 - La asignación se hace sobre un rol con `status_schedule=true`, `group='imployeds'` y vigencia activa (`finicial`/`ffinal`).
@@ -92,7 +107,18 @@ Los cambios de privilegio `is_attendance` se auditan en la bitácora con severid
 - Para revertir el módulo se revierte el código por git. La columna `is_attendance` y la tabla `attendance_marks` solo se retirarían mediante migraciones reversas explícitas y confirmadas.
 - **Nunca** `migrate:fresh`, `db:wipe`, `TRUNCATE` ni `migrate:rollback` masivo sobre `s2627`.
 
-## 9. Permisos y observaciones (Fase 5)
+## 9. Gestión del personal
+
+En `/admon/attendance/personnel` hay una interfaz exclusiva del módulo con tres pestañas:
+
+- **Trabajadores:** el listado **excluye a los administradores** (`is_admin=1`) y solo muestra empleados con `work_id`. El formulario tiene los campos mínimos: `username`, `work_id`, `card_id`, `ident`, `number_id`, `worker_order` e `is_active`. La contraseña no se pide: se genera automáticamente al crear y puede restablecerse desde el panel general de usuarios. Los campos de perfil se gestionan en el panel general.
+- **Perfil de empleado:** casillas para `is_profesor`, `is_inicial`, `is_inicial_manager`, `is_coordinacion`, `is_leadership`, `is_director` e `is_attendance`. **Solo un administrador puede modificarlas**; un usuario con `is_attendance` no puede cambiar sus propios flags globales. El cambio de `is_attendance` queda en la bitácora. La desactivación de usuarios es lógica (`is_active='disable'`).
+- **Roles laborales:** edición de roles con `group='imployeds'` o `status_schedule=true`: área, rol, cargo, horario, vigencia y estado. No se eliminan roles.
+- **Cargos:** alta, edición y desactivación lógica (`status='false'`). No se eliminan cargos.
+
+Todas las acciones están protegidas por la Gate `manage-attendance`. Cada pestaña usa el componente de paginación estándar del proyecto: selector de 10/15/30/50/100 filas, conteo "X–Y de Z" y navegación con páginas numeradas. Al cambiar la búsqueda, la pestaña o el tamaño de página se vuelve a la página 1 de las tres tablas.
+
+## 10. Permisos y observaciones (Fase 5)
 
 - Pueden registrarlos administradores y usuarios con `is_attendance`.
 - Se asocian a un trabajador, una fecha y un rango horario opcional.
@@ -100,6 +126,15 @@ Los cambios de privilegio `is_attendance` se auditan en la bitácora con severid
 - Son **informativos**: aparecen en la consulta y en el PDF como notas, pero no crean marcaciones, no justifican ausencias y no alteran conteos.
 - La anulación es lógica (soft delete), conserva el historial.
 
-## 10. Pendiente
+## 11. Presentación
+
+La infografía navegable del módulo está disponible en:
+
+- Hub: `/app/planning/flow`
+- Directo: `/app/planning/diagram/flow/asistencia-control-personal`
+- Archivo: `docs/infografia/flujoAsistenciaControlPersonal.html`
+- Detalles: `blueprint/asistencia/PRESENTACION-ASISTENCIA-001.md`
+
+## 12. Pendiente
 
 - Fase 6: ensayo con CSV anonimizado real y conciliación de conteos antes de operación extendida.

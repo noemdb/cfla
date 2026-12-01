@@ -53,6 +53,7 @@ class AttendanceReportUiTest extends TestCase
 
     public function test_pdf_endpoint_returns_a_pdf(): void
     {
+        $this->withoutExceptionHandling();
         $user = User::factory()->admin()->create(['is_attendance' => true]);
         $this->actingAs($user);
 
@@ -114,11 +115,17 @@ class AttendanceReportUiTest extends TestCase
             'cargo' => null,
             'schedule' => null,
             'institucion' => null,
+            'pescolar' => null,
+            'autoridad' => null,
         ])->render();
 
-        $this->assertStringContainsString('FORMATO DE ASISTENCIAS', $html);
+        $this->assertStringContainsString('Formato de Asistencias', $html);
+        $this->assertStringContainsString('REPÚBLICA BOLIVARIANA DE VENEZUELA', $html);
+        $this->assertStringContainsString('DIAS', $html);
         $this->assertStringContainsString('H.ENT', $html);
         $this->assertStringContainsString('H.SAL', $html);
+        $this->assertStringContainsString('Sello de la Institución', $html);
+        $this->assertStringContainsString('frayluisamigoyara@hotmail.com', $html);
     }
 
     private function mark(User $worker, string $date, string $time, string $inOut = 'IN'): void

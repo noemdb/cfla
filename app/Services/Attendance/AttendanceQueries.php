@@ -154,15 +154,51 @@ final class AttendanceQueries
     }
 
     /**
+     * Entrada y salida del día para la columna H.ENT / H.SAL del PDF.
+     * Equivale al legado: primer timestamp y último timestamp distinto.
+     *
+     * @param  Collection<int, AssitAttendance>  $marks
+     * @return array{in: ?AssitAttendance, out: ?AssitAttendance}
+     */
+    public function firstAndLast(Collection $marks): array
+    {
+        $sorted = $marks->sortBy('event_at')->values();
+        $first = $sorted->first();
+
+        if (! $first) {
+            return ['in' => null, 'out' => null];
+        }
+
+        $last = $sorted
+            ->filter(fn (AssitAttendance $mark) => $mark->event_at->toDateTimeString() !== $first->event_at->toDateTimeString())
+            ->last();
+
+        return ['in' => $first, 'out' => $last ?: null];
+    }
+
+    /**
      * @param  Collection<int, AssitAttendance>  $marks
      * @return array<int, array{in: ?AssitAttendance, out: ?AssitAttendance}>
      */
     public function pairMarks(Collection $marks): array
     {
+        $sorted = $marks->sortBy('event_at')->values();
+
+        // El reloj biométrico envía TODAS las marcaciones con in_out = IN.
+        // En ese caso se infiere la salida por orden cronológico (entrada,
+        // salida, entrada, salida...), como hacía el formato legacy.
+        $hasExplicitOut = $sorted->contains(
+            fn (AssitAttendance $mark) => strtoupper(trim((string) $mark->in_out)) === 'OUT'
+        );
+
+        if (! $hasExplicitOut) {
+            return $this->pairByPosition($sorted);
+        }
+
         $pairs = [];
         $pending = null;
 
-        foreach ($marks->sortBy('event_at') as $mark) {
+        foreach ($sorted as $mark) {
             $isEntry = strtoupper(trim((string) $mark->in_out)) !== 'OUT';
 
             if ($isEntry) {
@@ -182,6 +218,33 @@ final class AttendanceQueries
             }
 
             $pairs[] = ['in' => null, 'out' => $mark];
+        }
+
+        if ($pending !== null) {
+            $pairs[] = ['in' => $pending, 'out' => null];
+        }
+
+        return $pairs;
+    }
+
+    /**
+     * @param  Collection<int, AssitAttendance>  $sorted
+     * @return array<int, array{in: ?AssitAttendance, out: ?AssitAttendance}>
+     */
+    private function pairByPosition(Collection $sorted): array
+    {
+        $pairs = [];
+        $pending = null;
+
+        foreach ($sorted as $mark) {
+            if ($pending === null) {
+                $pending = $mark;
+
+                continue;
+            }
+
+            $pairs[] = ['in' => $pending, 'out' => $mark];
+            $pending = null;
         }
 
         if ($pending !== null) {

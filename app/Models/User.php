@@ -69,6 +69,7 @@ class User extends Authenticatable implements \App\Contracts\Auditable
         'card_id',
         'ident',
         'number_id',
+        'worker_order',
     ];
 
     /**

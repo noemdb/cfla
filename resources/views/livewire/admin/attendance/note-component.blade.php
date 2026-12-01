@@ -1,4 +1,4 @@
-<div class="mx-auto max-w-6xl px-4 py-8">
+<div class="w-full px-4 py-8">
     <div class="mb-6 flex items-center justify-between">
         <div>
             <p class="text-xs font-semibold uppercase tracking-widest text-emerald-400/70">Asistencia</p>

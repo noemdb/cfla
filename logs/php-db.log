@@ -39566,3 +39566,2388 @@
 [Tue Dec  1 12:57:49 2026] 127.0.0.1:44984 Accepted
 [Tue Dec  1 12:58:59 2026] 127.0.0.1:44984 Closed without sending a request; it was probably just an unused speculative preconnection
 [Tue Dec  1 12:58:59 2026] 127.0.0.1:44984 Closing
+[Tue Dec  1 16:53:23 2026] 127.0.0.1:41960 Accepted
+[Tue Dec  1 16:53:25 2026] 127.0.0.1:41960 [200]: GET /index.php?route=/import
+[Tue Dec  1 16:53:26 2026] 127.0.0.1:41960 Closing
+[Tue Dec  1 16:53:26 2026] 127.0.0.1:41966 Accepted
+[Tue Dec  1 16:53:26 2026] 127.0.0.1:41980 Accepted
+[Tue Dec  1 16:53:26 2026] 127.0.0.1:41996 Accepted
+[Tue Dec  1 16:53:26 2026] 127.0.0.1:42012 Accepted
+[Tue Dec  1 16:53:26 2026] 127.0.0.1:42026 Accepted
+[Tue Dec  1 16:53:26 2026] 127.0.0.1:42028 Accepted
+[Tue Dec  1 16:53:26 2026] 127.0.0.1:41966 [200]: GET /themes/pmahomme/img/logo_right.png
+[Tue Dec  1 16:53:26 2026] 127.0.0.1:41966 Closing
+[Tue Dec  1 16:53:26 2026] 127.0.0.1:42028 [200]: GET /themes/dot.gif
+[Tue Dec  1 16:53:26 2026] 127.0.0.1:42028 Closing
+[Tue Dec  1 16:53:28 2026] 127.0.0.1:42026 [200]: GET /themes/pmahomme/img/b_help.png
+[Tue Dec  1 16:53:28 2026] 127.0.0.1:42026 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:41980 Closed without sending a request; it was probably just an unused speculative preconnection
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:41980 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:41996 Closed without sending a request; it was probably just an unused speculative preconnection
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:41996 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42012 Closed without sending a request; it was probably just an unused speculative preconnection
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42012 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42774 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42774 [200]: GET /index.php?route=/database/import&db=s2627
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42774 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42778 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42788 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42778 [200]: GET /js/vendor/codemirror/addon/hint/show-hint.css?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42794 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42788 [200]: GET /themes/pmahomme/jquery/jquery-ui.css
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42802 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42794 [200]: GET /js/vendor/codemirror/lib/codemirror.css?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42804 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42778 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42802 [200]: GET /js/vendor/codemirror/addon/lint/lint.css?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42816 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42788 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42804 [200]: GET /themes/pmahomme/css/theme.css?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42820 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42816 [200]: GET /js/vendor/jquery/jquery.min.js?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42794 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42828 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42820 [200]: GET /js/vendor/jquery/jquery-migrate.min.js?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42802 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42840 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42828 [200]: GET /js/vendor/sprintf.js?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42856 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42840 [200]: GET /js/dist/ajax.js?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42816 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42870 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42820 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42856 [200]: GET /js/dist/keyhandler.js?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42872 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42870 [200]: GET /js/vendor/jquery/jquery-ui.min.js?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42828 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42804 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42840 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42872 [200]: GET /js/dist/name-conflict-fixes.js?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42886 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42856 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42894 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42886 [200]: GET /js/vendor/bootstrap/bootstrap.bundle.min.js?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42908 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42870 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42894 [200]: GET /js/vendor/js.cookie.js?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42872 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42914 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42908 [200]: GET /js/vendor/jquery/jquery.validate.min.js?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42914 [200]: GET /js/vendor/jquery/jquery-ui-timepicker-addon.js?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42886 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42894 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42908 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42914 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42926 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42926 [200]: GET /js/vendor/jquery/jquery.debounce-1.0.6.js?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42934 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42944 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42946 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42926 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42948 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42952 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42934 [200]: GET /js/dist/menu_resizer.js?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42948 [200]: GET /js/dist/config.js?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42934 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42944 [200]: GET /js/dist/cross_framing_protection.js?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42946 [200]: GET /js/messages.php?l=en&v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42946 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42956 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42948 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42952 [200]: GET /js/dist/doclinks.js?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42958 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42956 [200]: GET /js/dist/functions.js?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42970 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42944 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42958 [200]: GET /js/dist/navigation.js?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42952 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42970 [200]: GET /js/dist/indexes.js?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42956 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42958 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42970 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42976 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42976 [200]: GET /js/dist/common.js?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42976 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42982 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42994 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42982 [200]: GET /js/dist/page_settings.js?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42998 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42994 [200]: GET /js/vendor/codemirror/lib/codemirror.js?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:43002 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42998 [200]: GET /js/vendor/codemirror/mode/sql/sql.js?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:43004 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42982 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:43002 [200]: GET /js/vendor/codemirror/addon/runmode/runmode.js?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:43014 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:43004 [200]: GET /js/vendor/codemirror/addon/hint/show-hint.js?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:43022 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:43014 [200]: GET /js/vendor/codemirror/addon/hint/sql-hint.js?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42998 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:43028 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:43002 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:43022 [200]: GET /js/vendor/codemirror/addon/lint/lint.js?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:42994 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:43028 [200]: GET /js/dist/codemirror/addon/lint/sql-lint.js?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:43004 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:43030 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:43014 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:43040 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:43030 [200]: GET /js/vendor/tracekit.js?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:43022 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:43048 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:43040 [200]: GET /js/dist/error_report.js?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:43028 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:43064 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:43048 [200]: GET /js/dist/drag_drop_import.js?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:43072 Accepted
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:43064 [200]: GET /js/dist/shortcuts_handler.js?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:43030 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:43040 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:43072 [200]: GET /js/dist/console.js?v=5.2.3
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:43048 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:43064 Closing
+[Tue Dec  1 16:53:31 2026] 127.0.0.1:43072 Closing
+[Tue Dec  1 16:53:32 2026] 127.0.0.1:43084 Accepted
+[Tue Dec  1 16:53:32 2026] 127.0.0.1:43084 [200]: GET /themes/pmahomme/img/logo_right.png
+[Tue Dec  1 16:53:32 2026] 127.0.0.1:43094 Accepted
+[Tue Dec  1 16:53:32 2026] 127.0.0.1:43094 [200]: GET /themes/dot.gif
+[Tue Dec  1 16:53:32 2026] 127.0.0.1:43084 Closing
+[Tue Dec  1 16:53:32 2026] 127.0.0.1:43094 Closing
+[Tue Dec  1 16:53:32 2026] 127.0.0.1:43104 Accepted
+[Tue Dec  1 16:53:32 2026] 127.0.0.1:43104 [200]: GET /themes/pmahomme/img/b_help.png
+[Tue Dec  1 16:53:32 2026] 127.0.0.1:43104 Closing
+[Tue Dec  1 16:53:33 2026] 127.0.0.1:43116 Accepted
+[Tue Dec  1 16:53:33 2026] 127.0.0.1:43116 [302]: POST /index.php?route=/
+[Tue Dec  1 16:53:33 2026] 127.0.0.1:43116 Closing
+[Tue Dec  1 16:53:33 2026] 127.0.0.1:43130 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43130 [200]: GET /index.php?route=/&db=s2627
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43130 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43136 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43136 [200]: GET /themes/pmahomme/jquery/jquery-ui.css
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43136 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43146 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43162 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43146 [200]: GET /js/vendor/codemirror/lib/codemirror.css?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43176 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43162 [200]: GET /js/vendor/codemirror/addon/hint/show-hint.css?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43188 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43176 [200]: GET /js/vendor/codemirror/addon/lint/lint.css?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43146 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43162 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43176 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43188 [200]: GET /themes/pmahomme/css/theme.css?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43188 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43198 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43208 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43212 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43198 [200]: GET /js/vendor/sprintf.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43208 [200]: GET /js/vendor/jquery/jquery.min.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43226 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43212 [200]: GET /js/vendor/jquery/jquery-migrate.min.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43240 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43226 [200]: GET /js/dist/ajax.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43198 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43208 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43240 [200]: GET /js/dist/keyhandler.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43212 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43226 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43240 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43256 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43256 [200]: GET /js/vendor/jquery/jquery-ui.min.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43256 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43268 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43272 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43268 [200]: GET /js/dist/name-conflict-fixes.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43286 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43272 [200]: GET /js/vendor/bootstrap/bootstrap.bundle.min.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43296 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43286 [200]: GET /js/vendor/js.cookie.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43304 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43268 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43296 [200]: GET /js/vendor/jquery/jquery.validate.min.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43316 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43272 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43304 [200]: GET /js/vendor/jquery/jquery-ui-timepicker-addon.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43286 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43296 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43304 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43316 [200]: GET /js/vendor/jquery/jquery.debounce-1.0.6.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43316 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43332 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43332 [200]: GET /js/dist/menu_resizer.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43332 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43342 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43352 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43342 [200]: GET /js/dist/cross_framing_protection.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43360 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43352 [200]: GET /js/dist/config.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43376 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43360 [200]: GET /js/dist/doclinks.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43388 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43342 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43400 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43352 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43376 [200]: GET /js/dist/functions.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43360 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43376 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43400 [200]: GET /js/dist/navigation.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43400 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43388 [200]: GET /js/dist/indexes.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43388 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43406 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43422 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43406 [200]: GET /js/dist/page_settings.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43422 [200]: GET /js/dist/common.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43406 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43422 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43434 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43448 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43434 [200]: GET /js/vendor/codemirror/lib/codemirror.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43434 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43448 [200]: GET /js/vendor/codemirror/mode/sql/sql.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43448 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43454 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43464 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43454 [200]: GET /js/vendor/codemirror/addon/hint/sql-hint.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43468 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43464 [200]: GET /js/vendor/codemirror/addon/lint/lint.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43478 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43468 [200]: GET /js/vendor/codemirror/addon/hint/show-hint.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43494 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43454 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43478 [200]: GET /js/dist/codemirror/addon/lint/sql-lint.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43464 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43494 [200]: GET /js/vendor/codemirror/addon/runmode/runmode.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43468 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43478 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43494 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43500 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43500 [200]: GET /js/vendor/tracekit.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43500 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43516 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43516 [200]: GET /js/dist/error_report.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43516 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43518 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43528 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43518 [200]: GET /js/dist/shortcuts_handler.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43538 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43528 [200]: GET /js/dist/console.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43538 [200]: GET /js/dist/drag_drop_import.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43518 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43528 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43538 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43546 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43560 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43546 [200]: GET /js/dist/table/change.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43560 [200]: GET /js/dist/database/structure.js?v=5.2.3
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43546 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43560 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43568 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43580 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43568 [200]: GET /themes/pmahomme/img/logo_left.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43580 [200]: GET /themes/pmahomme/img/arrow_ltr.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43568 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43580 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43592 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43592 [200]: GET /themes/dot.gif
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43592 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43606 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43606 [200]: GET /themes/pmahomme/img/b_home.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43612 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43606 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43626 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43612 [200]: GET /themes/pmahomme/img/s_loggoff.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43628 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43626 [200]: GET /themes/pmahomme/img/b_sqlhelp.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43632 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43628 [200]: GET /themes/pmahomme/img/b_docs.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43646 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43612 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43632 [200]: GET /themes/pmahomme/img/s_collapseall.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43652 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43626 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43646 [200]: GET /themes/pmahomme/img/s_link.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43658 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43652 [200]: GET /themes/pmahomme/img/b_newdb.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43628 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43674 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43658 [200]: GET /themes/pmahomme/img/b_plus.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43632 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43690 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43674 [200]: GET /themes/pmahomme/img/s_cog.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43646 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43690 [200]: GET /themes/pmahomme/img/s_reload.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43652 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43658 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43674 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43690 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43706 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43712 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43726 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43732 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43706 [200]: GET /themes/pmahomme/img/s_host.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43712 [200]: GET /themes/pmahomme/img/s_db.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43726 [200]: GET /themes/pmahomme/img/b_props.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43742 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43732 [200]: GET /themes/pmahomme/img/b_export.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43756 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43742 [200]: GET /themes/pmahomme/img/b_search.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43706 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43712 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43726 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43756 [200]: GET /themes/pmahomme/img/b_sql.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43732 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43742 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43766 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43756 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43772 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43766 [200]: GET /themes/pmahomme/img/b_import.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43776 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43772 [200]: GET /themes/pmahomme/img/b_tblops.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43784 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43776 [200]: GET /themes/pmahomme/img/s_rights.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43794 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43766 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43784 [200]: GET /themes/pmahomme/img/b_routines.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43800 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43772 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43794 [200]: GET /themes/pmahomme/img/b_events.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43802 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43800 [200]: GET /themes/pmahomme/img/b_triggers.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43776 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43818 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43802 [200]: GET /themes/pmahomme/img/b_relations.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43784 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43818 [200]: GET /themes/pmahomme/img/s_top.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43794 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43800 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43802 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43826 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43818 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43840 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43826 [200]: GET /themes/pmahomme/img/console.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43850 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43840 [200]: GET /themes/pmahomme/img/s_asc.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43858 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43850 [200]: GET /themes/pmahomme/img/b_no_favorite.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43868 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43826 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43858 [200]: GET /themes/pmahomme/img/bd_browse.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43876 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43840 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43868 [200]: GET /themes/pmahomme/img/bd_select.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43888 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43876 [200]: GET /themes/pmahomme/img/b_insrow.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43850 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43904 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43888 [200]: GET /themes/pmahomme/img/bd_empty.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43858 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43916 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43904 [200]: GET /themes/pmahomme/img/b_drop.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43868 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43916 [200]: GET /themes/pmahomme/img/b_browse.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43876 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43888 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43904 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43916 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43918 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43934 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43940 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43940 [200]: GET /themes/pmahomme/img/b_help.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43940 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43934 [200]: GET /themes/pmahomme/img/b_empty.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43934 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43918 [200]: GET /themes/pmahomme/img/b_select.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43918 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43946 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43946 [200]: GET /themes/pmahomme/img/b_print.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43946 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43948 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43962 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43948 [200]: GET /themes/pmahomme/img/window-new.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43978 Accepted
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43962 [200]: GET /themes/pmahomme/img/b_tblanalyse.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43978 [200]: GET /themes/pmahomme/img/b_table_add.png
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43948 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43962 Closing
+[Tue Dec  1 16:53:34 2026] 127.0.0.1:43978 Closing
+[Tue Dec  1 16:53:36 2026] 127.0.0.1:43982 Accepted
+[Tue Dec  1 16:53:36 2026] 127.0.0.1:43982 [200]: POST /index.php?route=/config/get
+[Tue Dec  1 16:53:36 2026] 127.0.0.1:43982 Closing
+[Tue Dec  1 16:53:36 2026] 127.0.0.1:43998 Accepted
+[Tue Dec  1 16:53:36 2026] 127.0.0.1:43998 [200]: POST /index.php?route=/navigation&ajax_request=1
+[Tue Dec  1 16:53:36 2026] 127.0.0.1:43998 Closing
+[Tue Dec  1 16:53:36 2026] 127.0.0.1:44004 Accepted
+[Tue Dec  1 16:53:36 2026] 127.0.0.1:44004 [200]: POST /index.php?route=/config/get
+[Tue Dec  1 16:53:36 2026] 127.0.0.1:44004 Closing
+[Tue Dec  1 16:53:36 2026] 127.0.0.1:44020 Accepted
+[Tue Dec  1 16:53:36 2026] 127.0.0.1:44020 [200]: POST /index.php?route=/navigation&ajax_request=1
+[Tue Dec  1 16:53:36 2026] 127.0.0.1:44020 Closing
+[Tue Dec  1 16:53:36 2026] 127.0.0.1:44036 Accepted
+[Tue Dec  1 16:53:36 2026] 127.0.0.1:44052 Accepted
+[Tue Dec  1 16:53:36 2026] 127.0.0.1:44036 [200]: GET /themes/pmahomme/img/ajax_clock_small.gif
+[Tue Dec  1 16:53:36 2026] 127.0.0.1:44052 [200]: POST /index.php?route=/config/set
+[Tue Dec  1 16:53:36 2026] 127.0.0.1:44052 Closing
+[Tue Dec  1 16:53:36 2026] 127.0.0.1:44036 Closing
+[Tue Dec  1 16:53:36 2026] 127.0.0.1:44056 Accepted
+[Tue Dec  1 16:53:36 2026] 127.0.0.1:44056 [200]: GET /themes/pmahomme/img/b_minus.png
+[Tue Dec  1 16:53:36 2026] 127.0.0.1:44056 Closing
+[Tue Dec  1 16:53:37 2026] 127.0.0.1:44062 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:44062 [200]: GET /index.php?route=/database/import&db=s2627
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:44062 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59188 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59188 [200]: GET /themes/pmahomme/jquery/jquery-ui.css
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59188 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59202 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59208 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59202 [200]: GET /js/vendor/codemirror/lib/codemirror.css?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59210 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59208 [200]: GET /js/vendor/codemirror/addon/hint/show-hint.css?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59218 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59210 [200]: GET /js/vendor/codemirror/addon/lint/lint.css?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59228 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59202 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59218 [200]: GET /themes/pmahomme/css/theme.css?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59234 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59208 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59228 [200]: GET /js/vendor/jquery/jquery.min.js?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59234 [200]: GET /js/vendor/jquery/jquery-migrate.min.js?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59210 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59228 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59234 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59218 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59248 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59252 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59262 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59252 [200]: GET /js/dist/ajax.js?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59272 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59262 [200]: GET /js/dist/keyhandler.js?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59276 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59272 [200]: GET /js/vendor/jquery/jquery-ui.min.js?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59290 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59252 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59276 [200]: GET /js/dist/name-conflict-fixes.js?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59262 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59290 [200]: GET /js/vendor/bootstrap/bootstrap.bundle.min.js?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59272 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59276 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59290 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59248 [200]: GET /js/vendor/sprintf.js?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59248 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59292 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59298 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59292 [200]: GET /js/vendor/js.cookie.js?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59300 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59298 [200]: GET /js/vendor/jquery/jquery.validate.min.js?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59304 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59300 [200]: GET /js/vendor/jquery/jquery-ui-timepicker-addon.js?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59320 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59292 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59304 [200]: GET /js/vendor/jquery/jquery.debounce-1.0.6.js?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59324 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59298 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59320 [200]: GET /js/dist/menu_resizer.js?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59324 [200]: GET /js/dist/cross_framing_protection.js?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59300 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59304 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59320 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59324 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59332 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59342 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59348 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59364 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59380 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59386 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59332 [200]: GET /js/dist/config.js?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59342 [200]: GET /js/dist/doclinks.js?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59348 [200]: GET /js/dist/functions.js?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59364 [200]: GET /js/dist/navigation.js?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59380 [200]: GET /js/dist/indexes.js?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59386 [200]: GET /js/dist/common.js?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59394 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59332 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59342 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59364 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59380 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59400 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59348 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59386 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59394 [200]: GET /js/dist/page_settings.js?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59400 [200]: GET /js/vendor/codemirror/lib/codemirror.js?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59394 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59400 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59414 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59424 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59414 [200]: GET /js/vendor/codemirror/mode/sql/sql.js?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59430 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59424 [200]: GET /js/vendor/codemirror/addon/runmode/runmode.js?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59442 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59430 [200]: GET /js/vendor/codemirror/addon/hint/show-hint.js?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59444 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59414 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59442 [200]: GET /js/vendor/codemirror/addon/hint/sql-hint.js?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59460 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59424 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59444 [200]: GET /js/vendor/codemirror/addon/lint/lint.js?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59460 [200]: GET /js/dist/codemirror/addon/lint/sql-lint.js?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59430 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59472 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59442 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59484 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59472 [200]: GET /js/vendor/tracekit.js?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59444 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59488 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59484 [200]: GET /js/dist/error_report.js?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59460 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59490 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59488 [200]: GET /js/dist/drag_drop_import.js?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59490 [200]: GET /js/dist/shortcuts_handler.js?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59472 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59484 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59488 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59490 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59492 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59496 Accepted
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59492 [200]: GET /js/dist/console.js?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59496 [200]: GET /js/dist/import.js?v=5.2.3
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59492 Closing
+[Tue Dec  1 16:53:40 2026] 127.0.0.1:59496 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59508 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59508 [200]: GET /themes/pmahomme/img/logo_left.png
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59508 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59520 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59520 [200]: GET /themes/dot.gif
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59520 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59530 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59530 [200]: GET /themes/pmahomme/img/b_home.png
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59536 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59538 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59536 [200]: GET /themes/pmahomme/img/s_cog.png
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59548 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59530 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59538 [200]: GET /themes/pmahomme/img/b_sqlhelp.png
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59556 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59548 [200]: GET /themes/pmahomme/img/b_docs.png
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59562 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59556 [200]: GET /themes/pmahomme/img/s_loggoff.png
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59536 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59578 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59538 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59562 [200]: GET /themes/pmahomme/img/s_reload.png
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59578 [200]: GET /themes/pmahomme/img/s_collapseall.png
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59548 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59556 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59562 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59578 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59582 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59584 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59582 [200]: GET /themes/pmahomme/img/s_link.png
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59590 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59584 [200]: GET /themes/pmahomme/img/b_newdb.png
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59594 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59590 [200]: GET /themes/pmahomme/img/b_plus.png
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59606 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59582 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59620 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59584 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59606 [200]: GET /themes/pmahomme/img/s_host.png
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59620 [200]: GET /themes/pmahomme/img/b_props.png
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59590 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59606 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59620 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59594 [200]: GET /themes/pmahomme/img/s_db.png
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59594 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59626 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59630 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59626 [200]: GET /themes/pmahomme/img/b_sql.png
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59638 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59630 [200]: GET /themes/pmahomme/img/b_search.png
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59654 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59638 [200]: GET /themes/pmahomme/img/b_export.png
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59666 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59626 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59654 [200]: GET /themes/pmahomme/img/b_import.png
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59682 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59630 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59666 [200]: GET /themes/pmahomme/img/b_tblops.png
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59682 [200]: GET /themes/pmahomme/img/s_rights.png
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59638 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59654 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59666 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59682 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59690 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59694 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59696 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59706 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59708 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59714 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59708 [200]: GET /themes/pmahomme/img/s_top.png
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59706 [200]: GET /themes/pmahomme/img/b_relations.png
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59714 [200]: GET /themes/pmahomme/img/console.png
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59694 [200]: GET /themes/pmahomme/img/b_events.png
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59696 [200]: GET /themes/pmahomme/img/b_triggers.png
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59690 [200]: GET /themes/pmahomme/img/b_routines.png
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59708 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59706 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59714 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59694 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59696 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59690 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59730 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59730 [200]: GET /themes/pmahomme/img/ajax_clock_small.gif
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59730 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59734 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59734 [200]: GET /themes/pmahomme/img/window-new.png
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59734 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59740 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59746 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59740 [200]: POST /index.php?route=/navigation&ajax_request=1
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59740 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59748 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59746 [200]: POST /index.php?route=/config/get
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59746 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59748 [200]: POST /index.php?route=/config/get
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59748 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59762 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59762 [200]: GET /themes/pmahomme/img/b_minus.png
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59762 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59768 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59768 [200]: GET /themes/pmahomme/img/b_table_add.png
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59768 Closing
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59776 Accepted
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59776 [200]: POST /index.php?route=/config/set
+[Tue Dec  1 16:53:41 2026] 127.0.0.1:59776 Closing
+[Tue Dec  1 16:54:27 2026] 127.0.0.1:58370 Accepted
+[Tue Dec  1 16:54:27 2026] 127.0.0.1:58372 Accepted
+[Tue Dec  1 16:54:27 2026] 127.0.0.1:58372 [200]: GET /themes/pmahomme/img/b_help.png
+[Tue Dec  1 16:54:27 2026] 127.0.0.1:58372 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:58370 [200]: POST /index.php?route=/import
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:58370 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55244 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55252 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55244 [200]: GET /themes/pmahomme/jquery/jquery-ui.css
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55258 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55264 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55270 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55244 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55264 [200]: GET /js/vendor/codemirror/addon/lint/lint.css?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55278 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55252 [200]: GET /js/vendor/jquery/jquery.min.js?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55258 [200]: GET /themes/pmahomme/css/theme.css?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55270 [200]: GET /js/vendor/codemirror/addon/hint/show-hint.css?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55278 [200]: GET /js/vendor/codemirror/lib/codemirror.css?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55264 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55252 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55270 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55278 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55258 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55282 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55290 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55282 [200]: GET /js/vendor/jquery/jquery-migrate.min.js?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55298 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55290 [200]: GET /js/vendor/sprintf.js?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55310 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55298 [200]: GET /js/dist/ajax.js?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55326 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55282 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55310 [200]: GET /js/dist/keyhandler.js?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55342 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55290 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55326 [200]: GET /js/vendor/jquery/jquery-ui.min.js?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55342 [200]: GET /js/dist/name-conflict-fixes.js?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55298 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55310 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55342 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55326 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55344 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55358 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55372 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55374 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55372 [200]: GET /js/vendor/jquery/jquery.validate.min.js?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55390 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55374 [200]: GET /js/vendor/jquery/jquery-ui-timepicker-addon.js?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55392 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55390 [200]: GET /js/vendor/jquery/jquery.debounce-1.0.6.js?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55372 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55392 [200]: GET /js/dist/menu_resizer.js?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55358 [200]: GET /js/vendor/js.cookie.js?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55374 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55390 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55392 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55344 [200]: GET /js/vendor/bootstrap/bootstrap.bundle.min.js?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55358 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55344 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55402 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55408 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55402 [200]: GET /js/dist/cross_framing_protection.js?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55424 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55408 [200]: GET /js/dist/config.js?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55436 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55424 [200]: GET /js/dist/doclinks.js?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55446 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55402 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55436 [200]: GET /js/dist/functions.js?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55448 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55408 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55446 [200]: GET /js/dist/navigation.js?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55448 [200]: GET /js/dist/indexes.js?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55424 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55436 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55446 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55448 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55454 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55458 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55454 [200]: GET /js/dist/common.js?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55462 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55458 [200]: GET /js/dist/page_settings.js?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55478 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55494 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55454 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55510 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55458 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55494 [200]: GET /js/vendor/codemirror/addon/runmode/runmode.js?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55510 [200]: GET /js/vendor/codemirror/addon/hint/show-hint.js?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55494 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55510 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55522 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55462 [200]: GET /js/vendor/codemirror/lib/codemirror.js?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55478 [200]: GET /js/vendor/codemirror/mode/sql/sql.js?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55532 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55548 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55532 [200]: GET /js/vendor/codemirror/addon/lint/lint.js?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55554 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55478 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55548 [200]: GET /js/dist/codemirror/addon/lint/sql-lint.js?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55554 [200]: GET /js/vendor/tracekit.js?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55522 [200]: GET /js/vendor/codemirror/addon/hint/sql-hint.js?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55532 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55462 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55548 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55554 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55522 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55570 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55574 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55570 [200]: GET /js/dist/error_report.js?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55590 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55574 [200]: GET /js/dist/drag_drop_import.js?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55596 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55590 [200]: GET /js/dist/shortcuts_handler.js?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55570 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55596 [200]: GET /js/dist/console.js?v=5.2.3
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55574 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55590 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55596 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55602 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55608 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55602 [200]: GET /themes/pmahomme/img/logo_left.png
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55608 [200]: GET /themes/dot.gif
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55602 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55608 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55620 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55620 [200]: GET /themes/pmahomme/img/b_home.png
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55632 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55620 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55640 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55632 [200]: GET /themes/pmahomme/img/b_docs.png
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55644 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55640 [200]: GET /themes/pmahomme/img/s_loggoff.png
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55660 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55644 [200]: GET /themes/pmahomme/img/s_reload.png
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55668 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55632 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55660 [200]: GET /themes/pmahomme/img/s_cog.png
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55682 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55640 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55668 [200]: GET /themes/pmahomme/img/b_sqlhelp.png
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55698 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55682 [200]: GET /themes/pmahomme/img/s_collapseall.png
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55644 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55710 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55698 [200]: GET /themes/pmahomme/img/s_link.png
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55660 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55726 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55710 [200]: GET /themes/pmahomme/img/b_newdb.png
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55668 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55734 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55726 [200]: GET /themes/pmahomme/img/b_plus.png
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55682 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55734 [200]: GET /themes/pmahomme/img/s_db.png
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55698 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55710 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55726 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55734 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55740 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55750 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55758 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55750 [200]: GET /themes/pmahomme/img/b_props.png
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55766 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55758 [200]: GET /themes/pmahomme/img/b_sql.png
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55772 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55766 [200]: GET /themes/pmahomme/img/b_search.png
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55774 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55750 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55772 [200]: GET /themes/pmahomme/img/b_export.png
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55780 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55740 [200]: GET /themes/pmahomme/img/s_host.png
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55758 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55774 [200]: GET /themes/pmahomme/img/b_import.png
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55780 [200]: GET /themes/pmahomme/img/b_tblops.png
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55766 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55772 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55740 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55774 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55780 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55782 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55790 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55782 [200]: GET /themes/pmahomme/img/s_success.png
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55800 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55790 [200]: GET /themes/pmahomme/img/s_rights.png
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55804 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55800 [200]: GET /themes/pmahomme/img/b_routines.png
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55818 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55782 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55804 [200]: GET /themes/pmahomme/img/b_events.png
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55828 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55790 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55800 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55804 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55842 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55828 [200]: GET /themes/pmahomme/img/b_relations.png
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55818 [200]: GET /themes/pmahomme/img/b_triggers.png
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55850 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55864 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55842 [200]: GET /themes/pmahomme/img/s_top.png
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55828 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55850 [200]: GET /themes/pmahomme/img/console.png
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55864 [200]: GET /themes/pmahomme/img/window-new.png
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55818 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55842 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55850 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55864 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55874 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55874 [200]: POST /index.php?route=/config/get
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55874 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55876 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55890 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55876 [200]: POST /index.php?route=/navigation&ajax_request=1
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55876 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55890 [200]: POST /index.php?route=/config/get
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55890 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55894 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55894 [200]: GET /themes/pmahomme/img/b_minus.png
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55894 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55898 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55898 [200]: GET /themes/pmahomme/img/b_table_add.png
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55898 Closing
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55908 Accepted
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55908 [200]: POST /index.php?route=/config/set
+[Tue Dec  1 16:55:20 2026] 127.0.0.1:55908 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41188 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41188 [200]: GET /index.php?route=/database/import&db=s2627
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41188 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41196 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41196 [200]: GET /themes/pmahomme/jquery/jquery-ui.css
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41196 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41208 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41208 [200]: GET /js/vendor/codemirror/addon/lint/lint.css?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41222 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41236 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41208 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41252 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41222 [200]: GET /js/vendor/codemirror/lib/codemirror.css?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41236 [200]: GET /js/vendor/codemirror/addon/hint/show-hint.css?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41252 [200]: GET /themes/pmahomme/css/theme.css?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41256 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41222 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41236 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41252 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41256 [200]: GET /js/vendor/jquery/jquery.min.js?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41266 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41274 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41266 [200]: GET /js/vendor/jquery/jquery-migrate.min.js?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41256 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41274 [200]: GET /js/vendor/sprintf.js?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41266 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41274 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41278 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41290 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41304 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41278 [200]: GET /js/dist/keyhandler.js?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41290 [200]: GET /js/dist/ajax.js?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41310 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41320 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41334 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41278 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41290 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41304 [200]: GET /js/vendor/jquery/jquery-ui.min.js?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41334 [200]: GET /js/dist/name-conflict-fixes.js?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41304 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41334 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41310 [200]: GET /js/vendor/js.cookie.js?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41320 [200]: GET /js/vendor/bootstrap/bootstrap.bundle.min.js?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41310 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41320 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41344 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41350 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41358 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41364 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41344 [200]: GET /js/vendor/jquery/jquery.validate.min.js?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41350 [200]: GET /js/vendor/jquery/jquery-ui-timepicker-addon.js?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41358 [200]: GET /js/vendor/jquery/jquery.debounce-1.0.6.js?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41344 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41350 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41358 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41368 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41364 [200]: GET /js/dist/cross_framing_protection.js?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41380 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41368 [200]: GET /js/dist/common.js?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41394 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41380 [200]: GET /js/dist/indexes.js?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41364 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41368 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41380 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41410 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41424 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41428 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41410 [200]: GET /js/dist/functions.js?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41424 [200]: GET /js/dist/navigation.js?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41394 [200]: GET /js/dist/menu_resizer.js?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41438 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41428 [200]: GET /js/dist/page_settings.js?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41440 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41438 [200]: GET /js/dist/import.js?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41424 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41394 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41440 [200]: GET /js/dist/config.js?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41410 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41428 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41444 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41438 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41456 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41444 [200]: GET /js/dist/doclinks.js?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41440 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41470 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41456 [200]: GET /js/vendor/codemirror/lib/codemirror.js?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41482 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41470 [200]: GET /js/vendor/codemirror/mode/sql/sql.js?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41488 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41444 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41482 [200]: GET /js/vendor/codemirror/addon/runmode/runmode.js?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41498 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41488 [200]: GET /js/vendor/codemirror/addon/hint/show-hint.js?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41500 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41470 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41498 [200]: GET /js/vendor/codemirror/addon/hint/sql-hint.js?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41482 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41500 [200]: GET /js/vendor/codemirror/addon/lint/lint.js?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41456 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41488 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41498 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41500 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41512 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41522 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41512 [200]: GET /js/dist/codemirror/addon/lint/sql-lint.js?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41538 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41522 [200]: GET /js/vendor/tracekit.js?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41544 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41538 [200]: GET /js/dist/error_report.js?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41546 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41512 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41544 [200]: GET /js/dist/drag_drop_import.js?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41560 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41522 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41546 [200]: GET /js/dist/shortcuts_handler.js?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41560 [200]: GET /js/dist/console.js?v=5.2.3
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41538 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41544 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41546 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41560 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41576 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41576 [200]: GET /themes/pmahomme/img/ajax_clock_small.gif
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41576 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41582 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41582 [200]: GET /themes/pmahomme/img/logo_left.png
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41582 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41592 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41592 [200]: GET /themes/dot.gif
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41592 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41596 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41596 [200]: GET /themes/pmahomme/img/b_home.png
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41596 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41602 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41616 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41602 [200]: GET /themes/pmahomme/img/s_cog.png
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41632 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41616 [200]: GET /themes/pmahomme/img/b_sqlhelp.png
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41644 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41632 [200]: GET /themes/pmahomme/img/s_loggoff.png
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41654 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41602 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41644 [200]: GET /themes/pmahomme/img/s_reload.png
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41668 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41616 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41654 [200]: GET /themes/pmahomme/img/b_docs.png
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41668 [200]: GET /themes/pmahomme/img/s_collapseall.png
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41632 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41644 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41654 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41668 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41672 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41676 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41682 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41688 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41702 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41710 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41672 [200]: GET /themes/pmahomme/img/s_link.png
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41702 [200]: GET /themes/pmahomme/img/s_host.png
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41710 [200]: GET /themes/pmahomme/img/b_props.png
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41672 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41702 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41710 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41716 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41676 [200]: GET /themes/pmahomme/img/b_newdb.png
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41682 [200]: GET /themes/pmahomme/img/b_plus.png
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41688 [200]: GET /themes/pmahomme/img/s_db.png
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41732 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41716 [200]: GET /themes/pmahomme/img/b_sql.png
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41748 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41732 [200]: GET /themes/pmahomme/img/b_search.png
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41676 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41682 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41688 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41748 [200]: GET /themes/pmahomme/img/b_export.png
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41716 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41732 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41748 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41756 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41760 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41756 [200]: GET /themes/pmahomme/img/b_import.png
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41766 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41760 [200]: GET /themes/pmahomme/img/b_tblops.png
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41770 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41766 [200]: GET /themes/pmahomme/img/s_rights.png
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41786 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41756 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41770 [200]: GET /themes/pmahomme/img/b_routines.png
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41788 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41760 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41786 [200]: GET /themes/pmahomme/img/b_events.png
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41788 [200]: GET /themes/pmahomme/img/b_triggers.png
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41766 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41770 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41786 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41788 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41804 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41814 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41804 [200]: GET /themes/pmahomme/img/b_relations.png
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41818 Accepted
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41814 [200]: GET /themes/pmahomme/img/s_top.png
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41818 [200]: GET /themes/pmahomme/img/console.png
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41804 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41814 Closing
+[Tue Dec  1 16:58:59 2026] 127.0.0.1:41818 Closing
+[Tue Dec  1 16:59:00 2026] 127.0.0.1:41822 Accepted
+[Tue Dec  1 16:59:00 2026] 127.0.0.1:41822 [200]: GET /themes/pmahomme/img/window-new.png
+[Tue Dec  1 16:59:00 2026] 127.0.0.1:41822 Closing
+[Tue Dec  1 16:59:00 2026] 127.0.0.1:41834 Accepted
+[Tue Dec  1 16:59:00 2026] 127.0.0.1:41834 [200]: POST /index.php?route=/config/get
+[Tue Dec  1 16:59:00 2026] 127.0.0.1:41834 Closing
+[Tue Dec  1 16:59:00 2026] 127.0.0.1:41842 Accepted
+[Tue Dec  1 16:59:00 2026] 127.0.0.1:41842 [200]: POST /index.php?route=/navigation&ajax_request=1
+[Tue Dec  1 16:59:00 2026] 127.0.0.1:41842 Closing
+[Tue Dec  1 16:59:00 2026] 127.0.0.1:41844 Accepted
+[Tue Dec  1 16:59:00 2026] 127.0.0.1:41844 [200]: POST /index.php?route=/config/get
+[Tue Dec  1 16:59:00 2026] 127.0.0.1:41844 Closing
+[Tue Dec  1 16:59:00 2026] 127.0.0.1:41860 Accepted
+[Tue Dec  1 16:59:00 2026] 127.0.0.1:41860 [200]: GET /themes/pmahomme/img/b_minus.png
+[Tue Dec  1 16:59:00 2026] 127.0.0.1:41860 Closing
+[Tue Dec  1 16:59:00 2026] 127.0.0.1:41862 Accepted
+[Tue Dec  1 16:59:00 2026] 127.0.0.1:41862 [200]: GET /themes/pmahomme/img/b_table_add.png
+[Tue Dec  1 16:59:00 2026] 127.0.0.1:41862 Closing
+[Tue Dec  1 16:59:00 2026] 127.0.0.1:41868 Accepted
+[Tue Dec  1 16:59:00 2026] 127.0.0.1:41868 [200]: POST /index.php?route=/config/set
+[Tue Dec  1 16:59:00 2026] 127.0.0.1:41868 Closing
+[Tue Dec  1 16:59:08 2026] 127.0.0.1:38256 Accepted
+[Tue Dec  1 16:59:08 2026] 127.0.0.1:38258 Accepted
+[Tue Dec  1 16:59:08 2026] 127.0.0.1:38258 [200]: GET /themes/pmahomme/img/b_help.png
+[Tue Dec  1 16:59:08 2026] 127.0.0.1:38258 Closing
+[Tue Dec  1 16:59:57 2026] 127.0.0.1:38256 [200]: POST /index.php?route=/import
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:38256 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49070 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49070 [200]: GET /themes/pmahomme/jquery/jquery-ui.css
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49070 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49078 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49078 [200]: GET /js/vendor/codemirror/lib/codemirror.css?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49078 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49084 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49086 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49084 [200]: GET /js/vendor/codemirror/addon/hint/show-hint.css?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49094 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49086 [200]: GET /js/vendor/codemirror/addon/lint/lint.css?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49084 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49086 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49094 [200]: GET /themes/pmahomme/css/theme.css?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49094 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49108 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49122 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49108 [200]: GET /js/vendor/jquery/jquery.min.js?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49130 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49122 [200]: GET /js/vendor/jquery/jquery-migrate.min.js?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49130 [200]: GET /js/vendor/sprintf.js?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49108 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49122 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49130 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49134 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49142 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49134 [200]: GET /js/vendor/js.cookie.js?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49144 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49142 [200]: GET /js/dist/ajax.js?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49156 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49144 [200]: GET /js/vendor/jquery/jquery.validate.min.js?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49162 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49134 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49156 [200]: GET /js/vendor/jquery/jquery-ui-timepicker-addon.js?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49174 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49142 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49162 [200]: GET /js/dist/name-conflict-fixes.js?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49182 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49174 [200]: GET /js/vendor/bootstrap/bootstrap.bundle.min.js?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49144 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49156 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49162 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49174 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49192 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49182 [200]: GET /js/dist/keyhandler.js?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49192 [200]: GET /js/vendor/jquery/jquery-ui.min.js?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49182 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49192 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49208 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49214 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49208 [200]: GET /js/vendor/jquery/jquery.debounce-1.0.6.js?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49220 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49234 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49238 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49208 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49250 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49238 [200]: GET /js/dist/doclinks.js?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49238 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49258 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49250 [200]: GET /js/dist/functions.js?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49214 [200]: GET /js/dist/menu_resizer.js?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49220 [200]: GET /js/dist/cross_framing_protection.js?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49234 [200]: GET /js/dist/config.js?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49264 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49258 [200]: GET /js/dist/navigation.js?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49264 [200]: GET /js/dist/indexes.js?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49214 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49220 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49234 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49250 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49258 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49264 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49266 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49280 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49266 [200]: GET /js/dist/common.js?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49282 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49298 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49304 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49266 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49298 [200]: GET /js/vendor/codemirror/mode/sql/sql.js?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49308 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49280 [200]: GET /js/dist/page_settings.js?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49282 [200]: GET /js/vendor/codemirror/lib/codemirror.js?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49304 [200]: GET /js/vendor/codemirror/addon/runmode/runmode.js?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49308 [200]: GET /js/vendor/codemirror/addon/hint/show-hint.js?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49298 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49280 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49304 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49308 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49282 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49316 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49326 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49316 [200]: GET /js/vendor/codemirror/addon/hint/sql-hint.js?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49338 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49350 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49316 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49358 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49376 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49358 [200]: GET /js/dist/error_report.js?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49326 [200]: GET /js/vendor/codemirror/addon/lint/lint.js?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49338 [200]: GET /js/dist/codemirror/addon/lint/sql-lint.js?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49350 [200]: GET /js/vendor/tracekit.js?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49388 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49376 [200]: GET /js/dist/drag_drop_import.js?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49388 [200]: GET /js/dist/shortcuts_handler.js?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49358 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49326 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49338 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49350 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49376 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49388 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49400 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49400 [200]: GET /js/dist/console.js?v=5.2.3
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49400 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49414 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49424 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49414 [200]: GET /themes/pmahomme/img/logo_left.png
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49424 [200]: GET /themes/dot.gif
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49414 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49424 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49430 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49438 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49430 [200]: GET /themes/pmahomme/img/b_home.png
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49446 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49438 [200]: GET /themes/pmahomme/img/s_loggoff.png
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49462 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49446 [200]: GET /themes/pmahomme/img/b_docs.png
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49464 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49430 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49462 [200]: GET /themes/pmahomme/img/b_sqlhelp.png
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49466 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49438 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49464 [200]: GET /themes/pmahomme/img/s_cog.png
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49466 [200]: GET /themes/pmahomme/img/s_reload.png
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49446 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49462 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49464 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49466 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49474 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49480 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49490 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49474 [200]: GET /themes/pmahomme/img/s_collapseall.png
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49480 [200]: GET /themes/pmahomme/img/s_link.png
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49500 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49490 [200]: GET /themes/pmahomme/img/b_newdb.png
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49504 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49500 [200]: GET /themes/pmahomme/img/b_plus.png
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49520 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49474 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49480 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49504 [200]: GET /themes/pmahomme/img/s_db.png
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49526 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49490 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49520 [200]: GET /themes/pmahomme/img/s_host.png
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49528 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49526 [200]: GET /themes/pmahomme/img/b_props.png
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49500 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49528 [200]: GET /themes/pmahomme/img/b_sql.png
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49504 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49542 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49520 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49556 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49542 [200]: GET /themes/pmahomme/img/b_search.png
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49526 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49562 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49556 [200]: GET /themes/pmahomme/img/b_export.png
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49528 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49568 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49562 [200]: GET /themes/pmahomme/img/b_import.png
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49584 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49542 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49568 [200]: GET /themes/pmahomme/img/b_tblops.png
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49600 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49556 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49584 [200]: GET /themes/pmahomme/img/s_rights.png
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49562 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49600 [200]: GET /themes/pmahomme/img/b_routines.png
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49568 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49584 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49600 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49616 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49628 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49616 [200]: GET /themes/pmahomme/img/b_events.png
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49632 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49628 [200]: GET /themes/pmahomme/img/b_triggers.png
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49634 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49632 [200]: GET /themes/pmahomme/img/b_relations.png
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49648 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49616 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49634 [200]: GET /themes/pmahomme/img/s_top.png
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49650 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49628 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49650 [200]: GET /themes/pmahomme/img/s_success.png
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49632 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49634 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49650 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49648 [200]: GET /themes/pmahomme/img/console.png
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49648 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49660 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49660 [200]: GET /themes/pmahomme/img/window-new.png
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49660 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49666 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49666 [200]: POST /index.php?route=/config/get
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49666 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49668 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49684 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49668 [200]: POST /index.php?route=/navigation&ajax_request=1
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49668 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49684 [200]: POST /index.php?route=/config/get
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:49684 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:54568 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:54568 [200]: GET /themes/pmahomme/img/b_minus.png
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:54568 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:54584 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:54584 [200]: GET /themes/pmahomme/img/b_table_add.png
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:54584 Closing
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:54598 Accepted
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:54598 [200]: POST /index.php?route=/config/set
+[Tue Dec  1 16:59:58 2026] 127.0.0.1:54598 Closing
+[Tue Dec  1 17:01:25 2026] 127.0.0.1:60246 Accepted
+[Tue Dec  1 17:01:30 2026] 127.0.0.1:60246 Closed without sending a request; it was probably just an unused speculative preconnection
+[Tue Dec  1 17:01:30 2026] 127.0.0.1:60246 Closing
+[Tue Dec  1 19:15:32 2026] 127.0.0.1:38788 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38788 [200]: GET /
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38788 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38802 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38812 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38824 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38828 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38840 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38802 [200]: GET /themes/darkwolf/jquery/jquery-ui.css
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38850 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38802 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38812 [200]: GET /js/vendor/codemirror/lib/codemirror.css?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38824 [200]: GET /js/vendor/codemirror/addon/hint/show-hint.css?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38828 [200]: GET /js/vendor/codemirror/addon/lint/lint.css?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38840 [200]: GET /themes/darkwolf/css/theme.css?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38850 [200]: GET /js/vendor/jquery/jquery.min.js?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38812 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38824 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38828 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38850 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38862 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38840 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38870 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38878 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38862 [200]: GET /js/vendor/jquery/jquery-migrate.min.js?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38870 [200]: GET /js/vendor/sprintf.js?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38862 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38894 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38870 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38902 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38878 [200]: GET /js/dist/ajax.js?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38894 [200]: GET /js/dist/keyhandler.js?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38902 [200]: GET /js/vendor/jquery/jquery-ui.min.js?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38878 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38910 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38894 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38916 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38902 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38910 [200]: GET /js/dist/name-conflict-fixes.js?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38910 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38924 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38916 [200]: GET /js/vendor/bootstrap/bootstrap.bundle.min.js?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38916 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38926 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38924 [200]: GET /js/vendor/js.cookie.js?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38926 [200]: GET /js/vendor/jquery/jquery.validate.min.js?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38924 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38926 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38930 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38934 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38946 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38956 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38930 [200]: GET /js/vendor/jquery/jquery-ui-timepicker-addon.js?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38960 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38930 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38966 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38934 [200]: GET /js/vendor/jquery/jquery.debounce-1.0.6.js?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38934 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38946 [200]: GET /js/dist/menu_resizer.js?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38946 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38970 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38982 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38966 [200]: GET /js/dist/doclinks.js?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38956 [200]: GET /js/dist/cross_framing_protection.js?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38960 [200]: GET /js/dist/config.js?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38966 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38956 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38960 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38998 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39006 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39016 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38970 [200]: GET /js/dist/functions.js?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38982 [200]: GET /js/dist/navigation.js?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38970 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38982 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38998 [200]: GET /js/dist/indexes.js?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:38998 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39006 [200]: GET /js/dist/common.js?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39016 [200]: GET /js/dist/page_settings.js?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39018 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39006 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39016 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39028 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39038 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39018 [200]: GET /js/vendor/codemirror/lib/codemirror.js?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39050 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39018 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39056 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39028 [200]: GET /js/vendor/codemirror/mode/sql/sql.js?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39066 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39028 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39038 [200]: GET /js/vendor/codemirror/addon/runmode/runmode.js?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39074 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39038 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39050 [200]: GET /js/vendor/codemirror/addon/hint/show-hint.js?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39084 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39056 [200]: GET /js/vendor/codemirror/addon/hint/sql-hint.js?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39050 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39056 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39066 [200]: GET /js/vendor/codemirror/addon/lint/lint.js?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39066 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39074 [200]: GET /js/dist/codemirror/addon/lint/sql-lint.js?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39084 [200]: GET /js/vendor/tracekit.js?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39074 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39100 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39110 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39084 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39124 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39134 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39100 [200]: GET /js/dist/error_report.js?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39110 [200]: GET /js/dist/drag_drop_import.js?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39100 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39110 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39148 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39124 [200]: GET /js/dist/shortcuts_handler.js?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39134 [200]: GET /js/dist/console.js?v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39148 [200]: GET /js/messages.php?l=es&v=5.2.3
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39148 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39124 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39134 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39158 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39170 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39158 [200]: GET /themes/darkwolf/img/logo_right.png
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39170 [200]: GET /themes/dot.gif
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39158 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39170 Closing
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39172 Accepted
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39172 [200]: GET /themes/darkwolf/img/help-alt.svg
+[Tue Dec  1 19:15:34 2026] 127.0.0.1:39172 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39174 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39174 [302]: POST /index.php?route=/
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39174 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39190 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39190 [200]: GET /index.php?route=/
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39190 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39192 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39198 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39212 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39228 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39234 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39248 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39192 [200]: GET /themes/darkwolf/jquery/jquery-ui.css
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39192 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39198 [200]: GET /js/vendor/codemirror/lib/codemirror.css?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39212 [200]: GET /js/vendor/codemirror/addon/hint/show-hint.css?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39198 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39212 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39228 [200]: GET /js/vendor/codemirror/addon/lint/lint.css?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39234 [200]: GET /themes/darkwolf/css/theme.css?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39228 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39234 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39260 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39266 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39248 [200]: GET /js/vendor/jquery/jquery.min.js?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39274 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39288 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39248 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39260 [200]: GET /js/vendor/jquery/jquery-migrate.min.js?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39260 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39300 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39266 [200]: GET /js/vendor/sprintf.js?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39274 [200]: GET /js/dist/ajax.js?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39288 [200]: GET /js/dist/keyhandler.js?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39310 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39300 [200]: GET /js/vendor/jquery/jquery-ui.min.js?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39322 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39310 [200]: GET /js/dist/name-conflict-fixes.js?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39266 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39274 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39288 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39322 [200]: GET /js/vendor/bootstrap/bootstrap.bundle.min.js?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39300 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39310 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39322 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39326 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39342 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39346 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39354 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39326 [200]: GET /js/vendor/js.cookie.js?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39326 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39370 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39342 [200]: GET /js/vendor/jquery/jquery.validate.min.js?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39342 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39346 [200]: GET /js/vendor/jquery/jquery-ui-timepicker-addon.js?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39346 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39374 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39370 [200]: GET /js/dist/menu_resizer.js?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39354 [200]: GET /js/vendor/jquery/jquery.debounce-1.0.6.js?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39370 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39354 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39382 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39374 [200]: GET /js/dist/cross_framing_protection.js?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39374 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39390 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39400 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39406 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39410 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39382 [200]: GET /js/dist/config.js?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39382 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39390 [200]: GET /js/dist/doclinks.js?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39390 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39400 [200]: GET /js/dist/functions.js?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39406 [200]: GET /js/dist/navigation.js?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39406 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39400 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39422 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39410 [200]: GET /js/dist/indexes.js?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39410 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39422 [200]: GET /js/dist/common.js?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39436 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39446 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39436 [200]: GET /js/dist/page_settings.js?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39450 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39422 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39446 [200]: GET /js/dist/home.js?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39466 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39450 [200]: GET /js/vendor/codemirror/lib/codemirror.js?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39470 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39466 [200]: GET /js/vendor/codemirror/mode/sql/sql.js?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39436 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39476 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39446 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39470 [200]: GET /js/vendor/codemirror/addon/runmode/runmode.js?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39486 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39476 [200]: GET /js/vendor/codemirror/addon/hint/show-hint.js?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39498 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39466 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39486 [200]: GET /js/vendor/codemirror/addon/hint/sql-hint.js?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39504 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39470 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39498 [200]: GET /js/vendor/codemirror/addon/lint/lint.js?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39476 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39450 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39486 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39498 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39504 [200]: GET /js/dist/codemirror/addon/lint/sql-lint.js?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39504 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39506 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39514 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39530 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39506 [200]: GET /js/vendor/tracekit.js?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39536 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39514 [200]: GET /js/dist/error_report.js?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39530 [200]: GET /js/dist/drag_drop_import.js?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39544 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39506 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39514 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39530 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39536 [200]: GET /js/dist/shortcuts_handler.js?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39544 [200]: GET /js/dist/console.js?v=5.2.3
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39536 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39544 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39554 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39562 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39554 [200]: GET /themes/darkwolf/img/logo_left.png
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39554 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39562 [200]: GET /themes/dot.gif
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39562 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39564 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39570 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39572 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39574 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39580 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39592 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39564 [200]: GET /themes/darkwolf/img/home.svg
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39570 [200]: GET /themes/darkwolf/img/sign-out.svg
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39572 [200]: GET /themes/darkwolf/img/help.svg
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39574 [200]: GET /themes/darkwolf/img/manual.svg
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39580 [200]: GET /themes/darkwolf/img/gear.svg
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39592 [200]: GET /themes/darkwolf/img/reload.svg
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39564 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39570 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39572 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39574 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39580 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39592 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39606 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39614 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39606 [200]: GET /themes/darkwolf/img/link.svg
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39622 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39614 [200]: GET /themes/darkwolf/img/database-plus.svg
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39630 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39622 [200]: GET /themes/darkwolf/img/tree-expand.svg
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39606 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39630 [200]: GET /themes/darkwolf/img/database.svg
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39614 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39622 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39630 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39638 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39638 [200]: GET /themes/darkwolf/img/host.svg
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39638 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39650 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39666 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39668 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39672 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39684 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39650 [200]: GET /themes/darkwolf/img/sql.svg
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39650 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39666 [200]: GET /themes/darkwolf/img/server.svg
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39668 [200]: GET /themes/darkwolf/img/user-props.svg
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39666 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39668 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39672 [200]: GET /themes/darkwolf/img/export.svg
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39672 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39684 [200]: GET /themes/darkwolf/img/import.svg
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39684 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39686 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39702 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39686 [200]: GET /themes/darkwolf/img/preferences.svg
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39686 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39718 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39702 [200]: GET /themes/darkwolf/img/replication.svg
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39702 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39726 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39742 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39718 [200]: GET /themes/darkwolf/img/database-vars.svg
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39718 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39754 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39726 [200]: GET /themes/darkwolf/img/charset.svg
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39742 [200]: GET /themes/darkwolf/img/database-engine.svg
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39726 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39760 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39742 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39754 [200]: GET /themes/darkwolf/img/plugin.svg
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39762 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39754 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39760 [200]: GET /themes/darkwolf/img/caret-up-stop.svg
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39774 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39760 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39780 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39762 [200]: GET /themes/darkwolf/img/console.svg
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39762 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39774 [200]: GET /themes/darkwolf/img/password.svg
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39780 [200]: GET /themes/darkwolf/img/help-alt.svg
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39774 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39780 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39790 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39790 [200]: GET /themes/darkwolf/img/language.svg
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39790 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39792 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39796 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39806 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39820 Accepted
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39792 [200]: GET /themes/darkwolf/img/theme.svg
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39796 [200]: GET /themes/darkwolf/img/s_attention.png
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39806 [200]: GET /themes/darkwolf/img/notice.svg
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39820 [200]: GET /themes/darkwolf/img/windows.svg
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39792 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39796 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39806 Closing
+[Tue Dec  1 19:15:36 2026] 127.0.0.1:39820 Closing
+[Tue Dec  1 19:15:37 2026] 127.0.0.1:39824 Accepted
+[Tue Dec  1 19:15:37 2026] 127.0.0.1:39824 [200]: POST /index.php?route=/config/get
+[Tue Dec  1 19:15:37 2026] 127.0.0.1:39824 Closing
+[Tue Dec  1 19:15:37 2026] 127.0.0.1:39836 Accepted
+[Tue Dec  1 19:15:37 2026] 127.0.0.1:39846 Accepted
+[Tue Dec  1 19:15:37 2026] 127.0.0.1:39836 [200]: POST /index.php?route=/navigation&ajax_request=1
+[Tue Dec  1 19:15:37 2026] 127.0.0.1:39836 Closing
+[Tue Dec  1 19:15:37 2026] 127.0.0.1:39858 Accepted
+[Tue Dec  1 19:15:37 2026] 127.0.0.1:39846 [200]: POST /index.php?route=/config/get
+[Tue Dec  1 19:15:37 2026] 127.0.0.1:39846 Closing
+[Tue Dec  1 19:15:37 2026] 127.0.0.1:39858 [200]: POST /index.php?route=/version-check
+[Tue Dec  1 19:15:37 2026] 127.0.0.1:39858 Closing
+[Tue Dec  1 19:15:37 2026] 127.0.0.1:39866 Accepted
+[Tue Dec  1 19:15:37 2026] 127.0.0.1:39866 [200]: POST /index.php?route=/config/set
+[Tue Dec  1 19:15:37 2026] 127.0.0.1:39866 Closing
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48466 Accepted
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48466 [200]: GET /themes/darkwolf/img/loading.gif
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48466 Closing
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48480 Accepted
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48480 [200]: GET /index.php?route=/database/structure&db=s2627&ajax_request=true&ajax_page_request=true&_nocache=1796166939214932970&token=406e652b336d723035714535216b537d
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48480 Closing
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48492 Accepted
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48492 [200]: GET /themes/darkwolf/img/search.svg
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48492 Closing
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48494 Accepted
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48504 Accepted
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48494 [200]: GET /themes/darkwolf/img/table-engine.svg
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48514 Accepted
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48504 [200]: GET /themes/darkwolf/img/routine.svg
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48518 Accepted
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48514 [200]: GET /themes/darkwolf/img/event.svg
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48520 Accepted
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48494 Closing
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48504 Closing
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48514 Closing
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48518 [200]: GET /themes/darkwolf/img/flag.svg
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48518 Closing
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48520 [200]: GET /themes/darkwolf/img/designer.svg
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48520 Closing
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48522 Accepted
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48522 [200]: POST /index.php?route=/navigation&ajax_request=1
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48522 Closing
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48532 Accepted
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48540 Accepted
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48532 [200]: GET /themes/darkwolf/img/sort-asc.svg
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48544 Accepted
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48540 [200]: GET /themes/darkwolf/img/bd_browse.png
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48556 Accepted
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48544 [200]: GET /themes/darkwolf/img/bd_select.png
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48560 Accepted
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48532 Closing
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48556 [200]: GET /themes/darkwolf/img/row-plus.svg
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48540 Closing
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48560 [200]: GET /themes/darkwolf/img/favorite-alt.svg
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48562 Accepted
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48544 Closing
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48574 Accepted
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48562 [200]: GET /themes/darkwolf/img/bd_empty.png
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48556 Closing
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48584 Accepted
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48574 [200]: GET /themes/darkwolf/img/minus.svg
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48560 Closing
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48592 Accepted
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48584 [200]: GET /themes/darkwolf/img/table-browse.svg
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48596 Accepted
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48562 Closing
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48592 [200]: GET /themes/darkwolf/img/search-across.svg
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48574 Closing
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48596 [200]: GET /themes/darkwolf/img/shredder.svg
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48584 Closing
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48592 Closing
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48596 Closing
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48598 Accepted
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48598 [200]: GET /themes/darkwolf/img/print.svg
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48610 Accepted
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48598 Closing
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48610 [200]: GET /themes/darkwolf/img/table-analyse.svg
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48610 Closing
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48614 Accepted
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48614 [200]: GET /themes/darkwolf/img/table-plus.svg
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48614 Closing
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48628 Accepted
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48628 [200]: GET /js/dist/database/structure.js?v=5.2.3
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48644 Accepted
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48628 Closing
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48644 [200]: GET /js/dist/table/change.js?v=5.2.3
+[Tue Dec  1 19:15:39 2026] 127.0.0.1:48644 Closing
+[Tue Dec  1 19:15:40 2026] 127.0.0.1:48648 Accepted
+[Tue Dec  1 19:15:40 2026] 127.0.0.1:48648 [200]: GET /themes/darkwolf/img/arrow_ltr.png
+[Tue Dec  1 19:15:40 2026] 127.0.0.1:48648 Closing
+[Tue Dec  1 19:15:40 2026] 127.0.0.1:48664 Accepted
+[Tue Dec  1 19:15:40 2026] 127.0.0.1:48664 [200]: GET /themes/darkwolf/img/tree-collapse.svg
+[Tue Dec  1 19:15:40 2026] 127.0.0.1:48664 Closing
+[Tue Dec  1 19:15:48 2026] 127.0.0.1:48676 Accepted
+[Tue Dec  1 19:15:48 2026] 127.0.0.1:48676 [200]: POST /index.php?route=/database/structure
+[Tue Dec  1 19:15:48 2026] 127.0.0.1:48676 Closing
+[Tue Dec  1 19:15:51 2026] 127.0.0.1:55688 Accepted
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55688 [200]: GET /index.php?route=/sql&db=s2627&table=users&pos=0&ajax_request=true&ajax_page_request=true&_nocache=179616695189687045&token=406e652b336d723035714535216b537d
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55688 Closing
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55698 Accepted
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55698 [200]: GET /themes/darkwolf/img/table.svg
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55698 Closing
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55702 Accepted
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55702 [200]: GET /themes/darkwolf/img/success.svg
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55702 Closing
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55704 Accepted
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55704 [200]: GET /themes/darkwolf/img/edit.svg
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55704 Closing
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55708 Accepted
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55724 Accepted
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55708 [200]: GET /themes/darkwolf/img/chart.svg
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55724 [200]: GET /themes/darkwolf/img/table-view-plus.svg
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55708 Closing
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55724 Closing
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55740 Accepted
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55740 [200]: GET /index.php?route=/recent-table&ajax_request=1&recent_table=1&no_debug=true&_nocache=1796166952287962014&token=406e652b336d723035714535216b537d
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55740 Closing
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55756 Accepted
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55772 Accepted
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55756 [200]: GET /js/dist/makegrid.js?v=5.2.3
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55788 Accepted
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55772 [200]: GET /js/dist/gis_data_editor.js?v=5.2.3
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55796 Accepted
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55788 [200]: GET /js/vendor/jquery/jquery.uitablefilter.js?v=5.2.3
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55806 Accepted
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55756 Closing
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55796 [200]: GET /js/dist/multi_column_sort.js?v=5.2.3
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55772 Closing
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55806 [200]: GET /js/dist/sql.js?v=5.2.3
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55788 Closing
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55796 Closing
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55806 Closing
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55816 Accepted
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55816 [200]: GET /themes/darkwolf/img/s_fulltext.png
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55816 Closing
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55832 Accepted
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55838 Accepted
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55832 [200]: GET /themes/darkwolf/img/col_drop.png
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55838 [200]: GET /themes/darkwolf/img/col_pointer.png
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55832 Closing
+[Tue Dec  1 19:15:52 2026] 127.0.0.1:55838 Closing
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55850 Accepted
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55850 [200]: GET /index.php?route=/table/structure&db=s2627&table=users
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55850 Closing
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55862 Accepted
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55876 Accepted
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55892 Accepted
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55862 [200]: GET /themes/darkwolf/jquery/jquery-ui.css
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55862 Closing
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55900 Accepted
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55906 Accepted
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55910 Accepted
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55900 [200]: GET /js/vendor/codemirror/addon/lint/lint.css?v=5.2.3
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55876 [200]: GET /js/vendor/codemirror/lib/codemirror.css?v=5.2.3
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55892 [200]: GET /js/vendor/codemirror/addon/hint/show-hint.css?v=5.2.3
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55906 [200]: GET /themes/darkwolf/css/theme.css?v=5.2.3
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55900 Closing
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55876 Closing
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55892 Closing
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55906 Closing
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55916 Accepted
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55910 [200]: GET /js/vendor/jquery/jquery.min.js?v=5.2.3
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55910 Closing
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55932 Accepted
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55946 Accepted
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55952 Accepted
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55916 [200]: GET /js/vendor/jquery/jquery-migrate.min.js?v=5.2.3
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55916 Closing
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55932 [200]: GET /js/vendor/sprintf.js?v=5.2.3
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55932 Closing
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55946 [200]: GET /js/dist/ajax.js?v=5.2.3
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55952 [200]: GET /js/dist/keyhandler.js?v=5.2.3
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55954 Accepted
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55946 Closing
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55952 Closing
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55968 Accepted
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55974 Accepted
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55986 Accepted
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55988 Accepted
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55954 [200]: GET /js/vendor/jquery/jquery-ui.min.js?v=5.2.3
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55968 [200]: GET /js/dist/name-conflict-fixes.js?v=5.2.3
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55954 Closing
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55968 Closing
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55974 [200]: GET /js/vendor/bootstrap/bootstrap.bundle.min.js?v=5.2.3
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55974 Closing
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55998 Accepted
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55986 [200]: GET /js/vendor/js.cookie.js?v=5.2.3
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55986 Closing
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:56012 Accepted
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55988 [200]: GET /js/vendor/jquery/jquery.validate.min.js?v=5.2.3
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55988 Closing
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:56028 Accepted
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55998 [200]: GET /js/vendor/jquery/jquery-ui-timepicker-addon.js?v=5.2.3
+[Tue Dec  1 19:15:54 2026] 127.0.0.1:55998 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56030 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56012 [200]: GET /js/vendor/jquery/jquery.debounce-1.0.6.js?v=5.2.3
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56042 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56012 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56028 [200]: GET /js/dist/menu_resizer.js?v=5.2.3
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56028 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56058 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56064 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56030 [200]: GET /js/dist/cross_framing_protection.js?v=5.2.3
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56058 [200]: GET /js/dist/doclinks.js?v=5.2.3
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56042 [200]: GET /js/dist/config.js?v=5.2.3
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56066 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56030 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56058 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56042 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56078 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56064 [200]: GET /js/dist/functions.js?v=5.2.3
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56064 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56066 [200]: GET /js/dist/navigation.js?v=5.2.3
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56066 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56082 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56094 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56078 [200]: GET /js/dist/indexes.js?v=5.2.3
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56078 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56100 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56082 [200]: GET /js/dist/common.js?v=5.2.3
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56082 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56108 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56100 [200]: GET /js/vendor/codemirror/lib/codemirror.js?v=5.2.3
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56094 [200]: GET /js/dist/page_settings.js?v=5.2.3
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56124 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56108 [200]: GET /js/vendor/codemirror/mode/sql/sql.js?v=5.2.3
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56094 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56108 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56100 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56132 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56136 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56124 [200]: GET /js/vendor/codemirror/addon/runmode/runmode.js?v=5.2.3
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56152 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56124 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56132 [200]: GET /js/vendor/codemirror/addon/hint/show-hint.js?v=5.2.3
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56132 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56154 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56136 [200]: GET /js/vendor/codemirror/addon/hint/sql-hint.js?v=5.2.3
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56152 [200]: GET /js/vendor/codemirror/addon/lint/lint.js?v=5.2.3
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56136 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56152 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56166 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56154 [200]: GET /js/dist/codemirror/addon/lint/sql-lint.js?v=5.2.3
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56154 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56166 [200]: GET /js/vendor/tracekit.js?v=5.2.3
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56166 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56180 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56192 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56206 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56214 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56180 [200]: GET /js/dist/error_report.js?v=5.2.3
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56180 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56192 [200]: GET /js/dist/drag_drop_import.js?v=5.2.3
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56206 [200]: GET /js/dist/shortcuts_handler.js?v=5.2.3
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56192 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56206 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56230 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56214 [200]: GET /js/dist/console.js?v=5.2.3
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56214 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56234 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56230 [200]: GET /js/dist/table/structure.js?v=5.2.3
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56244 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56230 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56234 [200]: GET /themes/darkwolf/img/logo_left.png
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56244 [200]: GET /themes/dot.gif
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56234 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56244 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56260 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56260 [200]: GET /themes/darkwolf/img/arrow_ltr.png
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56260 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56274 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56282 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56298 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56300 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56302 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56312 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56274 [200]: GET /themes/darkwolf/img/home.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56274 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56282 [200]: GET /themes/darkwolf/img/sign-out.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56282 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56298 [200]: GET /themes/darkwolf/img/help.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56298 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56300 [200]: GET /themes/darkwolf/img/manual.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56302 [200]: GET /themes/darkwolf/img/gear.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56300 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56302 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56312 [200]: GET /themes/darkwolf/img/reload.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56312 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56316 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56326 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56340 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56354 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56356 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56362 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56316 [200]: GET /themes/darkwolf/img/link.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56326 [200]: GET /themes/darkwolf/img/database-plus.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56340 [200]: GET /themes/darkwolf/img/database.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56354 [200]: GET /themes/darkwolf/img/tree-expand.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56356 [200]: GET /themes/darkwolf/img/table-engine.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56362 [200]: GET /themes/darkwolf/img/import.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56316 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56326 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56340 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56354 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56356 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56362 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56366 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56370 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56378 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56384 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56398 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56404 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56366 [200]: GET /themes/darkwolf/img/search.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56370 [200]: GET /themes/darkwolf/img/user-props.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56378 [200]: GET /themes/darkwolf/img/row-plus.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56384 [200]: GET /themes/darkwolf/img/host.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56398 [200]: GET /themes/darkwolf/img/table-browse.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56404 [200]: GET /themes/darkwolf/img/export.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56366 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56370 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56378 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56384 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56398 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56404 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56408 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56424 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56428 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56434 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56436 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56444 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56408 [200]: GET /themes/darkwolf/img/sql.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56424 [200]: GET /themes/darkwolf/img/caret-up-stop.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56408 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56424 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56428 [200]: GET /themes/darkwolf/img/table.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56428 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56434 [200]: GET /themes/darkwolf/img/preferences.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56434 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56448 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56436 [200]: GET /themes/darkwolf/img/flag.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56444 [200]: GET /themes/darkwolf/img/minus.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56454 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56466 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56436 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56444 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56476 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56448 [200]: GET /themes/darkwolf/img/edit.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56448 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56454 [200]: GET /themes/darkwolf/img/designer.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56454 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56480 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56476 [200]: GET /themes/darkwolf/img/key-primary.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56466 [200]: GET /themes/darkwolf/img/key.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56476 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56466 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56480 [200]: GET /themes/darkwolf/img/console.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56480 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56496 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56508 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56512 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56518 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56496 [200]: GET /themes/darkwolf/img/field-index-uinique.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56496 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56508 [200]: GET /themes/darkwolf/img/field-index.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56508 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56526 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56512 [200]: GET /themes/darkwolf/img/print.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56512 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56530 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56518 [200]: GET /themes/darkwolf/img/table-analyse.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56518 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56526 [200]: GET /themes/darkwolf/img/field-spatial.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56530 [200]: GET /themes/darkwolf/img/field-index-text.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56546 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56526 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56530 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56546 [200]: GET /themes/darkwolf/img/help-alt.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56546 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56554 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56564 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56574 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56576 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56554 [200]: GET /themes/darkwolf/img/col-move.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56580 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56554 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56564 [200]: GET /themes/darkwolf/img/notice.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56564 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56574 [200]: GET /themes/darkwolf/img/wizard.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56574 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56576 [200]: GET /themes/darkwolf/img/b_rename.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56576 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56580 [200]: GET /themes/darkwolf/img/windows.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56580 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56596 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56596 [200]: GET /themes/darkwolf/img/optimize.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56596 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56600 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56600 [200]: POST /index.php?route=/config/get
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56600 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56614 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56622 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56614 [200]: POST /index.php?route=/navigation&ajax_request=1
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56614 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56624 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56622 [200]: POST /index.php?route=/config/get
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56622 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56624 [200]: GET /index.php?route=/recent-table&ajax_request=1&recent_table=1&no_debug=true&_nocache=1796166955564241740&token=406e652b336d723035714535216b537d
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56624 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56630 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56636 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56630 [200]: GET /themes/darkwolf/img/tree-collapse.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56636 [200]: GET /themes/darkwolf/img/table-plus.svg
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56630 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56636 Closing
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56646 Accepted
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56646 [200]: POST /index.php?route=/config/set
+[Tue Dec  1 19:15:55 2026] 127.0.0.1:56646 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56658 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56658 [200]: GET /index.php?route=/sql&db=s2627&table=users&pos=0
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56658 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56674 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56684 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56696 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56702 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56704 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56674 [200]: GET /themes/darkwolf/jquery/jquery-ui.css
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56674 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56712 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56684 [200]: GET /js/vendor/codemirror/lib/codemirror.css?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56684 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56696 [200]: GET /js/vendor/codemirror/addon/hint/show-hint.css?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56696 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56716 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56702 [200]: GET /js/vendor/codemirror/addon/lint/lint.css?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56702 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56704 [200]: GET /themes/darkwolf/css/theme.css?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56704 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56732 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56712 [200]: GET /js/vendor/jquery/jquery.min.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56746 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56712 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56716 [200]: GET /js/vendor/jquery/jquery-migrate.min.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56716 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56732 [200]: GET /js/vendor/sprintf.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56732 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56756 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56746 [200]: GET /js/dist/ajax.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56746 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56772 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56780 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56756 [200]: GET /js/dist/keyhandler.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56756 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56794 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56802 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56772 [200]: GET /js/vendor/jquery/jquery-ui.min.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56772 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56818 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56794 [200]: GET /js/vendor/bootstrap/bootstrap.bundle.min.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56780 [200]: GET /js/dist/name-conflict-fixes.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56794 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56780 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56802 [200]: GET /js/vendor/js.cookie.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56802 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56824 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56828 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56818 [200]: GET /js/vendor/jquery/jquery.validate.min.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56824 [200]: GET /js/vendor/jquery/jquery-ui-timepicker-addon.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56818 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56828 [200]: GET /js/vendor/jquery/jquery.debounce-1.0.6.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56824 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56828 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56844 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56854 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56858 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56844 [200]: GET /js/dist/menu_resizer.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56844 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56870 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56854 [200]: GET /js/dist/cross_framing_protection.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56858 [200]: GET /js/dist/config.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56854 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56858 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56872 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56870 [200]: GET /js/dist/doclinks.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56870 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56888 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56872 [200]: GET /js/dist/functions.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56890 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56888 [200]: GET /js/dist/navigation.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56894 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56890 [200]: GET /js/dist/indexes.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56898 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56894 [200]: GET /js/dist/common.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56888 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56872 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56890 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56894 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56902 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56898 [200]: GET /js/dist/page_settings.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56898 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56902 [200]: GET /js/vendor/jquery/jquery.uitablefilter.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56902 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56914 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56918 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56920 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56934 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56942 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56914 [200]: GET /js/dist/table/change.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56914 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56918 [200]: GET /js/dist/gis_data_editor.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56918 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56920 [200]: GET /js/dist/multi_column_sort.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56920 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56934 [200]: GET /js/dist/makegrid.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56934 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56942 [200]: GET /js/dist/sql.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56942 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56950 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56952 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56950 [200]: GET /js/vendor/codemirror/lib/codemirror.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56950 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56966 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56952 [200]: GET /js/vendor/codemirror/mode/sql/sql.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56952 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56968 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56976 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56966 [200]: GET /js/vendor/codemirror/addon/runmode/runmode.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56968 [200]: GET /js/vendor/codemirror/addon/hint/show-hint.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56978 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56976 [200]: GET /js/vendor/codemirror/addon/hint/sql-hint.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56978 [200]: GET /js/vendor/codemirror/addon/lint/lint.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56966 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56968 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56976 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56978 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56986 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56988 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56986 [200]: GET /js/dist/codemirror/addon/lint/sql-lint.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56986 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57002 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56988 [200]: GET /js/vendor/tracekit.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:56988 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57004 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57014 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57022 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57002 [200]: GET /js/dist/error_report.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57002 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57004 [200]: GET /js/dist/drag_drop_import.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57004 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57014 [200]: GET /js/dist/shortcuts_handler.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57014 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57022 [200]: GET /js/dist/console.js?v=5.2.3
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57022 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57036 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57038 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57036 [200]: GET /themes/darkwolf/img/logo_left.png
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57036 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57038 [200]: GET /themes/dot.gif
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57038 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57040 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57042 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57040 [200]: GET /themes/darkwolf/img/s_fulltext.png
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57040 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57042 [200]: GET /themes/darkwolf/img/arrow_ltr.png
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57042 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57052 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57052 [200]: GET /themes/darkwolf/img/home.svg
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57052 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57058 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57062 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57078 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57090 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57100 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57102 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57058 [200]: GET /themes/darkwolf/img/sign-out.svg
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57062 [200]: GET /themes/darkwolf/img/help.svg
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57058 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57062 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57078 [200]: GET /themes/darkwolf/img/manual.svg
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57078 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57090 [200]: GET /themes/darkwolf/img/gear.svg
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57100 [200]: GET /themes/darkwolf/img/reload.svg
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57090 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57100 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57102 [200]: GET /themes/darkwolf/img/link.svg
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57102 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57112 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57118 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57128 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57140 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57148 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57112 [200]: GET /themes/darkwolf/img/database.svg
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57112 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57118 [200]: GET /themes/darkwolf/img/tree-expand.svg
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57118 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57128 [200]: GET /themes/darkwolf/img/table.svg
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57128 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57158 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57140 [200]: GET /themes/darkwolf/img/database-plus.svg
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57140 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57148 [200]: GET /themes/darkwolf/img/search.svg
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57148 Closing
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57160 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57174 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57190 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57196 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57210 Accepted
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57158 [200]: GET /themes/darkwolf/img/row-plus.svg
+[Tue Dec  1 19:15:57 2026] 127.0.0.1:57158 Closing
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57222 Accepted
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57160 [200]: GET /themes/darkwolf/img/sql.svg
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57174 [200]: GET /themes/darkwolf/img/preferences.svg
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57190 [200]: GET /themes/darkwolf/img/caret-up-stop.svg
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57196 [200]: GET /themes/darkwolf/img/flag.svg
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57222 [200]: GET /themes/darkwolf/img/host.svg
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57210 [200]: GET /themes/darkwolf/img/user-props.svg
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57160 Closing
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57174 Closing
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57190 Closing
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57196 Closing
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57222 Closing
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57210 Closing
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57238 Accepted
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57250 Accepted
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57252 Accepted
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57256 Accepted
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57264 Accepted
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57266 Accepted
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57238 [200]: GET /themes/darkwolf/img/import.svg
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57238 Closing
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57250 [200]: GET /themes/darkwolf/img/table-engine.svg
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57250 Closing
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57272 Accepted
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57252 [200]: GET /themes/darkwolf/img/export.svg
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57256 [200]: GET /themes/darkwolf/img/table-browse.svg
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57288 Accepted
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57252 Closing
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57256 Closing
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57272 [200]: GET /themes/darkwolf/img/minus.svg
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57264 [200]: GET /themes/darkwolf/img/console.svg
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57266 [200]: GET /themes/darkwolf/img/success.svg
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57288 [200]: GET /themes/darkwolf/img/edit.svg
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57272 Closing
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57264 Closing
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57266 Closing
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57288 Closing
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57292 Accepted
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57298 Accepted
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57314 Accepted
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57330 Accepted
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57292 [200]: GET /themes/darkwolf/img/print.svg
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57298 [200]: GET /themes/darkwolf/img/chart.svg
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57314 [200]: GET /themes/darkwolf/img/table-view-plus.svg
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57330 [200]: GET /themes/darkwolf/img/windows.svg
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57292 Closing
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57298 Closing
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57314 Closing
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57330 Closing
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57336 Accepted
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57336 [200]: POST /index.php?route=/config/get
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57336 Closing
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57338 Accepted
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57350 Accepted
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57338 [200]: POST /index.php?route=/navigation&ajax_request=1
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57338 Closing
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57356 Accepted
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57350 [200]: POST /index.php?route=/config/get
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57350 Closing
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57356 [200]: GET /index.php?route=/recent-table&ajax_request=1&recent_table=1&no_debug=true&_nocache=1796166958276530185&token=406e652b336d723035714535216b537d
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57356 Closing
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57362 Accepted
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57362 [200]: GET /themes/darkwolf/img/col_drop.png
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57362 Closing
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57366 Accepted
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57366 [200]: GET /themes/darkwolf/img/col_pointer.png
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:57366 Closing
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:54008 Accepted
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:54024 Accepted
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:54008 [200]: GET /themes/darkwolf/img/tree-collapse.svg
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:54024 [200]: GET /themes/darkwolf/img/table-plus.svg
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:54008 Closing
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:54024 Closing
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:54036 Accepted
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:54036 [200]: POST /index.php?route=/config/set
+[Tue Dec  1 19:15:58 2026] 127.0.0.1:54036 Closing
+[Tue Dec  1 19:39:53 2026] 127.0.0.1:47568 Accepted
+[Tue Dec  1 19:39:53 2026] 127.0.0.1:47568 [200]: POST /index.php?route=/
+[Tue Dec  1 19:39:53 2026] 127.0.0.1:47568 Closing
+[Tue Dec  1 19:41:17 2026] 127.0.0.1:38500 Accepted
+[Tue Dec  1 19:41:17 2026] 127.0.0.1:38500 [200]: POST /index.php?route=/
+[Tue Dec  1 19:41:17 2026] 127.0.0.1:38500 Closing
+[Tue Dec  1 19:41:18 2026] 127.0.0.1:38508 Accepted
+[Tue Dec  1 19:41:18 2026] 127.0.0.1:38508 [200]: POST /index.php?route=/
+[Tue Dec  1 19:41:18 2026] 127.0.0.1:38508 Closing
+[Tue Dec  1 19:41:19 2026] 127.0.0.1:48976 Accepted
+[Tue Dec  1 19:41:19 2026] 127.0.0.1:48976 [200]: POST /index.php?route=/
+[Tue Dec  1 19:41:19 2026] 127.0.0.1:48976 Closing
+[Tue Dec  1 19:41:19 2026] 127.0.0.1:48990 Accepted
+[Tue Dec  1 19:41:19 2026] 127.0.0.1:48996 Accepted
+[Tue Dec  1 19:41:19 2026] 127.0.0.1:49008 Accepted
+[Tue Dec  1 19:41:19 2026] 127.0.0.1:48990 [200]: GET /themes/darkwolf/img/help-alt.svg
+[Tue Dec  1 19:41:19 2026] 127.0.0.1:48990 Closing
+[Tue Dec  1 19:41:19 2026] 127.0.0.1:48996 [200]: GET /themes/darkwolf/img/logo_right.png
+[Tue Dec  1 19:41:19 2026] 127.0.0.1:48996 Closing
+[Tue Dec  1 19:41:19 2026] 127.0.0.1:49008 [200]: GET /themes/darkwolf/img/error.svg
+[Tue Dec  1 19:41:19 2026] 127.0.0.1:49008 Closing

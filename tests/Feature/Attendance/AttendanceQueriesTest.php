@@ -115,6 +115,39 @@ class AttendanceQueriesTest extends TestCase
         $this->assertTrue($found->markMatrix->has($worker->id.'|2026-11-20'));
     }
 
+    public function test_marks_are_paired_by_order_when_device_only_reports_in(): void
+    {
+        $user = $this->workerWithRole(2009);
+        $this->mark($user, '2026-11-20', '08:00:00', 'IN');
+        $this->mark($user, '2026-11-20', '12:00:00', 'IN');
+        $this->mark($user, '2026-11-20', '13:00:00', 'IN');
+        $this->mark($user, '2026-11-20', '17:00:00', 'IN');
+
+        $pairs = app(AttendanceQueries::class)->pairMarks(
+            app(AttendanceQueries::class)->personal($user->id, '2026-11-20', '2026-11-20')
+        );
+
+        $this->assertCount(2, $pairs);
+        $this->assertSame('08:00:00', $pairs[0]['in']->time);
+        $this->assertSame('12:00:00', $pairs[0]['out']->time);
+        $this->assertSame('13:00:00', $pairs[1]['in']->time);
+        $this->assertSame('17:00:00', $pairs[1]['out']->time);
+    }
+
+    public function test_first_and_last_mark_are_used_for_the_pdf_exit_column(): void
+    {
+        $user = $this->workerWithRole(2010);
+        $this->mark($user, '2026-11-20', '08:00:00', 'IN');
+        $this->mark($user, '2026-11-20', '12:30:00', 'IN');
+        $this->mark($user, '2026-11-20', '17:45:00', 'IN');
+
+        $marks = app(AttendanceQueries::class)->personal($user->id, '2026-11-20', '2026-11-20');
+        $entryExit = app(AttendanceQueries::class)->firstAndLast($marks);
+
+        $this->assertSame('08:00:00', $entryExit['in']->time);
+        $this->assertSame('17:45:00', $entryExit['out']->time);
+    }
+
     public function test_marks_are_paired_by_event_and_unpaired_are_visible(): void
     {
         $user = $this->workerWithRole(2006);

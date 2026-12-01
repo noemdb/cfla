@@ -3,8 +3,10 @@
 namespace App\Http\Controllers\Admin\Attendance;
 
 use App\Http\Controllers\Controller;
+use App\Models\app\Entity\Autoridad;
 use App\Models\app\Entity\Institucion;
 use App\Models\app\Entity\AssitSchedule;
+use App\Models\app\Entity\Pescolar;
 use App\Models\sys\Cargo;
 use App\Services\Attendance\AttendanceQueries;
 use Barryvdh\DomPDF\Facade\Pdf;
@@ -49,14 +51,11 @@ class AttendanceReportController extends Controller
                 $marks = $worker->relationLoaded('markMatrix')
                     ? $worker->markMatrix->get($worker->id.'|'.$key, collect())
                     : collect();
-                $pairs = $queries->pairMarks($marks);
-
-                $first = $pairs[0] ?? ['in' => null, 'out' => null];
-                $last = $pairs !== [] ? $pairs[count($pairs) - 1] : $first;
+                $entryExit = $queries->firstAndLast($marks);
 
                 $byDate[$key] = [
-                    'in' => $first['in']?->time ?? '--:--',
-                    'out' => ($last['out'] ?? $first['out'])?->time ?? '--:--',
+                    'in' => $entryExit['in']?->time ?? '',
+                    'out' => $entryExit['out']?->time ?? '',
                 ];
             }
 
@@ -85,6 +84,14 @@ class AttendanceReportController extends Controller
             'cargo' => ! empty($data['cargo_id']) ? Cargo::find($data['cargo_id']) : null,
             'schedule' => ! empty($data['assit_schedule_id']) ? AssitSchedule::find($data['assit_schedule_id']) : null,
             'institucion' => Institucion::first(),
+            'pescolar' => Pescolar::orderByDesc('id')->first(),
+            'autoridad' => Autoridad::query()
+                ->where(function ($q): void {
+                    $q->where('position', 'like', '%ADMINISTRAD%')
+                        ->orWhere('position', 'like', '%DIRECTOR%');
+                })
+                ->orderByDesc('id')
+                ->first(),
         ])->setPaper('letter', 'landscape');
 
         return $pdf->stream(sprintf(

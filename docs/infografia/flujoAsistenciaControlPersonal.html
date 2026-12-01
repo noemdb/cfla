@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Infografía: Módulo de Asistencia · Control de Personal · CFLA 2026</title>
+<style>
+  :root{
+    --bg:#020617; --panel:#0b1220; --panel-2:#111827; --line:rgba(255,255,255,.08);
+    --text:#e5e7eb; --muted:#94a3b8; --emerald:#34d399; --cyan:#22d3ee;
+    --amber:#fbbf24; --violet:#a78bfa; --rose:#fb7185;
+  }
+  *{box-sizing:border-box}
+  html,body{margin:0;height:100%}
+  body{
+    font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+    background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased;
+  }
+  .deck{position:relative;width:100%;height:100dvh;overflow:hidden}
+  .slide{
+    position:absolute;inset:0;overflow-y:auto;opacity:0;transform:translateX(28px);
+    pointer-events:none;transition:opacity .35s ease,transform .35s ease;
+  }
+  .slide.active{opacity:1;transform:none;pointer-events:auto}
+  .slide-inner{max-width:1280px;margin:0 auto;padding:88px 32px 96px}
+  .eyebrow{font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--emerald)}
+  h1{font-size:clamp(34px,5vw,64px);line-height:1.05;margin:14px 0 18px;letter-spacing:-.03em}
+  h2{font-size:clamp(26px,3.4vw,42px);line-height:1.12;margin:0 0 12px;letter-spacing:-.02em}
+  h3{font-size:15px;margin:0 0 8px;color:#fff}
+  p{color:var(--muted);line-height:1.65;margin:0 0 12px}
+  .lead{font-size:17px;max-width:760px}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 28px}
+  .chip{font-size:11px;font-weight:700;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted)}
+  .grid{display:grid;gap:16px}
+  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
+  @media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}}
+  .card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));border:1px solid var(--line);border-radius:16px;padding:20px}
+  .card.accent-emerald{border-top:3px solid var(--emerald)}
+  .card.accent-cyan{border-top:3px solid var(--cyan)}
+  .card.accent-amber{border-top:3px solid var(--amber)}
+  .card.accent-violet{border-top:3px solid var(--violet)}
+  .card.accent-rose{border-top:3px solid var(--rose)}
+  .kpi{font-size:34px;font-weight:800;letter-spacing:-.04em;color:#fff;line-height:1}
+  .kpi-label{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-top:8px}
+  .num{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:9px;background:rgba(52,211,153,.12);color:var(--emerald);font-weight:800;font-size:13px;margin-bottom:10px}
+  ul.clean{list-style:none;padding:0;margin:10px 0 0}
+  ul.clean li{position:relative;padding-left:20px;margin:0 0 9px;color:var(--muted);font-size:14px}
+  ul.clean li:before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:2px;background:var(--emerald)}
+  .flow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin-top:18px}
+  .step{flex:1 1 150px;min-width:150px;border:1px solid var(--line);border-radius:14px;padding:16px;background:rgba(255,255,255,.025)}
+  .step small{display:block;color:var(--emerald);font-weight:800;letter-spacing:.1em;font-size:10px;margin-bottom:6px}
+  .arrow{align-self:center;color:var(--emerald);font-size:20px}
+  .tree{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:2;color:var(--muted);background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;padding:18px;overflow:auto}
+  .tree b{color:#fff;font-weight:700}
+  .tree .em{color:var(--emerald)}
+  table{width:100%;border-collapse:collapse;font-size:12px;margin-top:14px}
+  th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;color:var(--muted)}
+  th{background:rgba(255,255,255,.05);color:#fff;font-size:10px;text-transform:uppercase;letter-spacing:.08em}
+  td.ok{color:var(--emerald);font-weight:700}
+  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--cyan);background:rgba(34,211,238,.08);padding:2px 6px;border-radius:5px}
+  .note{font-size:12px;color:var(--amber);background:rgba(251,191,36,.07);border-left:3px solid var(--amber);padding:10px 14px;border-radius:0 8px 8px 0;margin-top:14px}
+  .route{font-family:ui-monospace,monospace;font-size:12px;color:var(--cyan)}
+  .topbar{position:fixed;top:0;left:0;right:0;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:rgba(2,6,23,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:20}
+  .brand{font-size:12px;font-weight:800;letter-spacing:.16em;color:#fff}
+  .brand span{color:var(--emerald)}
+  .counter{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .progress{position:fixed;top:58px;left:0;height:2px;background:linear-gradient(90deg,var(--emerald),var(--cyan));z-index:21;transition:width .3s ease}
+  .nav{position:fixed;bottom:22px;left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:20}
+  button{font:inherit;cursor:pointer;border:1px solid var(--line);background:rgba(15,23,42,.9);color:var(--text);border-radius:10px;padding:9px 16px;font-size:12px;font-weight:700}
+  button:hover{border-color:var(--emerald);color:var(--emerald)}
+  button:disabled{opacity:.35;cursor:default}
+  .dots{display:flex;gap:6px;align-items:center}
+  .dot{width:7px;height:7px;border-radius:999px;background:rgba(255,255,255,.18);cursor:pointer}
+  .dot.on{background:var(--emerald);width:20px}
+  @media print{
+    .deck{height:auto;overflow:visible}
+    .slide{position:relative;opacity:1!important;transform:none!important;page-break-after:always;display:block}
+    .topbar,.nav,.progress{display:none}
+    .slide-inner{padding:36px 24px}
+    body{background:#fff;color:#111}
+    p,td,li{color:#333}
+    h1,h2,h3,.kpi{color:#111}
+    .card{background:#fff;border-color:#ddd}
+  }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <div class="brand">SAEFL <span>/</span> ASISTENCIA · CFLA 2026</div>
+  <div class="counter"><span id="current">1</span> / <span id="total">11</span></div>
+</div>
+<div class="progress" id="progress" style="width:9%"></div>
+
+<div class="deck" id="deck">
+
+  <!-- 1 PORTADA -->
+  <section class="slide active">
+    <div class="slide-inner">
+      <div class="eyebrow">Presentación técnica · PLAN-ASISTENCIA-001</div>
+      <h1>Módulo de Asistencia<br><span style="color:var(--emerald)">Control de Personal</span></h1>
+      <p class="lead">Reimplementación del control de asistencia del SAEFL legado (`s2526`) en el proyecto `cfla`, con importación verificable, horarios jerárquicos, reportes matriciales y gestión de personal.</p>
+      <div class="chips">
+        <span class="chip">Laravel 10 · Livewire 3</span>
+        <span class="chip">PHP 8.2 · MySQL s2627</span>
+        <span class="chip">Dompdf 3.1</span>
+        <span class="chip">67 pruebas verdes</span>
+        <span class="chip">7 rutas activas</span>
+      </div>
+      <div class="grid g4">
+        <div class="card accent-emerald"><div class="kpi">18</div><div class="kpi-label">Horarios legacy</div></div>
+        <div class="card accent-cyan"><div class="kpi">5</div><div class="kpi-label">Fases entregadas</div></div>
+        <div class="card accent-amber"><div class="kpi">6.049</div><div class="kpi-label">Marcaciones de prueba</div></div>
+        <div class="card accent-violet"><div class="kpi">6</div><div class="kpi-label">Migraciones aditivas</div></div>
+      </div>
+      <div class="note">Ruta base: <code>/admon/attendance</code> · Acceso únicamente con <code>is_attendance = 1</code></div>
+    </div>
+  </section>
+
+  <!-- 2 PANORAMA -->
+  <section class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow">01 · Panorama</div>
+      <h2>Qué resuelve y qué no</h2>
+      <p class="lead">El legado mostraba marcaciones; no calculaba tardanzas ni ausencias. El módulo conserva esa semántica y elimina los defectos operativos del importador y de los reportes.</p>
+      <div class="grid g2">
+        <div class="card accent-emerald">
+          <h3>Incluido</h3>
+          <ul class="clean">
+            <li>Carga de CSV con vista previa sin escritura.</li>
+            <li>Idempotencia por trabajador + fecha/hora + evento.</li>
+            <li>Jerarquía horario → semana → día → turno → hora.</li>
+            <li>Reportes grupal, personal y PDF matricial.</li>
+            <li>Gestión de trabajadores, perfiles, roles y cargos.</li>
+            <li>Permisos y observaciones informativos y auditados.</li>
+          </ul>
+        </div>
+        <div class="card accent-rose">
+          <h3>Fuera de alcance</h3>
+          <ul class="clean">
+            <li>Cálculo de tardanzas, ausentismo o sanciones.</li>
+            <li>Tolerancias, feriados y turnos nocturnos.</li>
+            <li>Integración en tiempo real con el reloj biométrico.</li>
+            <li>Reemplazo del formato de exportación del dispositivo.</li>
+            <li>Migración de históricos sin dump validado.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 ARQUITECTURA -->
+  <section class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow">02 · Arquitectura</div>
+      <h2>Capas y componentes</h2>
+      <div class="grid g3">
+        <div class="card accent-cyan"><h3>HTTP / Livewire</h3><p>7 rutas bajo <code>/admon/attendance</code>. Componentes: portada, importación, horarios, personal, notas y reportes.</p></div>
+        <div class="card accent-emerald"><h3>Servicios</h3><p><code>ImportAttendanceCsv</code>, <code>AttendanceQueries</code>, <code>LegacyScheduleImporter</code>. Reglas fuera de las vistas.</p></div>
+        <div class="card accent-violet"><h3>Persistencia</h3><p><code>attendance_marks</code>, <code>attendance_notes</code>, catálogos legacy. Sin borrados físicos.</p></div>
+      </div>
+      <div class="tree" style="margin-top:18px">
+<b>/admon/attendance</b>
+├── <span class="em">index</span>        · portada con accesos
+├── <span class="em">import</span>       · CSV → preview → confirmación
+├── <span class="em">schedules</span>    · horario → semana → día → turno → hora
+├── <span class="em">personnel</span>    · trabajadores · roles · cargos
+├── <span class="em">notes</span>        · permisos y observaciones
+├── <span class="em">report</span>       · formatos grupal / personal
+└── <span class="em">report/pdf</span>   · matriz imprimible Dompdf
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 AUTORIZACIÓN -->
+  <section class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow">03 · Autorización</div>
+      <h2>Una sola llave: <code>is_attendance</code></h2>
+      <div class="flow">
+        <div class="step"><small>GATE</small><b>manage-attendance</b><p>Devuelve únicamente <code>isAttendance()</code>. <code>is_admin</code> no da acceso.</p></div>
+        <div class="arrow">→</div>
+        <div class="step"><small>RUTAS</small><b>can:manage-attendance</b><p>Grupo propio fuera de <code>/admin</code>, con <code>auth</code> y bitácora.</p></div>
+        <div class="arrow">→</div>
+        <div class="step"><small>LIVEWIRE</small><b>authorize en mount()</b><p>La actualización directa no evade el Gate.</p></div>
+        <div class="arrow">→</div>
+        <div class="step"><small>LOGIN</small><b>destino correcto</b><p>Usuario sin otro rol → módulo; sin rol → <code>/welcome</code>.</p></div>
+      </div>
+      <div class="grid g2" style="margin-top:18px">
+        <div class="card accent-emerald"><h3>Quién concede el flag</h3><p>Solo administradores, desde <code>Admin › Usuarios</code> o desde <code>personnel</code>. El cambio escribe bitácora <code>attendance_access_changed</code>.</p></div>
+        <div class="card accent-amber"><h3>Regla endurecida</h3><p>Un usuario con <code>is_attendance</code> no puede activarse a sí mismo ni alterar <code>is_profesor</code>, <code>is_director</code> u otros flags globales.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 IMPORTACIÓN -->
+  <section class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow">04 · Captura</div>
+      <h2>Importación CSV verificable</h2>
+      <div class="flow">
+        <div class="step"><small>1</small><b>Subir</b><p>Disco privado, UUID de lote, delimitador y codificación viajan con el lote.</p></div>
+        <div class="arrow">→</div>
+        <div class="step"><small>2</small><b>Previsualizar</b><p>Filas aceptadas, duplicadas y rechazadas con motivo. Cero escrituras.</p></div>
+        <div class="arrow">→</div>
+        <div class="step"><small>3</small><b>Confirmar</b><p>Inserción por bloques con <code>insertOrIgnore</code> en transacción.</p></div>
+        <div class="arrow">→</div>
+        <div class="step"><small>4</small><b>Verificar</b><p>Conteos explicables y limpieza del archivo temporal.</p></div>
+      </div>
+      <div class="grid g3" style="margin-top:18px">
+        <div class="card accent-emerald"><h3>Contrato de columnas</h3><p>0 usuario BIO · 1 <code>work_id</code> · 2 tarjeta · 3 fecha · 4 hora · 5 dirección · 6 evento.</p></div>
+        <div class="card accent-cyan"><h3>Identidad del evento</h3><p><code>work_id + event_at + event_code</code>. Dos personas pueden marcar en el mismo segundo.</p></div>
+        <div class="card accent-rose"><h3>Defectos corregidos</h3><p>D1 tarjeta, D2 preview, D3 delimitador, D4 ruta, D5 timestamp global, D6 transacción, D7 nulos.</p></div>
+      </div>
+      <div class="note">El dispositivo envía todas las marcas con <code>in_out = IN</code>; la salida se infiere cronológicamente, como en el legacy.</div>
+    </div>
+  </section>
+
+  <!-- 6 HORARIOS -->
+  <section class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow">05 · Horarios</div>
+      <h2>Jerarquía y asignación por rol</h2>
+      <div class="grid g2">
+        <div class="card accent-emerald">
+          <h3>Estructura</h3>
+          <div class="tree">
+<b>assit_schedules</b> <span class="em">(18 catálogo legacy)</span>
+└─ <b>assit_weeks</b>
+   └─ <b>assit_days</b>
+      └─ <b>assit_turns</b>
+         └─ <b>assit_hours</b> <span class="em">H:MM · Ent./Sal.</span>
+          </div>
+          <p style="margin-top:12px">Baja lógica con <code>status='false'</code>: se conserva el histórico y se evitan cascadas.</p>
+        </div>
+        <div class="card accent-cyan">
+          <h3>Asignación</h3>
+          <ul class="clean">
+            <li>Un único criterio de trabajador hábil compartido por reportes y asignación.</li>
+            <li>Rol vigente: <code>finicial ≤ hoy ≤ ffinal</code>.</li>
+            <li><code>group='imployeds'</code> y <code>status_schedule=true</code>.</li>
+            <li>Orden de impresión por <code>rols.area</code> y <code>worker_order</code>.</li>
+            <li>Catálogo sembrado por migración con IDs 1–18.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 REPORTES -->
+  <section class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow">06 · Reportes</div>
+      <h2>Tres formatos, una sola lógica</h2>
+      <div class="grid g3">
+        <div class="card accent-emerald"><h3>Grupal</h3><p>Una tarjeta por fecha con columnas <b>N · UNIDAD OPERATIVA · NOMBRE · CÉDULA · CARGO · ENTRADA/SALIDA</b>.</p></div>
+        <div class="card accent-cyan"><h3>Personal</h3><p>Un trabajador y rango; una fila por día con fecha y nombre del día.</p></div>
+        <div class="card accent-amber"><h3>Imprimir / PDF</h3><p>Membrete, título con horario/periodo, matriz <code>H.ENT / H.SAL</code>, firma, sello y sección <b>Ausentes</b>.</p></div>
+      </div>
+      <table>
+        <thead><tr><th>Trabajador</th><th>Lunes 02-11</th><th>Martes 03-11</th><th>Miércoles 04-11</th></tr></thead>
+        <tbody>
+          <tr><td>RUBINETTI MARQUEZ IDALMIS</td><td class="ok">06:41 / 15:02</td><td class="ok">06:49 / 16:28</td><td class="ok">06:50 / 15:07</td></tr>
+          <tr><td>DEL CARMEN VANESSA</td><td class="ok">07:11 / 13:33</td><td class="ok">07:01 / 15:09</td><td class="ok">07:04 / 14:17</td></tr>
+        </tbody>
+      </table>
+      <div class="note">"Sin marcación" se muestra como información; nunca se declara ausencia automáticamente.</div>
+    </div>
+  </section>
+
+  <!-- 8 PERSONAL -->
+  <section class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow">07 · Gestión de personal</div>
+      <h2>Pantalla única, alcance asistencia</h2>
+      <div class="grid g3">
+        <div class="card accent-emerald">
+          <h3>Trabajadores</h3>
+          <ul class="clean">
+            <li>Campos mínimos: usuario, work ID, tarjeta, ident, cédula, orden y estado.</li>
+            <li>Contraseña generada automáticamente.</li>
+            <li>Excluye a <code>is_admin</code>; solo empleados con <code>work_id</code>.</li>
+          </ul>
+        </div>
+        <div class="card accent-cyan">
+          <h3>Roles y cargos</h3>
+          <ul class="clean">
+            <li>Roles hábiles: área, rol, cargo, horario y vigencia.</li>
+            <li>Cargos: alta, edición y desactivación lógica.</li>
+            <li>Sin eliminación física de registros.</li>
+          </ul>
+        </div>
+        <div class="card accent-violet">
+          <h3>Flags y paginación</h3>
+          <ul class="clean">
+            <li>Flags de empleado editables solo por administradores.</li>
+            <li>Paginadores nombrados por pestaña.</li>
+            <li>Búsqueda o cambio de tamaño vuelve a la página 1.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 NOTAS -->
+  <section class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow">08 · Reglas de negocio</div>
+      <h2>Permisos y observaciones</h2>
+      <div class="flow">
+        <div class="step"><small>QUIÉN</small><b>Admin + is_attendance</b><p>Cualquier usuario con acceso al módulo puede registrar.</p></div>
+        <div class="arrow">→</div>
+        <div class="step"><small>QUÉ</small><b>Trabajador + fecha/rango</b><p>Asociado a la persona y a un rango horario opcional.</p></div>
+        <div class="arrow">→</div>
+        <div class="step"><small>APROBACIÓN</small><b>Inmediata</b><p>Sin aprobación previa, con auditoría de alta y anulación.</p></div>
+        <div class="arrow">→</div>
+        <div class="step"><small>EFECTO</small><b>Solo informativo</b><p>No crea marcaciones ni modifica conteos del reporte.</p></div>
+      </div>
+      <div class="grid g2" style="margin-top:18px">
+        <div class="card accent-emerald"><h3>Auditoría</h3><p><code>attendance_note_created</code> y <code>attendance_note_annulled</code> en bitácora. Anulación con <code>soft delete</code>.</p></div>
+        <div class="card accent-amber"><h3>Reportes</h3><p>Las notas aparecen en la consulta y en el PDF en bloque separado, sin alterar <code>H.ENT/H.SAL</code>.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 DATOS -->
+  <section class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow">09 · Datos</div>
+      <h2>Esquema y portabilidad</h2>
+      <table>
+        <thead><tr><th>Tabla</th><th>Propósito</th><th>Clave / índice</th><th>Estado</th></tr></thead>
+        <tbody>
+          <tr><td><code>attendance_marks</code></td><td>Marcaciones nuevas</td><td><code>(work_id, event_at, event_code)</code></td><td class="ok">Activa</td></tr>
+          <tr><td><code>attendance_notes</code></td><td>Permisos y observaciones</td><td><code>(user_id, date)</code></td><td class="ok">Activa</td></tr>
+          <tr><td><code>assit_schedules…hours</code></td><td>Jerarquía de horarios</td><td>FK en cascada</td><td class="ok">Legacy intacto</td></tr>
+          <tr><td><code>assit_attendances</code></td><td>Histórico s2526</td><td><code>timestamp UNIQUE</code></td><td>Sin cambios</td></tr>
+          <tr><td><code>rols · users · profiles · cargos</code></td><td>Personal y asignación</td><td>Índices existentes</td><td class="ok">Reutilizados</td></tr>
+        </tbody>
+      </table>
+      <div class="grid g2" style="margin-top:18px">
+        <div class="card accent-cyan"><h3>Migraciones aditivas</h3><p>6 migraciones. Ninguna destructiva: no <code>migrate:fresh</code>, <code>db:wipe</code> ni truncados.</p></div>
+        <div class="card accent-emerald"><h3>Portabilidad</h3><p>El tipo de FK se resuelve en runtime (<code>users.id</code> es INT en s2627, BIGINT en installs Laravel 10).</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 ESTADO -->
+  <section class="slide">
+    <div class="slide-inner">
+      <div class="eyebrow">10 · Estado</div>
+      <h2>Entregado y pendiente</h2>
+      <div class="grid g2">
+        <div class="card accent-emerald">
+          <h3>Entregado</h3>
+          <ul class="clean">
+            <li>Fases 1–5 del plan implementadas.</li>
+            <li>7 rutas y 6 vistas Livewire del módulo.</li>
+            <li>67 pruebas / 153 aserciones verdes.</li>
+            <li>Contrato CSV, idempotencia y PDF real.</li>
+            <li>Documentación operativa y blueprint actualizados.</li>
+          </ul>
+        </div>
+        <div class="card accent-amber">
+          <h3>Pendiente</h3>
+          <ul class="clean">
+            <li>Ensayo con CSV anonimizado real y conciliación de conteos.</li>
+            <li>Verificación de backup antes de habilitar flags a nominados.</li>
+            <li>Cierre de preguntas abiertas del blueprint (formato CSV definitivo, históricos).</li>
+          </ul>
+        </div>
+      </div>
+      <div class="note">Referencias: <code>blueprint/asistencia/PLAN-ASISTENCIA-001.md</code> · <code>OPERACION-ASISTENCIA-001.md</code></div>
+    </div>
+  </section>
+
+</div>
+
+<div class="nav">
+  <button id="prev">← Anterior</button>
+  <div class="dots" id="dots"></div>
+  <button id="next">Siguiente →</button>
+</div>
+
+<script>
+(function(){
+  const slides=[...document.querySelectorAll('.slide')];
+  const prev=document.getElementById('prev'), next=document.getElementById('next');
+  const dots=document.getElementById('dots'), progress=document.getElementById('progress');
+  const current=document.getElementById('current');
+  let i=0;
+  document.getElementById('total').textContent=slides.length;
+  slides.forEach((_,n)=>{
+    const d=document.createElement('div');
+    d.className='dot'+(n===0?' on':'');
+    d.addEventListener('click',()=>go(n));
+    dots.appendChild(d);
+  });
+  function go(n){
+    i=Math.max(0,Math.min(slides.length-1,n));
+    slides.forEach((s,k)=>s.classList.toggle('active',k===i));
+    [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
+    current.textContent=i+1;
+    progress.style.width=((i+1)/slides.length*100)+'%';
+    prev.disabled=i===0; next.disabled=i===slides.length-1;
+  }
+  prev.addEventListener('click',()=>go(i-1));
+  next.addEventListener('click',()=>go(i+1));
+  document.addEventListener('keydown',e=>{
+    if(e.key==='ArrowRight') go(i+1);
+    if(e.key==='ArrowLeft') go(i-1);
+  });
+  go(0);
+})();
+</script>
+</body>
+</html>

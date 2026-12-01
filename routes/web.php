@@ -193,6 +193,7 @@ Route::prefix('admon')->name('admon.')->middleware(['auth', 'binnacle.track:secu
         Route::get('/import', \App\Livewire\Admin\Attendance\ImportComponent::class)->name('import');
         Route::get('/schedules', \App\Livewire\Admin\Attendance\ScheduleComponent::class)->name('schedules');
         Route::get('/notes', \App\Livewire\Admin\Attendance\NoteComponent::class)->name('notes');
+        Route::get('/personnel', \App\Livewire\Admin\Attendance\PersonnelComponent::class)->name('personnel');
         Route::get('/report', \App\Livewire\Admin\Attendance\ReportComponent::class)->name('report');
         Route::get('/report/pdf', [\App\Http\Controllers\Admin\Attendance\AttendanceReportController::class, 'pdf'])->name('report.pdf');
     });

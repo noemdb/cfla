@@ -1,4 +1,4 @@
-<div class="mx-auto max-w-6xl px-4 py-8">
+<div class="w-full px-4 py-8">
     <div class="mb-8">
         <p class="text-xs font-semibold uppercase tracking-widest text-emerald-400/70">Administración</p>
         <h1 class="mt-1 text-2xl font-semibold text-white">Control de asistencia</h1>
@@ -32,6 +32,14 @@
                 Consultas por trabajador y por rango de fechas, con filtros operativos y salida PDF.
             </p>
             <p class="mt-4 text-xs font-medium text-sky-400">Disponible →</p>
+        </a>
+
+        <a href="{{ route('admon.attendance.personnel') }}" class="group rounded-xl border border-white/5 bg-gray-900/60 p-5 transition-colors hover:border-emerald-500/30">
+            <h2 class="text-sm font-semibold text-white group-hover:text-emerald-300">Gestión del personal</h2>
+            <p class="mt-2 text-sm text-gray-400">
+                Usuarios, perfiles, roles laborales y cargos vinculados al control de asistencia.
+            </p>
+            <p class="mt-4 text-xs font-medium text-emerald-400">Disponible →</p>
         </a>
 
         <a href="{{ route('admon.attendance.notes') }}" class="group rounded-xl border border-white/5 bg-gray-900/60 p-5 transition-colors hover:border-amber-500/30">

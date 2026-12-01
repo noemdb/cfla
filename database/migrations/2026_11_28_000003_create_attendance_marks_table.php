@@ -2,6 +2,7 @@
 
 use Illuminate\Database\Migrations\Migration;
 use Illuminate\Database\Schema\Blueprint;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Schema;
 
 /**
@@ -12,6 +13,10 @@ use Illuminate\Support\Facades\Schema;
  *
  * Identidad del evento: (work_id, event_at, event_code), no el timestamp
  * global del legado (defecto D5).
+ *
+ * El tipo de la FK se resuelve en runtime: en s2627 users.id es
+ * INT UNSIGNED, mientras que en una instalación Laravel 10 estándar es
+ * BIGINT UNSIGNED. Así la migración es portable entre entornos.
  */
 return new class extends Migration
 {
@@ -21,9 +26,11 @@ return new class extends Migration
             return;
         }
 
-        Schema::create('attendance_marks', function (Blueprint $table): void {
+        $keyType = $this->usersKeyType();
+
+        Schema::create('attendance_marks', function (Blueprint $table) use ($keyType): void {
             $table->id();
-            $table->unsignedBigInteger('user_id')->nullable()->comment('Trabajador resuelto');
+            $table->{$keyType}('user_id')->nullable()->comment('Trabajador resuelto');
             $table->string('work_id', 64)->comment('Identificador del dispositivo');
             $table->string('card_id', 64)->nullable()->comment('Número de tarjeta');
             $table->string('device_user', 64)->nullable()->comment('Usuario del dispositivo');
@@ -46,5 +53,13 @@ return new class extends Migration
     {
         // Reversión explícita y confirmada; nunca desde rollback masivo.
         Schema::dropIfExists('attendance_marks');
+    }
+
+    private function usersKeyType(): string
+    {
+        $column = collect(DB::select("SHOW COLUMNS FROM users WHERE Field = 'id'"))->first();
+        $type = strtolower((string) ($column->Type ?? 'bigint'));
+
+        return str_contains($type, 'bigint') ? 'unsignedBigInteger' : 'unsignedInteger';
     }
 };

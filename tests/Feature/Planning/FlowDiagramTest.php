@@ -97,6 +97,28 @@ class FlowDiagramTest extends TestCase
         $response->assertSee(route('app.planning.diagram.flow.show', 'planificacion-asistencia'), false);
     }
 
+    public function test_flow_hub_lists_attendance_control_diagram(): void
+    {
+        $planner = $this->makePlanner();
+
+        $response = $this->actingAs($planner)->get(route('app.planning.flow.index'));
+
+        $response->assertOk();
+        $response->assertSee('Módulo de Asistencia · Control de Personal');
+        $response->assertSee(route('app.planning.diagram.flow.show', 'asistencia-control-personal'), false);
+    }
+
+    public function test_attendance_control_diagram_is_served(): void
+    {
+        $planner = $this->makePlanner();
+
+        $response = $this->actingAs($planner)
+            ->get(route('app.planning.diagram.flow.show', 'asistencia-control-personal'));
+
+        $response->assertOk();
+        $response->assertHeader('content-type', 'text/html; charset=UTF-8');
+    }
+
     public function test_flow_hub_opens_diagram_in_new_tab(): void
     {
         $planner = $this->makePlanner();
