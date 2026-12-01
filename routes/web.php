@@ -36,6 +36,10 @@ Route::get('/studia', [HomeController::class, 'studia'])->name('studia');
 Route::get('/diagnostico', [HomeController::class, 'diagnostico'])->name('diagnostico');
 
 Route::get('/', [HomeController::class, 'home'])->name('home');
+
+// PLAN-ASISTENCIA-001: destino por defecto para usuarios autenticados sin
+// rol ni módulo al cual redirigir tras el login.
+Route::get('/welcome', \App\Livewire\WelcomeComponent::class)->middleware('auth')->name('welcome');
 Route::get('/matricula', [HomeController::class, 'enrollment'])->name('enrollment');
 Route::get('/pago', [HomeController::class, 'credicard'])->name('credicard');
 Route::get('/post/{id}', [HomeController::class, 'post'])->name('post');
@@ -176,6 +180,22 @@ Route::prefix('admin')->name('admin.')->middleware(['binnacle.track:security', '
     });
 
     Route::get('binnacle/mi-actividad', \App\Livewire\Admin\Binnacle\UserActivityTimeline::class)->name('binnacle.mi-actividad');
+});
+
+// ===================================================
+// MÓDULO DE ASISTENCIA (/admon)
+// ===================================================
+// Fuera del prefijo /admin: su única regla es la Gate manage-attendance,
+// que exige is_attendance = 1 (is_admin no basta).
+Route::prefix('admon')->name('admon.')->middleware(['auth', 'binnacle.track:security'])->group(function () {
+    Route::middleware(['can:manage-attendance'])->prefix('attendance')->name('attendance.')->group(function () {
+        Route::get('/', \App\Livewire\Admin\Attendance\IndexComponent::class)->name('index');
+        Route::get('/import', \App\Livewire\Admin\Attendance\ImportComponent::class)->name('import');
+        Route::get('/schedules', \App\Livewire\Admin\Attendance\ScheduleComponent::class)->name('schedules');
+        Route::get('/notes', \App\Livewire\Admin\Attendance\NoteComponent::class)->name('notes');
+        Route::get('/report', \App\Livewire\Admin\Attendance\ReportComponent::class)->name('report');
+        Route::get('/report/pdf', [\App\Http\Controllers\Admin\Attendance\AttendanceReportController::class, 'pdf'])->name('report.pdf');
+    });
 });
 
 // ===================================================

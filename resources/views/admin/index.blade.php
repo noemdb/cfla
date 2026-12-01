@@ -449,6 +449,36 @@
                     </div>
                 </div>
 
+                <!-- Módulo de Asistencia (PLAN-ASISTENCIA-001 · Fase 1) -->
+                @can('manage-attendance')
+                    <div
+                        class="diagnostic-card group relative bg-gray-900/40 backdrop-blur-md border border-white/5 p-6 rounded-lg overflow-hidden transition-all duration-300 hover:border-sky-500/30">
+                        <a href="{{ route('admon.attendance.index') }}" class="absolute inset-0 z-0"></a>
+                        <div
+                            class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity pointer-events-none">
+                            <svg class="w-20 h-20 text-sky-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                    d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                        <div class="relative z-10 flex flex-col h-full pointer-events-none">
+                            <div
+                                class="w-12 h-12 bg-sky-500/20 rounded-lg flex items-center justify-center mb-2 group-hover:scale-110 transition-transform duration-300">
+                                <svg class="w-6 h-6 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                        d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                                </svg>
+                            </div>
+                            <h3 class="text-lg font-bold text-white mb-2">Asistencia</h3>
+                            <p class="text-gray-400 text-sm leading-relaxed mb-6">Marcajes biométricos, horarios y formatos del personal.</p>
+                            <div class="mt-auto flex justify-end pointer-events-auto">
+                                <span class="inline-flex items-center gap-2 px-4 py-2 bg-sky-500/10 text-sky-400 rounded-lg border border-sky-500/20 text-xs font-bold uppercase tracking-widest">
+                                    Ingresar
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                @endcan
         </div>
 
         @if (Auth::user()->is_admin)

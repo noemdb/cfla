@@ -39426,3 +39426,143 @@
 [Tue Nov 24 21:05:51 2026] 127.0.0.1:32944 Accepted
 [Tue Nov 24 21:07:08 2026] 127.0.0.1:32944 Closed without sending a request; it was probably just an unused speculative preconnection
 [Tue Nov 24 21:07:08 2026] 127.0.0.1:32944 Closing
+[Sat Nov 28 10:58:34 2026] PHP 8.2.35 Development Server (http://127.0.0.1:8080) started
+[Sat Nov 28 13:40:36 2026] 127.0.0.1:40014 Accepted
+[Sat Nov 28 13:41:40 2026] 127.0.0.1:40014 Closed without sending a request; it was probably just an unused speculative preconnection
+[Sat Nov 28 13:41:40 2026] 127.0.0.1:40014 Closing
+[Sat Nov 28 15:26:00 2026] 127.0.0.1:37128 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37128 [200]: GET /index.php?route=/database/import&db=s2627
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37128 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37144 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37156 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37144 [200]: GET /themes/pmahomme/jquery/jquery-ui.css
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37162 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37144 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37168 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37156 [200]: GET /js/vendor/codemirror/lib/codemirror.css?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37162 [200]: GET /js/vendor/codemirror/addon/hint/show-hint.css?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37168 [200]: GET /themes/pmahomme/css/theme.css?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37170 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37156 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37162 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37174 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37170 [200]: GET /js/vendor/jquery/jquery.min.js?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37188 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37174 [200]: GET /js/vendor/jquery/jquery-migrate.min.js?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37194 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37188 [200]: GET /js/vendor/codemirror/addon/lint/lint.css?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37198 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37168 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37170 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37194 [200]: GET /js/dist/keyhandler.js?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37212 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37174 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37198 [200]: GET /js/dist/ajax.js?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37216 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37212 [200]: GET /js/vendor/jquery/jquery-ui.min.js?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37188 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37218 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37216 [200]: GET /js/vendor/bootstrap/bootstrap.bundle.min.js?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37194 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37232 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37218 [200]: GET /js/vendor/jquery/jquery.validate.min.js?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37198 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37244 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37232 [200]: GET /js/vendor/jquery/jquery-ui-timepicker-addon.js?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37246 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37244 [200]: GET /js/vendor/jquery/jquery.debounce-1.0.6.js?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37212 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37216 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37254 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37218 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37246 [200]: GET /js/vendor/js.cookie.js?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37270 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37232 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37254 [200]: GET /js/dist/cross_framing_protection.js?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37272 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37244 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37270 [200]: GET /js/dist/menu_resizer.js?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37280 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37272 [200]: GET /js/vendor/sprintf.js?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37246 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37288 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37254 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37280 [200]: GET /js/dist/name-conflict-fixes.js?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37288 [200]: GET /js/messages.php?l=en&v=5.2.3&lang=en
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37288 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37270 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37302 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37272 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37304 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37302 [200]: GET /js/dist/config.js?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37280 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37314 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37304 [200]: GET /js/dist/doclinks.js?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37328 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37314 [200]: GET /js/dist/functions.js?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37302 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37328 [200]: GET /js/dist/navigation.js?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37304 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37314 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37328 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37342 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37350 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37342 [200]: GET /js/dist/common.js?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37354 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37350 [200]: GET /js/dist/indexes.js?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37360 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37354 [200]: GET /js/dist/page_settings.js?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37372 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37342 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37360 [200]: GET /js/vendor/codemirror/lib/codemirror.js?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37388 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37350 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37372 [200]: GET /js/vendor/codemirror/addon/runmode/runmode.js?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37396 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37388 [200]: GET /js/vendor/codemirror/mode/sql/sql.js?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37354 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37398 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37396 [200]: GET /js/vendor/codemirror/addon/hint/show-hint.js?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37402 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37398 [200]: GET /js/vendor/codemirror/addon/hint/sql-hint.js?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37372 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37388 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37402 [200]: GET /js/vendor/codemirror/addon/lint/lint.js?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37396 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37360 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37398 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37404 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37402 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37418 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37426 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37442 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37450 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37450 [200]: GET /js/dist/shortcuts_handler.js?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37442 [200]: GET /js/dist/drag_drop_import.js?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37450 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37442 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37456 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37404 [200]: GET /js/dist/codemirror/addon/lint/sql-lint.js?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37418 [200]: GET /js/vendor/tracekit.js?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37426 [200]: GET /js/dist/error_report.js?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37456 [200]: GET /js/dist/console.js?v=5.2.3
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37404 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37418 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37426 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37456 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37458 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37460 Accepted
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37458 [200]: GET /themes/pmahomme/img/logo_right.png
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37460 [200]: GET /themes/dot.gif
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37458 Closing
+[Sat Nov 28 15:26:01 2026] 127.0.0.1:37460 Closing
+[Sat Nov 28 15:26:02 2026] 127.0.0.1:37468 Accepted
+[Sat Nov 28 15:26:02 2026] 127.0.0.1:37468 [200]: GET /themes/pmahomme/img/b_help.png
+[Sat Nov 28 15:26:02 2026] 127.0.0.1:37468 Closing
+[Sat Nov 28 15:26:04 2026] 127.0.0.1:37472 Accepted
+[Sat Nov 28 15:26:09 2026] 127.0.0.1:37472 Closed without sending a request; it was probably just an unused speculative preconnection
+[Sat Nov 28 15:26:09 2026] 127.0.0.1:37472 Closing
+[Tue Dec  1 12:57:39 2026] PHP 8.2.35 Development Server (http://127.0.0.1:8080) started
+[Tue Dec  1 12:57:49 2026] 127.0.0.1:44984 Accepted
+[Tue Dec  1 12:58:59 2026] 127.0.0.1:44984 Closed without sending a request; it was probably just an unused speculative preconnection
+[Tue Dec  1 12:58:59 2026] 127.0.0.1:44984 Closing

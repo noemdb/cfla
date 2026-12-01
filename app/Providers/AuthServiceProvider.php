@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\User;
 use Illuminate\Foundation\Support\Providers\AuthServiceProvider as ServiceProvider;
 use Illuminate\Support\Facades\Gate;
 
@@ -34,6 +35,13 @@ class AuthServiceProvider extends ServiceProvider
 
         Gate::define('viewPulse', function ($user) {
             return $user->isAdminOrDiagnostic();
+        });
+
+        // PLAN-ASISTENCIA-001: la única forma de acceder al módulo es
+        // is_attendance = 1. Ser administrador NO concede acceso por sí solo;
+        // debe marcarse explícitamente el flag desde Admin > Usuarios.
+        Gate::define('manage-attendance', function (User $user): bool {
+            return $user->isAttendance();
         });
     }
 }

@@ -395,6 +395,18 @@
                                 @error('number_id') <p class="mt-1 text-xs text-red-400">{{ $message }}</p> @enderror
                             </div>
                         </div>
+
+                        @if ($canManageAttendanceAccess ?? false)
+                            <label class="mt-4 flex items-start gap-3 px-4 py-3 bg-gray-800/40 border border-white/5 rounded-lg cursor-pointer hover:bg-gray-800/60 transition-colors">
+                                <input type="checkbox" wire:model="is_attendance"
+                                    class="mt-0.5 rounded border-gray-600 bg-gray-700 text-emerald-500 focus:ring-emerald-500/40">
+                                <span>
+                                    <span class="block text-sm text-gray-200">Acceso al módulo de asistencia</span>
+                                    <span class="block text-xs text-gray-500 mt-0.5">Permite gestionar marcajes, horarios y formatos sin otorgar permisos de administración general.</span>
+                                </span>
+                            </label>
+                            @error('is_attendance') <p class="mt-1 text-xs text-red-400">{{ $message }}</p> @enderror
+                        @endif
                     </div>
 
                     @endif

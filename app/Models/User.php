@@ -35,6 +35,7 @@ class User extends Authenticatable implements \App\Contracts\Auditable
             'is_admin', 'is_planner', 'is_diagnostic', 'is_profesor', 'is_inicial',
             'is_inicial_manager',
             'is_coordinacion', 'is_leadership', 'is_director', 'is_student',
+            'is_attendance',
         ];
     }
 
@@ -63,6 +64,7 @@ class User extends Authenticatable implements \App\Contracts\Auditable
         'is_leadership',
         'is_director',
         'is_student',
+        'is_attendance',
         'work_id',
         'card_id',
         'ident',
@@ -97,6 +99,7 @@ class User extends Authenticatable implements \App\Contracts\Auditable
         'is_leadership' => 'boolean',
         'is_director' => 'boolean',
         'is_student' => 'boolean',
+        'is_attendance' => 'boolean',
     ];
 
     public function profile()
@@ -180,6 +183,17 @@ class User extends Authenticatable implements \App\Contracts\Auditable
     public function isStudent(): bool
     {
         return $this->is_student ?? false;
+    }
+
+    /**
+     * Acceso dedicado al módulo de asistencia (PLAN-ASISTENCIA-001 · Fase 1).
+     *
+     * Lee el atributo crudo, como isInicial(), para devolver false mientras la
+     * migración add_is_attendance_to_users_table no haya sido aplicada.
+     */
+    public function isAttendance(): bool
+    {
+        return (bool) ($this->attributes['is_attendance'] ?? false);
     }
 
     public function isLeadership(): bool

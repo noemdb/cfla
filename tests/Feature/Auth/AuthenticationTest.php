@@ -208,7 +208,7 @@ class AuthenticationTest extends TestCase
         $response->assertRedirect('/app/estudiante/home');
     }
 
-    public function test_user_without_role_redirects_to_home(): void
+    public function test_user_without_role_redirects_to_welcome_page(): void
     {
         $user = User::factory()->create([
             'password' => bcrypt('password'),
@@ -219,6 +219,6 @@ class AuthenticationTest extends TestCase
             'password' => 'password',
         ]);
 
-        $response->assertRedirect('/');
+        $response->assertRedirect(route('welcome'));
     }
 }

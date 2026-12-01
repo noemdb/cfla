@@ -151,6 +151,16 @@
                     </a>
                 @endif
 
+                @can('manage-attendance')
+                    <a href="{{ route('admon.attendance.index') }}"
+                       class="flex items-center gap-3 px-4 py-2.5 text-sm text-gray-700 dark:text-gray-200 hover:bg-gray-100 dark:hover:bg-gray-700/50 transition-colors">
+                        <svg class="w-5 h-5 shrink-0 text-gray-400 dark:text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                        </svg>
+                        <span class="whitespace-nowrap">Control de Asistencia</span>
+                    </a>
+                @endcan
+
                 <div class="border-t border-gray-200 dark:border-gray-700 my-1"></div>
 
                 <!-- Cerrar Sesión -->

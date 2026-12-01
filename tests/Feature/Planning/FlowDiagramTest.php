@@ -86,6 +86,17 @@ class FlowDiagramTest extends TestCase
         $response->assertSee(route('app.planning.diagram.flow.show', 'comparativo-aulas-virtuales'), false);
     }
 
+    public function test_flow_hub_lists_planificacion_asistencia_diagram(): void
+    {
+        $planner = $this->makePlanner();
+
+        $response = $this->actingAs($planner)->get(route('app.planning.flow.index'));
+
+        $response->assertOk();
+        $response->assertSee('Planificación y Asistencia con Visión Facial · 2026');
+        $response->assertSee(route('app.planning.diagram.flow.show', 'planificacion-asistencia'), false);
+    }
+
     public function test_flow_hub_opens_diagram_in_new_tab(): void
     {
         $planner = $this->makePlanner();
@@ -306,6 +317,20 @@ class FlowDiagramTest extends TestCase
         $file = $response->baseResponse->getFile();
         $this->assertNotNull($file);
         $this->assertSame('comparativo-aulas-virtuales.html', $file->getFilename());
+    }
+
+    public function test_planificacion_asistencia_diagram_is_served(): void
+    {
+        $planner = $this->makePlanner();
+
+        $response = $this->actingAs($planner)
+            ->get(route('app.planning.diagram.flow.show', 'planificacion-asistencia'));
+
+        $response->assertOk();
+
+        $file = $response->baseResponse->getFile();
+        $this->assertNotNull($file);
+        $this->assertSame('flujoPlanificacionAsistencia.html', $file->getFilename());
     }
 
     public function test_unknown_diagram_returns_404(): void

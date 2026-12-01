@@ -85,7 +85,14 @@ class LoginController extends Controller
                 return redirect()->to('/app/estudiante/home');
             }
 
-            return redirect()->to('/');
+            // PLAN-ASISTENCIA-001: acceso dedicado sin rol administrativo ni
+            // laboral. Sin esta rama el usuario caía en la raíz al iniciar sesión.
+            if ($user->isAttendance()) {
+                return redirect()->route('admon.attendance.index');
+            }
+
+            // Sin rol ni módulo asignado: página de destino explícita.
+            return redirect()->route('welcome');
         }
 
         // Bitácora de auditoría (Spec BINNACLE-001, Fase 1): intento fallido.

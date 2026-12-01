@@ -24,7 +24,7 @@ class LoginTest extends TestCase
         $this->post('/login', [
             'username' => $user->username,
             'password' => 'password',
-        ])->assertRedirect('/');
+        ])->assertRedirect(route('welcome'));
     }
 
     public function test_login_fails_with_invalid_credentials(): void

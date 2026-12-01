@@ -55,6 +55,9 @@ class IndexComponent extends Component
 
     public $is_student = false;
 
+    /** PLAN-ASISTENCIA-001 · Fase 1. Solo administradores pueden concederlo. */
+    public $is_attendance = false;
+
     // Profile fields
     public $firstname;
 
@@ -114,6 +117,7 @@ class IndexComponent extends Component
             'is_coordinacion' => 'boolean',
             'is_director' => 'boolean',
             'is_student' => 'boolean',
+            'is_attendance' => 'boolean',
             'firstname' => 'nullable|string|max:100',
             'lastname' => 'nullable|string|max:100',
             'card_number' => 'nullable|string|max:20',
@@ -141,6 +145,7 @@ class IndexComponent extends Component
         'is_coordinacion' => 'coordinación',
         'is_director' => 'dirección',
         'is_student' => 'estudiante',
+        'is_attendance' => 'acceso a asistencia',
         'firstname' => 'nombre',
         'lastname' => 'apellido',
         'card_number' => 'cédula',
@@ -229,6 +234,9 @@ class IndexComponent extends Component
 
         $users = $query->paginate($this->paginate);
 
+        // La concesión del flag de asistencia es privilegio exclusivo de admin.
+        $canManageAttendanceAccess = (bool) (auth()->user()?->is_admin ?? false);
+
         $roleOptions = [
             '' => 'Todos los roles',
             'admin' => 'Administrador',
@@ -247,6 +255,7 @@ class IndexComponent extends Component
         return view('livewire.admin.users.index-component', [
             'users' => $users,
             'roleOptions' => $roleOptions,
+            'canManageAttendanceAccess' => $canManageAttendanceAccess,
         ]);
     }
 
@@ -309,6 +318,7 @@ class IndexComponent extends Component
         $this->is_coordinacion = (bool) ($user->is_coordinacion ?? false);
         $this->is_director = (bool) ($user->is_director ?? false);
         $this->is_student = (bool) ($user->is_student ?? false);
+        $this->is_attendance = $user->isAttendance();
 
         if ($user->profile) {
             $this->firstname = $user->profile->firstname;
@@ -335,6 +345,20 @@ class IndexComponent extends Component
 
     public function save()
     {
+        // PLAN-ASISTENCIA-001 · Fase 1: el flag de asistencia solo puede ser
+        // concedido o revocado por un administrador. Se fuerza su valor antes
+        // de validar para que una manipulación de la petición Livewire no lo
+        // modifique siquiera cuando el switch está oculto en la UI.
+        $canGrantAttendance = (bool) (auth()->user()?->is_admin ?? false);
+        $attendanceBefore = false;
+        if ($this->isEditing && Schema::hasColumn('users', 'is_attendance')) {
+            $attendanceBefore = (bool) User::whereKey($this->user_id)->value('is_attendance');
+        }
+
+        if (! $canGrantAttendance) {
+            $this->is_attendance = $this->isEditing ? $attendanceBefore : false;
+        }
+
         try {
             $this->validate();
         } catch (\Illuminate\Validation\ValidationException $e) {
@@ -398,6 +422,11 @@ class IndexComponent extends Component
                 $userData['is_inicial_manager'] = $this->is_inicial_manager ? 1 : 0;
             }
 
+            // PLAN-ASISTENCIA-001 · Fase 1: solo admin escribe el flag.
+            if ($canGrantAttendance && Schema::hasColumn('users', 'is_attendance')) {
+                $userData['is_attendance'] = $this->is_attendance ? 1 : 0;
+            }
+
             if ($this->isEditing) {
                 $user = User::findOrFail($this->user_id);
                 $user->update($userData);
@@ -433,6 +462,26 @@ class IndexComponent extends Component
             }
 
             DB::commit();
+
+            if ($canGrantAttendance && $this->isEditing && $attendanceBefore !== (bool) $this->is_attendance) {
+                \App\Services\Binnacle::log('attendance_access_changed', [
+                    'category' => 'security',
+                    'severity' => 'warning',
+                    'title' => 'Permiso de asistencia modificado',
+                    'description' => sprintf(
+                        'Acceso al módulo de asistencia %s para %s',
+                        $this->is_attendance ? 'concedido' : 'revocado',
+                        $user->username
+                    ),
+                    'subject' => $user,
+                    'metadata' => [
+                        'before' => $attendanceBefore,
+                        'after' => (bool) $this->is_attendance,
+                        'actor_id' => auth()->id(),
+                    ],
+                ]);
+            }
+
             $this->modeForm = false;
             $this->modeIndex = true;
         } catch (\Exception $e) {
@@ -482,7 +531,7 @@ class IndexComponent extends Component
     {
         $this->reset([
             'username', 'email', 'password',
-            'is_admin', 'is_diagnostic', 'is_planner', 'is_profesor', 'is_inicial', 'is_inicial_manager', 'is_leadership', 'is_coordinacion', 'is_director', 'is_student',
+            'is_admin', 'is_diagnostic', 'is_planner', 'is_profesor', 'is_inicial', 'is_inicial_manager', 'is_leadership', 'is_coordinacion', 'is_director', 'is_student', 'is_attendance',
             'firstname', 'lastname', 'card_number',
             'work_id', 'card_id', 'ident', 'number_id',
         ]);

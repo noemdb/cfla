@@ -127,7 +127,7 @@ class BinnacleTest extends TestCase
         $this->post('/login', [
             'username' => $user->username,
             'password' => 'password',
-        ])->assertRedirect('/');
+        ])->assertRedirect(route('welcome'));
 
         $entry = BinnacleEntry::where('event_type', 'user_login')
             ->where('subject_id', $user->id)

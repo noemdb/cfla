@@ -170,6 +170,19 @@ class FlowDiagramService
                 'audience' => 'Planificación · Dirección',
                 'status' => 'nuevo',
             ],
+            'planificacion-asistencia' => [
+                'title' => 'Planificación y Asistencia con Visión Facial · 2026',
+                'description' => 'Resumen técnico-operativo del Módulo de Planificación (snapshot 1ER MOMENTO), hallazgos y oportunidades de mejora, junto al estado del módulo de Asistencia y la propuesta de reconocimiento facial extensible a estudiantes.',
+                'badge' => 'Informe Técnico · 2026',
+                'order' => 6,
+                'accent' => 'emerald',
+                'tags' => ['Planificación', 'Indicadores', 'Asistencia', 'Reconocimiento Facial'],
+                'label' => 'Abrir el informe técnico de Planificación y Asistencia con visión facial',
+                'category' => 'Informe',
+                'duration' => '8 min',
+                'audience' => 'Dirección · Planificación · TI',
+                'status' => 'nuevo',
+            ],
         ];
 
         $fallback = [

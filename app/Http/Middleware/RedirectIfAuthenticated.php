@@ -55,7 +55,15 @@ class RedirectIfAuthenticated
                     return redirect()->to('/app/estudiante/home');
                 }
 
-                return redirect()->to('/');
+                // PLAN-ASISTENCIA-001: mismo criterio que LoginController.
+                // Sin esta rama, un usuario con sesión iniciada que visita
+                // /login volvía a la raíz en lugar del módulo de asistencia.
+                if ($user->isAttendance()) {
+                    return redirect()->route('admon.attendance.index');
+                }
+
+                // Sin rol ni módulo asignado: página de destino explícita.
+                return redirect()->route('welcome');
             }
         }
 
