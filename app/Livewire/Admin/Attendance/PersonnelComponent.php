@@ -39,6 +39,9 @@ class PersonnelComponent extends Component
     // ── Trabajadores ─────────────────────────────────────────────
     public ?int $workerId = null;
 
+    /** Un usuario is_profesor no se puede modificar desde este módulo. */
+    public bool $workerReadOnly = false;
+
     public ?string $username = null;
 
     public ?string $work_id = null;
@@ -53,9 +56,7 @@ class PersonnelComponent extends Component
 
     public string $is_active = 'enable';
 
-    /** Flags de empleado. Solo administradores pueden modificarlos. */
-    public bool $is_profesor = false;
-
+    /** Flags de empleado. Solo administradores pueden modificarlos. is_profesor NO se asigna aquí. */
     public bool $is_inicial = false;
 
     public bool $is_inicial_manager = false;
@@ -70,6 +71,8 @@ class PersonnelComponent extends Component
 
     // ── Roles ────────────────────────────────────────────────────
     public ?int $roleId = null;
+
+    public bool $roleReadOnly = false;
 
     public ?int $roleUserId = null;
 
@@ -197,6 +200,7 @@ class PersonnelComponent extends Component
             'schedules' => AssitSchedule::options(),
             'cargoOptions' => Cargo::options(),
             'canEditFlags' => (bool) (auth()->user()?->is_admin ?? false),
+            'professorIds' => User::query()->where('is_profesor', true)->pluck('id')->all(),
         ]);
     }
 
@@ -212,6 +216,7 @@ class PersonnelComponent extends Component
         $user = User::with('profile')->findOrFail($id);
 
         $this->workerId = $user->id;
+        $this->workerReadOnly = $this->isProfessor($user->id);
         $this->username = $user->username;
         $this->work_id = $user->work_id !== null ? (string) $user->work_id : null;
         $this->card_id = $user->card_id;
@@ -221,7 +226,6 @@ class PersonnelComponent extends Component
         $this->is_active = $user->is_active;
 
         $attributes = $user->getAttributes();
-        $this->is_profesor = (bool) ($attributes['is_profesor'] ?? false);
         $this->is_inicial = (bool) ($attributes['is_inicial'] ?? false);
         $this->is_inicial_manager = (bool) ($attributes['is_inicial_manager'] ?? false);
         $this->is_coordinacion = (bool) ($attributes['is_coordinacion'] ?? false);
@@ -234,6 +238,15 @@ class PersonnelComponent extends Component
     {
         $id = $this->workerId;
 
+        // Regla del módulo: los docentes son de solo lectura aquí y el rol
+        // de docente nunca se asigna desde esta pantalla.
+        if ($id && $this->isProfessor($id)) {
+            $this->workerReadOnly = true;
+            $this->addError('username', 'El registro de este docente es de solo lectura en el módulo de asistencia.');
+
+            return;
+        }
+
         $this->validate([
             'username' => 'required|string|max:150|unique:users,username'.($id ? ','.$id : ''),
             'work_id' => 'nullable|integer|min:1|unique:users,work_id'.($id ? ','.$id : ''),
@@ -242,7 +255,6 @@ class PersonnelComponent extends Component
             'number_id' => 'nullable|string|max:191|unique:users,number_id'.($id ? ','.$id : ''),
             'worker_order' => 'nullable|integer|min:1|max:65535',
             'is_active' => 'required|in:enable,disable',
-            'is_profesor' => 'boolean',
             'is_inicial' => 'boolean',
             'is_inicial_manager' => 'boolean',
             'is_coordinacion' => 'boolean',
@@ -258,7 +270,6 @@ class PersonnelComponent extends Component
         if (! $canEditFlags && $id) {
             $current = User::findOrFail($id);
             $attributes = $current->getAttributes();
-            $this->is_profesor = (bool) ($attributes['is_profesor'] ?? false);
             $this->is_inicial = (bool) ($attributes['is_inicial'] ?? false);
             $this->is_inicial_manager = (bool) ($attributes['is_inicial_manager'] ?? false);
             $this->is_coordinacion = (bool) ($attributes['is_coordinacion'] ?? false);
@@ -281,7 +292,6 @@ class PersonnelComponent extends Component
 
         if ($canEditFlags) {
             $data = array_merge($data, [
-                'is_profesor' => $this->is_profesor,
                 'is_inicial' => $this->is_inicial,
                 'is_inicial_manager' => $this->is_inicial_manager,
                 'is_coordinacion' => $this->is_coordinacion,
@@ -324,7 +334,7 @@ class PersonnelComponent extends Component
 
     public function toggleWorkerActive(int $id): void
     {
-        if ($id === auth()->id()) {
+        if ($id === auth()->id() || $this->isProfessor($id)) {
             return;
         }
 
@@ -336,7 +346,7 @@ class PersonnelComponent extends Component
     {
         $this->reset([
             'workerId', 'username', 'work_id', 'card_id', 'ident', 'number_id',
-            'worker_order', 'is_active', 'is_profesor', 'is_inicial',
+            'workerReadOnly', 'worker_order', 'is_active', 'is_inicial',
             'is_inicial_manager', 'is_coordinacion', 'is_leadership',
             'is_director', 'is_attendance',
         ]);
@@ -355,6 +365,7 @@ class PersonnelComponent extends Component
         $role = Rol::findOrFail($id);
 
         $this->roleId = $role->id;
+        $this->roleReadOnly = $this->isProfessor($role->user_id);
         $this->roleUserId = $role->user_id;
         $this->roleArea = $role->area;
         $this->roleName = $role->rol;
@@ -368,6 +379,19 @@ class PersonnelComponent extends Component
 
     public function saveRole(): void
     {
+        // Los docentes no se gestionan desde este módulo: no se les crea ni
+        // se les modifica ningún rol aquí.
+        $targetUserId = $this->roleId
+            ? (int) Rol::findOrFail($this->roleId)->user_id
+            : (int) $this->roleUserId;
+
+        if ($targetUserId > 0 && $this->isProfessor($targetUserId)) {
+            $this->roleReadOnly = true;
+            $this->addError('roleUserId', 'El rol de un docente no se puede gestionar desde el módulo de asistencia.');
+
+            return;
+        }
+
         $this->validate([
             'roleUserId' => 'required|exists:users,id',
             'roleArea' => 'required|string|max:191',
@@ -406,13 +430,18 @@ class PersonnelComponent extends Component
     public function toggleRoleSchedule(int $id): void
     {
         $role = Rol::findOrFail($id);
+
+        if ($this->isProfessor($role->user_id)) {
+            return;
+        }
+
         $role->update(['status_schedule' => ! $role->status_schedule]);
     }
 
     private function resetRoleForm(): void
     {
         $this->reset([
-            'roleId', 'roleUserId', 'roleArea', 'roleName', 'roleCargoId',
+            'roleId', 'roleReadOnly', 'roleUserId', 'roleArea', 'roleName', 'roleCargoId',
             'roleGroup', 'roleScheduleId', 'roleFinicial', 'roleFfinal', 'roleStatusSchedule',
         ]);
         $this->roleArea = 'ADMINISTRACION';
@@ -475,5 +504,16 @@ class PersonnelComponent extends Component
     {
         $this->reset(['cargoId', 'cargoName', 'cargoDescripcion', 'cargoObservation']);
         $this->cargoStatus = 'true';
+    }
+
+    /**
+     * Regla del módulo: is_profesor nunca se asigna aquí y convierte al
+     * usuario en un registro de solo lectura para asistencia.
+     */
+    private function isProfessor(int $userId): bool
+    {
+        $attributes = User::whereKey($userId)->first()?->getAttributes() ?? [];
+
+        return (bool) ($attributes['is_profesor'] ?? false);
     }
 }

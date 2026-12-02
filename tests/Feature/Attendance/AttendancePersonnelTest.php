@@ -118,7 +118,7 @@ class AttendancePersonnelTest extends TestCase
         $this->assertFalse((bool) $worker->is_admin);
     }
 
-    public function test_admin_can_set_employee_flags(): void
+    public function test_admin_can_set_employee_flags_except_professor(): void
     {
         $admin = User::factory()->admin()->create(['is_attendance' => true]);
         $this->actingAs($admin);
@@ -127,13 +127,12 @@ class AttendancePersonnelTest extends TestCase
 
         Livewire::test(PersonnelComponent::class)
             ->call('editWorker', $worker->id)
-            ->set('is_profesor', true)
             ->set('is_coordinacion', true)
             ->set('is_attendance', true)
             ->call('saveWorker');
 
         $worker->refresh();
-        $this->assertTrue((bool) $worker->is_profesor);
+        $this->assertFalse((bool) $worker->is_profesor);
         $this->assertTrue((bool) $worker->is_coordinacion);
         $this->assertTrue($worker->isAttendance());
         $this->assertFalse((bool) $worker->is_admin);
@@ -148,12 +147,83 @@ class AttendancePersonnelTest extends TestCase
         Livewire::test(PersonnelComponent::class)
             ->call('editWorker', $worker->id)
             ->set('is_attendance', true)
-            ->set('is_profesor', true)
             ->call('saveWorker');
 
         $worker->refresh();
         $this->assertFalse($worker->isAttendance());
         $this->assertFalse((bool) $worker->is_profesor);
+    }
+
+    public function test_professor_worker_is_read_only_in_attendance_module(): void
+    {
+        $admin = User::factory()->admin()->create(['is_attendance' => true]);
+        $professor = User::factory()->profesor()->create(['work_id' => 6011, 'username' => 'PROFESOR-RO']);
+        $this->actingAs($admin);
+
+        Livewire::test(PersonnelComponent::class)
+            ->call('editWorker', $professor->id)
+            ->set('work_id', '6999')
+            ->call('saveWorker')
+            ->assertHasErrors('username');
+
+        $professor->refresh();
+        $this->assertSame(6011, (int) $professor->work_id);
+        $this->assertTrue((bool) $professor->is_profesor);
+    }
+
+    public function test_professor_flag_cannot_be_assigned_from_attendance_module(): void
+    {
+        $admin = User::factory()->admin()->create(['is_attendance' => true]);
+        $worker = User::factory()->create(['work_id' => 6012]);
+        $this->actingAs($admin);
+
+        Livewire::test(PersonnelComponent::class)
+            ->call('editWorker', $worker->id)
+            ->call('saveWorker')
+            ->assertDontSee('wire:model="is_profesor"', false);
+
+        $this->assertFalse((bool) $worker->fresh()->is_profesor);
+    }
+
+    public function test_professor_role_cannot_be_changed_or_created_here(): void
+    {
+        $admin = User::factory()->admin()->create(['is_attendance' => true]);
+        $professor = User::factory()->profesor()->create(['work_id' => 6013]);
+        $schedule = \App\Models\app\Entity\AssitSchedule::firstOrFail();
+        $role = Rol::create([
+            'user_id' => $professor->id,
+            'area' => 'PROFESORADO',
+            'rol' => 'PROFESOR',
+            'descripcion' => '',
+            'finicial' => now()->toDateString(),
+            'ffinal' => now()->addYear()->toDateString(),
+            'group' => 'imployeds',
+            'status_schedule' => true,
+            'assit_schedule_id' => null,
+        ]);
+        $this->actingAs($admin);
+
+        Livewire::test(PersonnelComponent::class)
+            ->call('editRole', $role->id)
+            ->set('roleScheduleId', $schedule->id)
+            ->call('saveRole')
+            ->assertHasErrors('roleUserId')
+            ->call('toggleRoleSchedule', $role->id);
+
+        $this->assertNull($role->fresh()->assit_schedule_id);
+        $this->assertTrue((bool) $role->fresh()->status_schedule);
+    }
+
+    public function test_professor_rows_are_shown_as_read_only(): void
+    {
+        $user = User::factory()->create(['is_attendance' => true, 'work_id' => 6014]);
+        User::factory()->profesor()->create(['work_id' => 6015, 'username' => 'PROFESOR-VISTA']);
+        $this->actingAs($user);
+
+        Livewire::test(PersonnelComponent::class)
+            ->set('search', 'PROFESOR-VISTA')
+            ->assertSee('Solo lectura')
+            ->assertDontSee('wire:model="is_profesor"', false);
     }
 
     public function test_cargo_can_be_created_and_deactivated_without_deletion(): void

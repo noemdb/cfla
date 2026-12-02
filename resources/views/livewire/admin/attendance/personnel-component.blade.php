@@ -61,12 +61,16 @@
                                     @endif
                                 </td>
                                 <td class="px-3 py-2">
-                                    <div class="flex gap-2">
-                                        <button wire:click="editWorker({{ $worker->id }})" class="text-emerald-300 hover:text-emerald-200">Editar</button>
-                                        <button wire:click="toggleWorkerActive({{ $worker->id }})" class="text-amber-300 hover:text-amber-200">
-                                            {{ $worker->is_active === 'enable' ? 'Desactivar' : 'Activar' }}
-                                        </button>
-                                    </div>
+                                    @if (in_array($worker->id, $professorIds, true))
+                                        <span class="text-amber-300">Solo lectura</span>
+                                    @else
+                                        <div class="flex gap-2">
+                                            <button wire:click="editWorker({{ $worker->id }})" class="text-emerald-300 hover:text-emerald-200">Editar</button>
+                                            <button wire:click="toggleWorkerActive({{ $worker->id }})" class="text-amber-300 hover:text-amber-200">
+                                                {{ $worker->is_active === 'enable' ? 'Desactivar' : 'Activar' }}
+                                            </button>
+                                        </div>
+                                    @endif
                                 </td>
                             </tr>
                         @empty
@@ -124,11 +128,16 @@
                             <option value="disable">Inactivo</option>
                         </select>
                     </div>
-                    @if ($canEditFlags)
+                    @if ($workerReadOnly)
+                        <div class="rounded-lg border border-amber-500/20 bg-amber-500/5 px-3 py-2 text-xs text-amber-300">
+                            Este docente es de solo lectura en el módulo de asistencia. Su rol se gestiona en el panel general de usuarios.
+                        </div>
+                    @endif
+
+                    @if ($canEditFlags && ! $workerReadOnly)
                         <div class="rounded-lg border border-white/5 bg-white/5 p-3">
                             <p class="text-xs font-semibold text-gray-300 mb-2">Perfil de empleado</p>
                             <div class="grid grid-cols-2 gap-2 text-sm text-gray-300">
-                                <label class="flex items-center gap-2"><input type="checkbox" wire:model="is_profesor" class="rounded bg-gray-700 border-gray-600 text-emerald-500"> Profesor</label>
                                 <label class="flex items-center gap-2"><input type="checkbox" wire:model="is_inicial" class="rounded bg-gray-700 border-gray-600 text-emerald-500"> Inicial</label>
                                 <label class="flex items-center gap-2"><input type="checkbox" wire:model="is_inicial_manager" class="rounded bg-gray-700 border-gray-600 text-emerald-500"> Seguimiento Inicial</label>
                                 <label class="flex items-center gap-2"><input type="checkbox" wire:model="is_coordinacion" class="rounded bg-gray-700 border-gray-600 text-emerald-500"> Coordinación</label>
@@ -138,7 +147,7 @@
                             </div>
                         </div>
                     @endif
-                    <button wire:click="saveWorker" class="w-full rounded-lg bg-emerald-500/15 px-3 py-2 text-xs font-bold uppercase tracking-widest text-emerald-300 border border-emerald-500/20 hover:bg-emerald-500/25">
+                    <button wire:click="saveWorker" @if ($workerReadOnly) disabled @endif class="w-full rounded-lg bg-emerald-500/15 px-3 py-2 text-xs font-bold uppercase tracking-widest text-emerald-300 border border-emerald-500/20 hover:bg-emerald-500/25 disabled:opacity-40">
                         Guardar trabajador
                     </button>
                 </div>
@@ -173,11 +182,19 @@
                                 <td class="px-3 py-2">{{ $schedules[$role->assit_schedule_id] ?? '—' }}</td>
                                 <td class="px-3 py-2">{{ $role->finicial?->format('d-m-Y') }} al {{ $role->ffinal?->format('d-m-Y') }}</td>
                                 <td class="px-3 py-2">
-                                    <button wire:click="toggleRoleSchedule({{ $role->id }})" class="{{ $role->status_schedule ? 'text-emerald-300' : 'text-gray-500' }}">
-                                        {{ $role->status_schedule ? 'Hábil' : 'No hábil' }}
-                                    </button>
+                                    @if (in_array($role->user_id, $professorIds, true))
+                                        <span class="text-amber-300">Solo lectura</span>
+                                    @else
+                                        <button wire:click="toggleRoleSchedule({{ $role->id }})" class="{{ $role->status_schedule ? 'text-emerald-300' : 'text-gray-500' }}">
+                                            {{ $role->status_schedule ? 'Hábil' : 'No hábil' }}
+                                        </button>
+                                    @endif
                                 </td>
-                                <td class="px-3 py-2"><button wire:click="editRole({{ $role->id }})" class="text-emerald-300 hover:text-emerald-200">Editar</button></td>
+                                <td class="px-3 py-2">
+                                    @if (! in_array($role->user_id, $professorIds, true))
+                                        <button wire:click="editRole({{ $role->id }})" class="text-emerald-300 hover:text-emerald-200">Editar</button>
+                                    @endif
+                                </td>
                             </tr>
                         @empty
                             <tr><td colspan="8" class="px-3 py-4 text-center text-gray-500">Sin resultados.</td></tr>
@@ -197,7 +214,7 @@
                         <label class="block text-xs text-gray-400 mb-1">Trabajador</label>
                         <select wire:model="roleUserId" class="w-full rounded-lg bg-gray-800/50 border border-white/10 px-3 py-2 text-sm text-white">
                             <option value="">Seleccione</option>
-                            @foreach ($workers as $worker) <option value="{{ $worker->id }}">{{ $worker->username }}</option> @endforeach
+                            @foreach ($workers as $worker) @if (! in_array($worker->id, $professorIds, true)) <option value="{{ $worker->id }}">{{ $worker->username }}</option> @endif @endforeach
                         </select>
                         @error('roleUserId') <p class="text-xs text-red-400">{{ $message }}</p> @enderror
                     </div>
@@ -243,11 +260,16 @@
                             @error('roleFfinal') <p class="text-xs text-red-400">{{ $message }}</p> @enderror
                         </div>
                     </div>
+                    @if ($roleReadOnly)
+                        <div class="rounded-lg border border-amber-500/20 bg-amber-500/5 px-3 py-2 text-xs text-amber-300">
+                            El rol de este docente es de solo lectura en el módulo de asistencia.
+                        </div>
+                    @endif
                     <label class="flex items-center gap-2 text-sm text-gray-300">
                         <input type="checkbox" wire:model="roleStatusSchedule" class="rounded bg-gray-700 border-gray-600 text-emerald-500">
                         Aplica para asistencia
                     </label>
-                    <button wire:click="saveRole" class="w-full rounded-lg bg-emerald-500/15 px-3 py-2 text-xs font-bold uppercase tracking-widest text-emerald-300 border border-emerald-500/20 hover:bg-emerald-500/25">
+                    <button wire:click="saveRole" @if ($roleReadOnly) disabled @endif class="w-full rounded-lg bg-emerald-500/15 px-3 py-2 text-xs font-bold uppercase tracking-widest text-emerald-300 border border-emerald-500/20 hover:bg-emerald-500/25 disabled:opacity-40">
                         Guardar rol
                     </button>
                 </div>

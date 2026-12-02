@@ -17,7 +17,7 @@ Sigue exactamente el mismo patrón que las demás presentaciones de `docs/infogr
 
 | Diapositiva | Contenido |
 |---|---|
-| 1 · Portada | "Asistencia del Personal: marcas, horarios y reportes", con cifras sencillas. |
+| 1 · Portada | "Asistencia del Personal: marcas, horarios y reportes", cifras sencillas y tarjeta del usuario `admon` (gestor de formatos de asistencia), con la nota de que la contraseña se entrega por un canal seguro y que el usuario puede modificar la información de la mayoría de los usuarios del sistema. |
 | 2 · Panorama | Qué hace y qué no hace el módulo. |
 | 3 · Cómo está organizado | Tres áreas: cargar, organizar horarios y consultar. |
 | 4 · Quién puede entrar | Personas autorizadas y página de bienvenida. |
