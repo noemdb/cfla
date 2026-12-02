@@ -9,23 +9,25 @@
 
 ## Propósito
 
-Infografía navegable (11 diapositivas) que explica el módulo de asistencia reimplementado en `cfla`: autorización, importación CSV, horarios, reportes/PDF, gestión de personal, permisos y observaciones, esquema de datos y estado de implementación.
+Infografía navegable (11 diapositivas) que explica el módulo de asistencia en **lenguaje sencillo**, sin identificadores técnicos: quién puede entrar, cómo se cargan las marcaciones, cómo se organizan los horarios, cómo se consultan y se imprimen los resultados, cómo se gestiona el personal y qué sigue pendiente.
+
+Sigue exactamente el mismo patrón que las demás presentaciones de `docs/infografia`: mismo `<head>` (Tailwind precompilado y estilos del deck), misma barra superior, botones laterales, barra de progreso con segmentos, contador, atajos de teclado, vista imprimible y mismo script de navegación.
 
 ## Estructura de la presentación
 
 | Diapositiva | Contenido |
 |---|---|
-| 1 · Portada | Alcance, stack y cifras clave (18 horarios, 5 fases, 67 pruebas, 7 rutas). |
-| 2 · Panorama | Qué resuelve y qué queda fuera del MVP. |
-| 3 · Arquitectura | Capas HTTP/Livewire → servicios → persistencia y mapa de rutas. |
-| 4 · Autorización | Gate `manage-attendance`, Concesión del flag y redirecciones de login. |
-| 5 · Importación CSV | Flujo subir → previsualizar → confirmar → verificar y defectos corregidos. |
-| 6 · Horarios | Jerarquía de cinco niveles, baja lógica y asignación por rol vigente. |
-| 7 · Reportes | Formatos grupal, personal y PDF matricial `H.ENT / H.SAL`. |
-| 8 · Gestión de personal | Pestañas de trabajadores, roles y cargos; campos mínimos y flags. |
-| 9 · Permisos y observaciones | Reglas aprobadas y auditoría. |
-| 10 · Datos | Tablas, claves, índices y portabilidad de migraciones. |
-| 11 · Estado | Entregado y pendiente de la Fase 6. |
+| 1 · Portada | "Asistencia del Personal: marcas, horarios y reportes", con cifras sencillas. |
+| 2 · Panorama | Qué hace y qué no hace el módulo. |
+| 3 · Cómo está organizado | Tres áreas: cargar, organizar horarios y consultar. |
+| 4 · Quién puede entrar | Personas autorizadas y página de bienvenida. |
+| 5 · Cargar marcaciones | Elegir archivo, revisar, confirmar y ver resultado. |
+| 6 · Horarios | Cómo se organizan y cómo se asignan a las personas. |
+| 7 · Ver y compartir | Reportes por día, por persona y formato para imprimir. |
+| 8 · Gestión del personal | Personas, roles, cargos y listas claras. |
+| 9 · Permisos y observaciones | Notas para explicar situaciones, sin cambiar las horas. |
+| 10 · Información guardada | Dónde queda cada dato y por qué no se borra nada. |
+| 11 · Qué sigue | Lo que está listo y los próximos pasos. |
 
 ## Convención de publicación
 

@@ -1,418 +1,809 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Infografía: Módulo de Asistencia · Control de Personal · CFLA 2026</title>
-<style>
-  :root{
-    --bg:#020617; --panel:#0b1220; --panel-2:#111827; --line:rgba(255,255,255,.08);
-    --text:#e5e7eb; --muted:#94a3b8; --emerald:#34d399; --cyan:#22d3ee;
-    --amber:#fbbf24; --violet:#a78bfa; --rose:#fb7185;
-  }
-  *{box-sizing:border-box}
-  html,body{margin:0;height:100%}
-  body{
-    font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
-    background:var(--bg); color:var(--text); -webkit-font-smoothing:antialiased;
-  }
-  .deck{position:relative;width:100%;height:100dvh;overflow:hidden}
-  .slide{
-    position:absolute;inset:0;overflow-y:auto;opacity:0;transform:translateX(28px);
-    pointer-events:none;transition:opacity .35s ease,transform .35s ease;
-  }
-  .slide.active{opacity:1;transform:none;pointer-events:auto}
-  .slide-inner{max-width:1280px;margin:0 auto;padding:88px 32px 96px}
-  .eyebrow{font-size:11px;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--emerald)}
-  h1{font-size:clamp(34px,5vw,64px);line-height:1.05;margin:14px 0 18px;letter-spacing:-.03em}
-  h2{font-size:clamp(26px,3.4vw,42px);line-height:1.12;margin:0 0 12px;letter-spacing:-.02em}
-  h3{font-size:15px;margin:0 0 8px;color:#fff}
-  p{color:var(--muted);line-height:1.65;margin:0 0 12px}
-  .lead{font-size:17px;max-width:760px}
-  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 28px}
-  .chip{font-size:11px;font-weight:700;padding:6px 11px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--muted)}
-  .grid{display:grid;gap:16px}
-  .g2{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .g3{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .g4{grid-template-columns:repeat(4,minmax(0,1fr))}
-  @media(max-width:900px){.g2,.g3,.g4{grid-template-columns:1fr}}
-  .card{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.012));border:1px solid var(--line);border-radius:16px;padding:20px}
-  .card.accent-emerald{border-top:3px solid var(--emerald)}
-  .card.accent-cyan{border-top:3px solid var(--cyan)}
-  .card.accent-amber{border-top:3px solid var(--amber)}
-  .card.accent-violet{border-top:3px solid var(--violet)}
-  .card.accent-rose{border-top:3px solid var(--rose)}
-  .kpi{font-size:34px;font-weight:800;letter-spacing:-.04em;color:#fff;line-height:1}
-  .kpi-label{font-size:11px;text-transform:uppercase;letter-spacing:.12em;color:var(--muted);margin-top:8px}
-  .num{display:inline-flex;width:30px;height:30px;align-items:center;justify-content:center;border-radius:9px;background:rgba(52,211,153,.12);color:var(--emerald);font-weight:800;font-size:13px;margin-bottom:10px}
-  ul.clean{list-style:none;padding:0;margin:10px 0 0}
-  ul.clean li{position:relative;padding-left:20px;margin:0 0 9px;color:var(--muted);font-size:14px}
-  ul.clean li:before{content:"";position:absolute;left:2px;top:8px;width:6px;height:6px;border-radius:2px;background:var(--emerald)}
-  .flow{display:flex;align-items:stretch;gap:10px;flex-wrap:wrap;margin-top:18px}
-  .step{flex:1 1 150px;min-width:150px;border:1px solid var(--line);border-radius:14px;padding:16px;background:rgba(255,255,255,.025)}
-  .step small{display:block;color:var(--emerald);font-weight:800;letter-spacing:.1em;font-size:10px;margin-bottom:6px}
-  .arrow{align-self:center;color:var(--emerald);font-size:20px}
-  .tree{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;line-height:2;color:var(--muted);background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:14px;padding:18px;overflow:auto}
-  .tree b{color:#fff;font-weight:700}
-  .tree .em{color:var(--emerald)}
-  table{width:100%;border-collapse:collapse;font-size:12px;margin-top:14px}
-  th,td{border:1px solid var(--line);padding:9px 10px;text-align:left;color:var(--muted)}
-  th{background:rgba(255,255,255,.05);color:#fff;font-size:10px;text-transform:uppercase;letter-spacing:.08em}
-  td.ok{color:var(--emerald);font-weight:700}
-  code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--cyan);background:rgba(34,211,238,.08);padding:2px 6px;border-radius:5px}
-  .note{font-size:12px;color:var(--amber);background:rgba(251,191,36,.07);border-left:3px solid var(--amber);padding:10px 14px;border-radius:0 8px 8px 0;margin-top:14px}
-  .route{font-family:ui-monospace,monospace;font-size:12px;color:var(--cyan)}
-  .topbar{position:fixed;top:0;left:0;right:0;height:58px;display:flex;align-items:center;justify-content:space-between;padding:0 24px;background:rgba(2,6,23,.82);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);z-index:20}
-  .brand{font-size:12px;font-weight:800;letter-spacing:.16em;color:#fff}
-  .brand span{color:var(--emerald)}
-  .counter{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
-  .progress{position:fixed;top:58px;left:0;height:2px;background:linear-gradient(90deg,var(--emerald),var(--cyan));z-index:21;transition:width .3s ease}
-  .nav{position:fixed;bottom:22px;left:0;right:0;display:flex;justify-content:center;gap:10px;z-index:20}
-  button{font:inherit;cursor:pointer;border:1px solid var(--line);background:rgba(15,23,42,.9);color:var(--text);border-radius:10px;padding:9px 16px;font-size:12px;font-weight:700}
-  button:hover{border-color:var(--emerald);color:var(--emerald)}
-  button:disabled{opacity:.35;cursor:default}
-  .dots{display:flex;gap:6px;align-items:center}
-  .dot{width:7px;height:7px;border-radius:999px;background:rgba(255,255,255,.18);cursor:pointer}
-  .dot.on{background:var(--emerald);width:20px}
-  @media print{
-    .deck{height:auto;overflow:visible}
-    .slide{position:relative;opacity:1!important;transform:none!important;page-break-after:always;display:block}
-    .topbar,.nav,.progress{display:none}
-    .slide-inner{padding:36px 24px}
-    body{background:#fff;color:#111}
-    p,td,li{color:#333}
-    h1,h2,h3,.kpi{color:#111}
-    .card{background:#fff;border-color:#ddd}
-  }
-</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infografía: Asistencia del Personal · CFLA 2026</title>
+    <style>
+        /* Tailwind CSS v3.4.19 precompilado (sin CDN en producción) */
+        *,:after,:before{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }::backdrop{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgba(59,130,246,.5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }/*! tailwindcss v3.4.19 | MIT License | https://tailwindcss.com*/*,:after,:before{border:0 solid #e5e7eb;box-sizing:border-box}:after,:before{--tw-content:""}:host,html{-webkit-text-size-adjust:100%;font-feature-settings:normal;-webkit-tap-highlight-color:transparent;font-family:Plus Jakarta Sans,system-ui,sans-serif;font-variation-settings:normal;line-height:1.5;-moz-tab-size:4;-o-tab-size:4;tab-size:4}body{line-height:inherit;margin:0}hr{border-top-width:1px;color:inherit;height:0}abbr:where([title]){-webkit-text-decoration:underline dotted;text-decoration:underline dotted}h1,h2,h3,h4,h5,h6{font-size:inherit;font-weight:inherit}a{color:inherit;text-decoration:inherit}b,strong{font-weight:bolder}code,kbd,pre,samp{font-feature-settings:normal;font-family:JetBrains Mono,ui-monospace,SFMono-Regular,monospace;font-size:1em;font-variation-settings:normal}small{font-size:80%}sub,sup{font-size:75%;line-height:0;position:relative;vertical-align:baseline}sub{bottom:-.25em}sup{top:-.5em}table{border-collapse:collapse;border-color:inherit;text-indent:0}button,input,optgroup,select,textarea{font-feature-settings:inherit;color:inherit;font-family:inherit;font-size:100%;font-variation-settings:inherit;font-weight:inherit;letter-spacing:inherit;line-height:inherit;margin:0;padding:0}button,select{text-transform:none}button,input:where([type=button]),input:where([type=reset]),input:where([type=submit]){-webkit-appearance:button;background-color:transparent;background-image:none}:-moz-focusring{outline:auto}:-moz-ui-invalid{box-shadow:none}progress{vertical-align:baseline}::-webkit-inner-spin-button,::-webkit-outer-spin-button{height:auto}[type=search]{-webkit-appearance:textfield;outline-offset:-2px}::-webkit-search-decoration{-webkit-appearance:none}::-webkit-file-upload-button{-webkit-appearance:button;font:inherit}summary{display:list-item}blockquote,dd,dl,figure,h1,h2,h3,h4,h5,h6,hr,p,pre{margin:0}fieldset{margin:0}fieldset,legend{padding:0}menu,ol,ul{list-style:none;margin:0;padding:0}dialog{padding:0}textarea{resize:vertical}input::-moz-placeholder,textarea::-moz-placeholder{color:#9ca3af;opacity:1}input::placeholder,textarea::placeholder{color:#9ca3af;opacity:1}[role=button],button{cursor:pointer}:disabled{cursor:default}audio,canvas,embed,iframe,img,object,svg,video{display:block;vertical-align:middle}img,video{height:auto;max-width:100%}[hidden]:where(:not([hidden=until-found])){display:none}.sr-only{clip:rect(0,0,0,0);border-width:0;height:1px;margin:-1px;overflow:hidden;padding:0;position:absolute;white-space:nowrap;width:1px}.visible{visibility:visible}.static{position:static}.fixed{position:fixed}.absolute{position:absolute}.relative{position:relative}.inset-0{inset:0}.-left-6{left:-1.5rem}.bottom-0{bottom:0}.bottom-2{bottom:.5rem}.left-0{left:0}.left-4{left:1rem}.left-\[7px\]{left:7px}.right-0{right:0}.right-4{right:1rem}.top-0{top:0}.top-0\.5{top:.125rem}.top-1{top:.25rem}.top-1\/2{top:50%}.top-2{top:.5rem}.z-40{z-index:40}.z-50{z-index:50}.mx-auto{margin-left:auto;margin-right:auto}.mb-0{margin-bottom:0}.mb-0\.5{margin-bottom:.125rem}.mb-1{margin-bottom:.25rem}.mb-1\.5{margin-bottom:.375rem}.mb-2{margin-bottom:.5rem}.mb-2\.5{margin-bottom:.625rem}.mb-3{margin-bottom:.75rem}.mb-4{margin-bottom:1rem}.mb-5{margin-bottom:1.25rem}.mb-6{margin-bottom:1.5rem}.mb-7{margin-bottom:1.75rem}.mb-8{margin-bottom:2rem}.mt-0{margin-top:0}.mt-0\.5{margin-top:.125rem}.mt-1{margin-top:.25rem}.mt-3{margin-top:.75rem}.mt-4{margin-top:1rem}.mt-5{margin-top:1.25rem}.mt-6{margin-top:1.5rem}.mt-7{margin-top:1.75rem}.mt-8{margin-top:2rem}.block{display:block}.inline-block{display:inline-block}.flex{display:flex}.inline-flex{display:inline-flex}.table{display:table}.grid{display:grid}.hidden{display:none}.h-1{height:.25rem}.h-1\.5{height:.375rem}.h-10{height:2.5rem}.h-11{height:2.75rem}.h-12{height:3rem}.h-2{height:.5rem}.h-3{height:.75rem}.h-3\.5{height:.875rem}.h-4{height:1rem}.h-5{height:1.25rem}.h-6{height:1.5rem}.h-7{height:1.75rem}.h-8{height:2rem}.h-9{height:2.25rem}.max-h-\[90vh\]{max-height:90vh}.w-1{width:.25rem}.w-1\.5{width:.375rem}.w-10{width:2.5rem}.w-11{width:2.75rem}.w-2{width:.5rem}.w-3{width:.75rem}.w-3\.5{width:.875rem}.w-4{width:1rem}.w-5{width:1.25rem}.w-6{width:1.5rem}.w-7{width:1.75rem}.w-8{width:2rem}.w-9{width:2.25rem}.w-full{width:100%}.w-px{width:1px}.max-w-2xl{max-width:42rem}.max-w-3xl{max-width:48rem}.max-w-4xl{max-width:56rem}.max-w-5xl{max-width:64rem}.max-w-6xl{max-width:72rem}.flex-1{flex:1 1 0%}.flex-shrink{flex-shrink:1}.shrink-0{flex-shrink:0}.-translate-y-1{--tw-translate-y:-0.25rem}.-translate-y-1,.-translate-y-1\/2{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.-translate-y-1\/2{--tw-translate-y:-50%}.transform{transform:translate(var(--tw-translate-x),var(--tw-translate-y)) rotate(var(--tw-rotate)) skewX(var(--tw-skew-x)) skewY(var(--tw-skew-y)) scaleX(var(--tw-scale-x)) scaleY(var(--tw-scale-y))}.cursor-pointer{cursor:pointer}.grid-cols-1{grid-template-columns:repeat(1,minmax(0,1fr))}.grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.flex-col{flex-direction:column}.flex-wrap{flex-wrap:wrap}.items-start{align-items:flex-start}.items-center{align-items:center}.justify-end{justify-content:flex-end}.justify-center{justify-content:center}.justify-between{justify-content:space-between}.gap-1{gap:.25rem}.gap-1\.5{gap:.375rem}.gap-2{gap:.5rem}.gap-2\.5{gap:.625rem}.gap-3{gap:.75rem}.gap-3\.5{gap:.875rem}.gap-4{gap:1rem}.gap-x-6{-moz-column-gap:1.5rem;column-gap:1.5rem}.gap-y-2{row-gap:.5rem}.space-y-1>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.25rem*var(--tw-space-y-reverse));margin-top:calc(.25rem*(1 - var(--tw-space-y-reverse)))}.space-y-1\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.375rem*var(--tw-space-y-reverse));margin-top:calc(.375rem*(1 - var(--tw-space-y-reverse)))}.space-y-2>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.5rem*var(--tw-space-y-reverse));margin-top:calc(.5rem*(1 - var(--tw-space-y-reverse)))}.space-y-2\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.625rem*var(--tw-space-y-reverse));margin-top:calc(.625rem*(1 - var(--tw-space-y-reverse)))}.space-y-3>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.75rem*var(--tw-space-y-reverse));margin-top:calc(.75rem*(1 - var(--tw-space-y-reverse)))}.space-y-3\.5>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(.875rem*var(--tw-space-y-reverse));margin-top:calc(.875rem*(1 - var(--tw-space-y-reverse)))}.space-y-4>:not([hidden])~:not([hidden]){--tw-space-y-reverse:0;margin-bottom:calc(1rem*var(--tw-space-y-reverse));margin-top:calc(1rem*(1 - var(--tw-space-y-reverse)))}.overflow-y-auto{overflow-y:auto}.whitespace-nowrap{white-space:nowrap}.rounded{border-radius:.25rem}.rounded-2xl{border-radius:1rem}.rounded-full{border-radius:9999px}.rounded-lg{border-radius:.5rem}.rounded-xl{border-radius:.75rem}.border{border-width:1px}.border-2{border-width:2px}.border-b{border-bottom-width:1px}.border-l-4{border-left-width:4px}.border-t{border-top-width:1px}.border-t-4{border-top-width:4px}.border-brand-200{--tw-border-opacity:1;border-color:rgb(195 222 205/var(--tw-border-opacity,1))}.border-gold-200{--tw-border-opacity:1;border-color:rgb(240 216 148/var(--tw-border-opacity,1))}.border-gold-300{--tw-border-opacity:1;border-color:rgb(232 191 87/var(--tw-border-opacity,1))}.border-ink-100{--tw-border-opacity:1;border-color:rgb(238 241 246/var(--tw-border-opacity,1))}.border-ink-200{--tw-border-opacity:1;border-color:rgb(217 223 233/var(--tw-border-opacity,1))}.border-rose-200{--tw-border-opacity:1;border-color:rgb(254 205 211/var(--tw-border-opacity,1))}.border-white{--tw-border-opacity:1;border-color:rgb(255 255 255/var(--tw-border-opacity,1))}.border-l-brand-500{--tw-border-opacity:1;border-left-color:rgb(58 138 93/var(--tw-border-opacity,1))}.border-l-gold-500{--tw-border-opacity:1;border-left-color:rgb(200 138 36/var(--tw-border-opacity,1))}.border-l-ink-400{--tw-border-opacity:1;border-left-color:rgb(122 138 160/var(--tw-border-opacity,1))}.border-l-rose-500{--tw-border-opacity:1;border-left-color:rgb(244 63 94/var(--tw-border-opacity,1))}.border-t-brand-500{--tw-border-opacity:1;border-top-color:rgb(58 138 93/var(--tw-border-opacity,1))}.border-t-gold-500{--tw-border-opacity:1;border-top-color:rgb(200 138 36/var(--tw-border-opacity,1))}.border-t-ink-400{--tw-border-opacity:1;border-top-color:rgb(122 138 160/var(--tw-border-opacity,1))}.bg-brand-100{--tw-bg-opacity:1;background-color:rgb(224 238 230/var(--tw-bg-opacity,1))}.bg-brand-50{--tw-bg-opacity:1;background-color:rgb(242 247 244/var(--tw-bg-opacity,1))}.bg-brand-50\/40{background-color:rgba(242,247,244,.4)}.bg-brand-500{--tw-bg-opacity:1;background-color:rgb(58 138 93/var(--tw-bg-opacity,1))}.bg-brand-600{--tw-bg-opacity:1;background-color:rgb(43 109 73/var(--tw-bg-opacity,1))}.bg-gold-100{--tw-bg-opacity:1;background-color:rgb(248 237 203/var(--tw-bg-opacity,1))}.bg-gold-400{--tw-bg-opacity:1;background-color:rgb(223 167 58/var(--tw-bg-opacity,1))}.bg-gold-50{--tw-bg-opacity:1;background-color:rgb(252 248 237/var(--tw-bg-opacity,1))}.bg-gold-500{--tw-bg-opacity:1;background-color:rgb(200 138 36/var(--tw-bg-opacity,1))}.bg-ink-100{--tw-bg-opacity:1;background-color:rgb(238 241 246/var(--tw-bg-opacity,1))}.bg-ink-200{--tw-bg-opacity:1;background-color:rgb(217 223 233/var(--tw-bg-opacity,1))}.bg-ink-400{--tw-bg-opacity:1;background-color:rgb(122 138 160/var(--tw-bg-opacity,1))}.bg-ink-50{--tw-bg-opacity:1;background-color:rgb(248 249 252/var(--tw-bg-opacity,1))}.bg-ink-50\/50{background-color:rgba(248,249,252,.5)}.bg-ink-900\/50{background-color:rgba(15,23,42,.5)}.bg-rose-100{--tw-bg-opacity:1;background-color:rgb(255 228 230/var(--tw-bg-opacity,1))}.bg-rose-50{--tw-bg-opacity:1;background-color:rgb(255 241 242/var(--tw-bg-opacity,1))}.bg-white{--tw-bg-opacity:1;background-color:rgb(255 255 255/var(--tw-bg-opacity,1))}.bg-white\/85{background-color:hsla(0,0%,100%,.85)}.p-3\.5{padding:.875rem}.p-4{padding:1rem}.p-5{padding:1.25rem}.p-6{padding:1.5rem}.px-2{padding-left:.5rem;padding-right:.5rem}.px-2\.5{padding-left:.625rem;padding-right:.625rem}.px-3{padding-left:.75rem;padding-right:.75rem}.px-3\.5{padding-left:.875rem;padding-right:.875rem}.px-4{padding-left:1rem;padding-right:1rem}.px-5{padding-left:1.25rem;padding-right:1.25rem}.py-0{padding-bottom:0;padding-top:0}.py-0\.5{padding-bottom:.125rem;padding-top:.125rem}.py-1{padding-bottom:.25rem;padding-top:.25rem}.py-1\.5{padding-bottom:.375rem;padding-top:.375rem}.py-2{padding-bottom:.5rem;padding-top:.5rem}.py-2\.5{padding-bottom:.625rem;padding-top:.625rem}.py-3{padding-bottom:.75rem;padding-top:.75rem}.py-4{padding-bottom:1rem;padding-top:1rem}.pl-6{padding-left:1.5rem}.pt-2{padding-top:.5rem}.text-left{text-align:left}.text-center{text-align:center}.font-mono{font-family:JetBrains Mono,ui-monospace,SFMono-Regular,monospace}.text-2xl{font-size:1.5rem;line-height:2rem}.text-3xl{font-size:1.875rem;line-height:2.25rem}.text-4xl{font-size:2.25rem;line-height:2.5rem}.text-\[10px\]{font-size:10px}.text-\[11px\]{font-size:11px}.text-\[15px\]{font-size:15px}.text-base{font-size:1rem;line-height:1.5rem}.text-lg{font-size:1.125rem;line-height:1.75rem}.text-sm{font-size:.875rem;line-height:1.25rem}.text-xs{font-size:.75rem;line-height:1rem}.font-bold{font-weight:700}.font-extrabold{font-weight:800}.font-medium{font-weight:500}.font-normal{font-weight:400}.font-semibold{font-weight:600}.uppercase{text-transform:uppercase}.tabular-nums{--tw-numeric-spacing:tabular-nums;font-variant-numeric:var(--tw-ordinal) var(--tw-slashed-zero) var(--tw-numeric-figure) var(--tw-numeric-spacing) var(--tw-numeric-fraction)}.leading-\[1\.08\]{line-height:1.08}.leading-relaxed{line-height:1.625}.leading-tight{line-height:1.25}.tracking-tight{letter-spacing:-.025em}.tracking-wide{letter-spacing:.025em}.tracking-wider{letter-spacing:.05em}.text-brand-600{--tw-text-opacity:1;color:rgb(43 109 73/var(--tw-text-opacity,1))}.text-brand-700{--tw-text-opacity:1;color:rgb(35 86 59/var(--tw-text-opacity,1))}.text-brand-800{--tw-text-opacity:1;color:rgb(30 69 49/var(--tw-text-opacity,1))}.text-brand-900{--tw-text-opacity:1;color:rgb(25 56 40/var(--tw-text-opacity,1))}.text-gold-600{--tw-text-opacity:1;color:rgb(164 106 28/var(--tw-text-opacity,1))}.text-gold-700{--tw-text-opacity:1;color:rgb(130 80 27/var(--tw-text-opacity,1))}.text-gold-800{--tw-text-opacity:1;color:rgb(107 65 27/var(--tw-text-opacity,1))}.text-gold-900{--tw-text-opacity:1;color:rgb(90 55 27/var(--tw-text-opacity,1))}.text-ink-300{--tw-text-opacity:1;color:rgb(179 191 206/var(--tw-text-opacity,1))}.text-ink-400{--tw-text-opacity:1;color:rgb(122 138 160/var(--tw-text-opacity,1))}.text-ink-500{--tw-text-opacity:1;color:rgb(85 99 120/var(--tw-text-opacity,1))}.text-ink-600{--tw-text-opacity:1;color:rgb(61 74 92/var(--tw-text-opacity,1))}.text-ink-700{--tw-text-opacity:1;color:rgb(45 55 72/var(--tw-text-opacity,1))}.text-ink-800{--tw-text-opacity:1;color:rgb(30 41 59/var(--tw-text-opacity,1))}.text-ink-900{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}.text-rose-700{--tw-text-opacity:1;color:rgb(190 18 60/var(--tw-text-opacity,1))}.text-rose-800{--tw-text-opacity:1;color:rgb(159 18 57/var(--tw-text-opacity,1))}.text-white{--tw-text-opacity:1;color:rgb(255 255 255/var(--tw-text-opacity,1))}.antialiased{-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}.shadow-2xl{--tw-shadow:0 25px 50px -12px rgba(0,0,0,.25);--tw-shadow-colored:0 25px 50px -12px var(--tw-shadow-color)}.shadow-2xl,.shadow-lg{box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.shadow-lg{--tw-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);--tw-shadow-colored:0 10px 15px -3px var(--tw-shadow-color),0 4px 6px -4px var(--tw-shadow-color)}.shadow-sm{--tw-shadow:0 1px 2px 0 rgba(0,0,0,.05);--tw-shadow-colored:0 1px 2px 0 var(--tw-shadow-color);box-shadow:var(--tw-ring-offset-shadow,0 0 #0000),var(--tw-ring-shadow,0 0 #0000),var(--tw-shadow)}.outline{outline-style:solid}.ring-1{--tw-ring-offset-shadow:var(--tw-ring-inset) 0 0 0 var(--tw-ring-offset-width) var(--tw-ring-offset-color);--tw-ring-shadow:var(--tw-ring-inset) 0 0 0 calc(1px + var(--tw-ring-offset-width)) var(--tw-ring-color);box-shadow:var(--tw-ring-offset-shadow),var(--tw-ring-shadow),var(--tw-shadow,0 0 #0000)}.ring-brand-200{--tw-ring-opacity:1;--tw-ring-color:rgb(195 222 205/var(--tw-ring-opacity,1))}.ring-gold-200{--tw-ring-opacity:1;--tw-ring-color:rgb(240 216 148/var(--tw-ring-opacity,1))}.ring-ink-200{--tw-ring-opacity:1;--tw-ring-color:rgb(217 223 233/var(--tw-ring-opacity,1))}.grayscale{--tw-grayscale:grayscale(100%);filter:var(--tw-blur) var(--tw-brightness) var(--tw-contrast) var(--tw-grayscale) var(--tw-hue-rotate) var(--tw-invert) var(--tw-saturate) var(--tw-sepia) var(--tw-drop-shadow)}.backdrop-blur{--tw-backdrop-blur:blur(8px)}.backdrop-blur,.backdrop-blur-sm{backdrop-filter:var(--tw-backdrop-blur) var(--tw-backdrop-brightness) var(--tw-backdrop-contrast) var(--tw-backdrop-grayscale) var(--tw-backdrop-hue-rotate) var(--tw-backdrop-invert) var(--tw-backdrop-opacity) var(--tw-backdrop-saturate) var(--tw-backdrop-sepia)}.backdrop-blur-sm{--tw-backdrop-blur:blur(4px)}.transition{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke,opacity,box-shadow,transform,filter,backdrop-filter;transition-timing-function:cubic-bezier(.4,0,.2,1)}.transition-colors{transition-duration:.15s;transition-property:color,background-color,border-color,text-decoration-color,fill,stroke;transition-timing-function:cubic-bezier(.4,0,.2,1)}.hover\:bg-brand-100:hover{--tw-bg-opacity:1;background-color:rgb(224 238 230/var(--tw-bg-opacity,1))}.hover\:bg-brand-700:hover{--tw-bg-opacity:1;background-color:rgb(35 86 59/var(--tw-bg-opacity,1))}.hover\:bg-ink-100:hover{--tw-bg-opacity:1;background-color:rgb(238 241 246/var(--tw-bg-opacity,1))}.hover\:text-brand-600:hover{--tw-text-opacity:1;color:rgb(43 109 73/var(--tw-text-opacity,1))}.hover\:text-brand-700:hover{--tw-text-opacity:1;color:rgb(35 86 59/var(--tw-text-opacity,1))}.hover\:text-ink-700:hover{--tw-text-opacity:1;color:rgb(45 55 72/var(--tw-text-opacity,1))}.hover\:text-ink-900:hover{--tw-text-opacity:1;color:rgb(15 23 42/var(--tw-text-opacity,1))}@media (min-width:640px){.sm\:left-6{left:1.5rem}.sm\:right-6{right:1.5rem}.sm\:inline{display:inline}.sm\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.sm\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.sm\:flex-row{flex-direction:row}.sm\:gap-4{gap:1rem}.sm\:gap-5{gap:1.25rem}.sm\:p-6{padding:1.5rem}.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:px-8{padding-left:2rem;padding-right:2rem}.sm\:text-left{text-align:left}.sm\:text-3xl{font-size:1.875rem;line-height:2.25rem}.sm\:text-4xl{font-size:2.25rem;line-height:2.5rem}.sm\:text-5xl{font-size:3rem;line-height:1}.sm\:text-lg{font-size:1.125rem;line-height:1.75rem}.sm\:text-sm{font-size:.875rem;line-height:1.25rem}}@media (min-width:768px){.md\:flex{display:flex}.md\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.md\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}}@media (min-width:1024px){.lg\:grid-cols-2{grid-template-columns:repeat(2,minmax(0,1fr))}.lg\:grid-cols-3{grid-template-columns:repeat(3,minmax(0,1fr))}.lg\:grid-cols-4{grid-template-columns:repeat(4,minmax(0,1fr))}}
+    </style>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        * { -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', system-ui, sans-serif;
+            background-color: #f6f9f7;
+        }
+
+        /* ───────────────────── Deck de diapositivas ───────────────────── */
+        .deck {
+            position: relative;
+            width: 100vw;
+            height: 100dvh;
+            overflow: hidden;
+        }
+        .slide {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            overflow-y: auto;
+            transition: opacity 0.45s cubic-bezier(0.4, 0, 0.2, 1), transform 0.45s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .slide.hidden-slide {
+            opacity: 0;
+            transform: translateX(20px);
+            pointer-events: none;
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+        }
+        .slide.active-slide { opacity: 1; transform: none; }
+        .slide-inner {
+            min-height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 4.5rem 1rem 6rem;
+        }
+        .slide-inner > * { margin: auto; }
+
+        /* Slides densas (datos del snapshot y comparativas) */
+        #slide-3 .slide-inner,
+        #slide-4 .slide-inner,
+        #slide-5 .slide-inner,
+        #slide-6 .slide-inner,
+        #slide-8 .slide-inner,
+        #slide-9 .slide-inner {
+            padding-top: 3.5rem;
+            padding-bottom: 4.75rem;
+        }
+
+        /* ───────────────────── Superficies y componentes ───────────────────── */
+        .card {
+            background: #ffffff;
+            border: 1px solid #e9edf2;
+            border-radius: 1rem;
+            box-shadow: 0 1px 2px rgba(15, 23, 42, 0.04), 0 6px 14px rgba(15, 23, 42, 0.05);
+        }
+        .card-hover { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+        .card-hover:hover { transform: translateY(-3px); box-shadow: 0 2px 4px rgba(15,23,42,0.06), 0 12px 24px rgba(15,23,42,0.09); }
+
+        .section-number {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 2.75rem;
+            height: 2.75rem;
+            border-radius: 0.75rem;
+            background: #e0eee6;
+            color: #2b6d49;
+            font-size: 1.125rem;
+            font-weight: 800;
+            border: 1px solid #c3decd;
+            flex-shrink: 0;
+        }
+        .section-number-gold {
+            background: #fcf8ed;
+            color: #a46a1c;
+            border-color: #f0d894;
+        }
+
+        .icon-tile {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 3rem;
+            height: 3rem;
+            border-radius: 0.85rem;
+            background: #f2f7f4;
+            color: #3a8a5d;
+            border: 1px solid #c3decd;
+            flex-shrink: 0;
+        }
+        .icon-tile-gold { background: #fcf8ed; color: #a46a1c; border-color: #f0d894; }
+        .icon-tile-ink  { background: #eef1f6; color: #556378; border-color: #d9dfe9; }
+        .icon-tile-rose { background: #fff1f2; color: #be123c; border-color: #fecdd3; }
+        .icon-tile-lg   { width: 3.5rem; height: 3.5rem; }
+
+        .eyebrow {
+            font-size: 0.72rem;
+            font-weight: 700;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: #2b6d49;
+        }
+        .eyebrow-gold { color: #a46a1c; }
+
+        .list-check {
+            width: 1.25rem;
+            height: 1.25rem;
+            border-radius: 0.4rem;
+            background: #e0eee6;
+            color: #2b6d49;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .list-check-gold {
+            background: #fcf8ed;
+            color: #a46a1c;
+        }
+
+        /* ───────────────────── Reveal escalonado por slide ───────────────────── */
+        html.js .reveal > * {
+            opacity: 0;
+            transform: translateY(12px);
+            animation: fadeUp 0.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+        html.js .reveal > *:nth-child(1) { animation-delay: 0.05s; }
+        html.js .reveal > *:nth-child(2) { animation-delay: 0.15s; }
+        html.js .reveal > *:nth-child(3) { animation-delay: 0.25s; }
+        html.js .reveal > *:nth-child(4) { animation-delay: 0.35s; }
+        html.js .reveal > *:nth-child(5) { animation-delay: 0.45s; }
+        html.js .reveal > *:nth-child(6) { animation-delay: 0.55s; }
+        html.js .reveal > *:nth-child(7) { animation-delay: 0.65s; }
+        html.js .reveal > *:nth-child(8) { animation-delay: 0.75s; }
+        @keyframes fadeUp {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ───────────────────── Progreso y navegación ───────────────────── */
+        .progress-segment {
+            height: 3px;
+            background: #d9dfe9;
+            border-radius: 999px;
+            transition: background 0.3s ease;
+            flex: 1;
+            cursor: pointer;
+            border: none;
+            padding: 0;
+        }
+        .progress-segment.active { background: #2b6d49; }
+        .progress-segment.past { background: #84c59d; }
+
+        .nav-btn {
+            transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+        }
+        .nav-btn:hover { transform: translateY(-2px); }
+        .nav-btn:active { transform: translateY(0); }
+
+        :focus-visible {
+            outline: 2px solid #2b6d49;
+            outline-offset: 2px;
+            border-radius: 0.25rem;
+        }
+
+        /* ───────────────────── Versión imprimible (vista apilada) ───────────────────── */
+        body.print-view .deck-chrome { display: none !important; }
+        body.print-view #printBtn { display: none !important; }
+        body.print-view #exitPrintBtn { display: inline-flex !important; }
+        body.print-view .deck {
+            overflow-y: auto !important;
+            height: auto !important;
+            min-height: 100dvh;
+        }
+        body.print-view .slide {
+            position: static !important;
+            height: auto !important;
+            overflow: visible !important;
+            opacity: 1 !important;
+            transform: none !important;
+            pointer-events: auto !important;
+            display: block !important;
+        }
+        body.print-view .slide + .slide { border-top: 1px solid #e9edf2; }
+        body.print-view .slide-inner {
+            min-height: 0 !important;
+            display: block !important;
+            padding: 4rem 1rem 3rem !important;
+        }
+        body.print-view .slide-inner > * { margin: 0 auto !important; }
+
+        /* El detalle de cargas académicas (diálogo "Detalle") también pertenece a la
+           versión imprimible: en la vista apilada se muestra como bloque en línea. */
+        body.print-view #openCargasModalBtn { display: none !important; }
+        body.print-view #cargasDetailModal {
+            display: block !important;
+            position: static !important;
+            inset: auto !important;
+            z-index: auto !important;
+            max-height: none !important;
+            overflow: visible !important;
+            margin: 1.25rem 0 0 !important;
+            padding: 0 !important;
+        }
+        body.print-view #cargasModalBackdrop,
+        body.print-view #closeCargasModalX,
+        body.print-view #closeCargasModalBtn { display: none !important; }
+        body.print-view #cargasDetailModal > div {
+            max-width: none !important;
+            max-height: none !important;
+            overflow: visible !important;
+            box-shadow: none !important;
+        }
+
+        /* ───────────────────── Impresión ───────────────────── */
+        @media print {
+            @page { margin: 0.2in; }
+            .no-print { display: none !important; }
+            /* "Guía de Lectura" se imprime en su propia página, justo después del slide del indicador. */
+            #slide-3 { break-inside: auto !important; }
+            #cargasDetailModal {
+                display: block !important;
+                position: static !important;
+                inset: auto !important;
+                z-index: auto !important;
+                max-height: none !important;
+                overflow: visible !important;
+                margin: 0 !important;
+                padding: 0 !important;
+                break-before: page !important;
+                page-break-before: always !important;
+                break-inside: auto !important;
+            }
+            #cargasModalBackdrop,
+            #closeCargasModalX,
+            #closeCargasModalBtn,
+            #openCargasModalBtn { display: none !important; }
+            #cargasDetailModal > div {
+                max-width: none !important;
+                max-height: none !important;
+                overflow: visible !important;
+                box-shadow: none !important;
+            }
+            body { background: #ffffff !important; }
+            body.print-view .deck { overflow: visible !important; min-height: 0 !important; }
+            .deck { overflow: visible !important; height: auto !important; }
+            .slide {
+                position: static !important;
+                height: auto !important;
+                overflow: visible !important;
+                opacity: 1 !important;
+                transform: none !important;
+                display: block !important;
+                pointer-events: auto !important;
+                break-inside: avoid-page;
+                break-after: page;
+                page-break-after: always;
+            }
+            .slide-inner {
+                min-height: 0 !important;
+                display: block !important;
+                padding: 0.5rem 0.75rem 0.75rem !important;
+                zoom: 0.8;
+            }
+            .slide-inner > * { margin: 0 auto !important; }
+            body.print-view .slide-inner { padding: 0.5rem 0.75rem 0.75rem !important; }
+            body.print-view #cargasDetailModal { margin: 0 !important; }
+            .card, section { break-inside: avoid-page; }
+            html.js .reveal > * { animation: none !important; opacity: 1 !important; transform: none !important; }
+            .card { box-shadow: none !important; border-color: #d8dde4 !important; }
+            .avoid-break { break-inside: avoid; }
+        }
+
+        /* ───────────────────── Movimiento reducido ───────────────────── */
+        @media (prefers-reduced-motion: reduce) {
+            html.js .reveal > * { animation: none !important; opacity: 1 !important; transform: none !important; }
+            .slide { transition: none !important; }
+            .card-hover, .nav-btn { transition: none !important; }
+            .card-hover:hover { transform: none !important; }
+        }
+    </style>
 </head>
-<body>
-<div class="topbar">
-  <div class="brand">SAEFL <span>/</span> ASISTENCIA · CFLA 2026</div>
-  <div class="counter"><span id="current">1</span> / <span id="total">11</span></div>
+<body class="text-ink-800 antialiased">
+
+    <p id="slideLive" class="sr-only" aria-live="polite"></p>
+
+    <div class="no-print fixed top-0 left-0 right-0 z-40 bg-white/85 backdrop-blur border-b border-ink-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 h-12 flex items-center justify-between gap-3">
+            <a href="/app/planning/flow" class="inline-flex items-center gap-1.5 text-xs font-semibold text-ink-600 hover:text-brand-600 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 19l-7-7 7-7"/></svg>
+                Diagramas de Flujo
+            </a>
+            <div class="flex items-center gap-3 text-xs font-semibold text-ink-500">
+                <span class="hidden sm:inline">Asistencia del Personal</span>
+                <span class="hidden sm:inline text-ink-300">·</span>
+                <span>Diciembre 2026</span>
+                <span class="hidden sm:inline text-ink-300">·</span>
+                <button id="printBtn" type="button" class="no-print inline-flex items-center gap-1.5 text-ink-600 hover:text-brand-600 transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6.72 13.829c-.24.03-.48.062-.72.096m.72-.096a42.415 42.415 0 0110.56 0m-10.56 0L6.34 18m10.94-4.171c.24.03.48.062.72.096m-.72-.096L17.66 18m0 0l.229 2.523a1.125 1.125 0 01-1.12 1.227H7.231c-.662 0-1.18-.568-1.12-1.227L6.34 18m11.318 0h1.091A2.25 2.25 0 0021 15.75V9.456c0-1.081-.768-2.015-1.837-2.175a48.055 48.055 0 00-1.913-.247M6.34 18H5.25A2.25 2.25 0 013 15.75V9.456c0-1.081.768-2.015 1.837-2.175a48.041 48.041 0 011.913-.247m10.5 0a48.536 48.536 0 00-10.5 0m10.5 0V3.375c0-.621-.504-1.125-1.125-1.125h-8.25c-.621 0-1.125.504-1.125 1.125v3.659M18 10.5h.008v.008H18V10.5zm-3 0h.008v.008H15V10.5z"/></svg>
+                    <span class="hidden sm:inline">Versión imprimible</span>
+                </button>
+                <button id="exitPrintBtn" type="button" class="no-print hidden items-center gap-1.5 text-brand-600 hover:text-brand-700 transition-colors">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 15L15 9m0 0H9.5M15 9v5.5"/></svg>
+                    <span class="hidden sm:inline">Volver a la presentación</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div id="deck" class="deck">
+        <!-- SLIDE 0 · Portada -->
+        <section id="slide-0" class="slide active-slide" role="group" aria-roledescription="diapositiva" aria-label="Portada" aria-hidden="false">
+            <div class="slide-inner">
+                <div class="w-full max-w-6xl">
+                    <div class="reveal">
+
+<div class="flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left mb-8">
+    <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-xl bg-brand-600 flex items-center justify-center text-white font-extrabold text-base shadow-sm shrink-0">FL</div>
+        <div>
+            <p class="text-sm font-extrabold text-ink-900 leading-tight">UNIDAD EDUCATIVA COLEGIO FRAY LUIS AMIGÓ</p>
+            <p class="text-xs text-ink-500 font-medium mt-0.5">Sistema de asistencia del personal</p>
+        </div>
+    </div>
+    <span class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-brand-50 border border-brand-200 text-brand-700 text-xs font-bold">
+        <span class="w-1.5 h-1.5 rounded-full bg-brand-500"></span>
+        PRESENTACIÓN GENERAL · DICIEMBRE 2026
+    </span>
 </div>
-<div class="progress" id="progress" style="width:9%"></div>
-
-<div class="deck" id="deck">
-
-  <!-- 1 PORTADA -->
-  <section class="slide active">
-    <div class="slide-inner">
-      <div class="eyebrow">Presentación técnica · PLAN-ASISTENCIA-001</div>
-      <h1>Módulo de Asistencia<br><span style="color:var(--emerald)">Control de Personal</span></h1>
-      <p class="lead">Reimplementación del control de asistencia del SAEFL legado (`s2526`) en el proyecto `cfla`, con importación verificable, horarios jerárquicos, reportes matriciales y gestión de personal.</p>
-      <div class="chips">
-        <span class="chip">Laravel 10 · Livewire 3</span>
-        <span class="chip">PHP 8.2 · MySQL s2627</span>
-        <span class="chip">Dompdf 3.1</span>
-        <span class="chip">67 pruebas verdes</span>
-        <span class="chip">7 rutas activas</span>
-      </div>
-      <div class="grid g4">
-        <div class="card accent-emerald"><div class="kpi">18</div><div class="kpi-label">Horarios legacy</div></div>
-        <div class="card accent-cyan"><div class="kpi">5</div><div class="kpi-label">Fases entregadas</div></div>
-        <div class="card accent-amber"><div class="kpi">6.049</div><div class="kpi-label">Marcaciones de prueba</div></div>
-        <div class="card accent-violet"><div class="kpi">6</div><div class="kpi-label">Migraciones aditivas</div></div>
-      </div>
-      <div class="note">Ruta base: <code>/admon/attendance</code> · Acceso únicamente con <code>is_attendance = 1</code></div>
-    </div>
-  </section>
-
-  <!-- 2 PANORAMA -->
-  <section class="slide">
-    <div class="slide-inner">
-      <div class="eyebrow">01 · Panorama</div>
-      <h2>Qué resuelve y qué no</h2>
-      <p class="lead">El legado mostraba marcaciones; no calculaba tardanzas ni ausencias. El módulo conserva esa semántica y elimina los defectos operativos del importador y de los reportes.</p>
-      <div class="grid g2">
-        <div class="card accent-emerald">
-          <h3>Incluido</h3>
-          <ul class="clean">
-            <li>Carga de CSV con vista previa sin escritura.</li>
-            <li>Idempotencia por trabajador + fecha/hora + evento.</li>
-            <li>Jerarquía horario → semana → día → turno → hora.</li>
-            <li>Reportes grupal, personal y PDF matricial.</li>
-            <li>Gestión de trabajadores, perfiles, roles y cargos.</li>
-            <li>Permisos y observaciones informativos y auditados.</li>
-          </ul>
-        </div>
-        <div class="card accent-rose">
-          <h3>Fuera de alcance</h3>
-          <ul class="clean">
-            <li>Cálculo de tardanzas, ausentismo o sanciones.</li>
-            <li>Tolerancias, feriados y turnos nocturnos.</li>
-            <li>Integración en tiempo real con el reloj biométrico.</li>
-            <li>Reemplazo del formato de exportación del dispositivo.</li>
-            <li>Migración de históricos sin dump validado.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 3 ARQUITECTURA -->
-  <section class="slide">
-    <div class="slide-inner">
-      <div class="eyebrow">02 · Arquitectura</div>
-      <h2>Capas y componentes</h2>
-      <div class="grid g3">
-        <div class="card accent-cyan"><h3>HTTP / Livewire</h3><p>7 rutas bajo <code>/admon/attendance</code>. Componentes: portada, importación, horarios, personal, notas y reportes.</p></div>
-        <div class="card accent-emerald"><h3>Servicios</h3><p><code>ImportAttendanceCsv</code>, <code>AttendanceQueries</code>, <code>LegacyScheduleImporter</code>. Reglas fuera de las vistas.</p></div>
-        <div class="card accent-violet"><h3>Persistencia</h3><p><code>attendance_marks</code>, <code>attendance_notes</code>, catálogos legacy. Sin borrados físicos.</p></div>
-      </div>
-      <div class="tree" style="margin-top:18px">
-<b>/admon/attendance</b>
-├── <span class="em">index</span>        · portada con accesos
-├── <span class="em">import</span>       · CSV → preview → confirmación
-├── <span class="em">schedules</span>    · horario → semana → día → turno → hora
-├── <span class="em">personnel</span>    · trabajadores · roles · cargos
-├── <span class="em">notes</span>        · permisos y observaciones
-├── <span class="em">report</span>       · formatos grupal / personal
-└── <span class="em">report/pdf</span>   · matriz imprimible Dompdf
-      </div>
-    </div>
-  </section>
-
-  <!-- 4 AUTORIZACIÓN -->
-  <section class="slide">
-    <div class="slide-inner">
-      <div class="eyebrow">03 · Autorización</div>
-      <h2>Una sola llave: <code>is_attendance</code></h2>
-      <div class="flow">
-        <div class="step"><small>GATE</small><b>manage-attendance</b><p>Devuelve únicamente <code>isAttendance()</code>. <code>is_admin</code> no da acceso.</p></div>
-        <div class="arrow">→</div>
-        <div class="step"><small>RUTAS</small><b>can:manage-attendance</b><p>Grupo propio fuera de <code>/admin</code>, con <code>auth</code> y bitácora.</p></div>
-        <div class="arrow">→</div>
-        <div class="step"><small>LIVEWIRE</small><b>authorize en mount()</b><p>La actualización directa no evade el Gate.</p></div>
-        <div class="arrow">→</div>
-        <div class="step"><small>LOGIN</small><b>destino correcto</b><p>Usuario sin otro rol → módulo; sin rol → <code>/welcome</code>.</p></div>
-      </div>
-      <div class="grid g2" style="margin-top:18px">
-        <div class="card accent-emerald"><h3>Quién concede el flag</h3><p>Solo administradores, desde <code>Admin › Usuarios</code> o desde <code>personnel</code>. El cambio escribe bitácora <code>attendance_access_changed</code>.</p></div>
-        <div class="card accent-amber"><h3>Regla endurecida</h3><p>Un usuario con <code>is_attendance</code> no puede activarse a sí mismo ni alterar <code>is_profesor</code>, <code>is_director</code> u otros flags globales.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 5 IMPORTACIÓN -->
-  <section class="slide">
-    <div class="slide-inner">
-      <div class="eyebrow">04 · Captura</div>
-      <h2>Importación CSV verificable</h2>
-      <div class="flow">
-        <div class="step"><small>1</small><b>Subir</b><p>Disco privado, UUID de lote, delimitador y codificación viajan con el lote.</p></div>
-        <div class="arrow">→</div>
-        <div class="step"><small>2</small><b>Previsualizar</b><p>Filas aceptadas, duplicadas y rechazadas con motivo. Cero escrituras.</p></div>
-        <div class="arrow">→</div>
-        <div class="step"><small>3</small><b>Confirmar</b><p>Inserción por bloques con <code>insertOrIgnore</code> en transacción.</p></div>
-        <div class="arrow">→</div>
-        <div class="step"><small>4</small><b>Verificar</b><p>Conteos explicables y limpieza del archivo temporal.</p></div>
-      </div>
-      <div class="grid g3" style="margin-top:18px">
-        <div class="card accent-emerald"><h3>Contrato de columnas</h3><p>0 usuario BIO · 1 <code>work_id</code> · 2 tarjeta · 3 fecha · 4 hora · 5 dirección · 6 evento.</p></div>
-        <div class="card accent-cyan"><h3>Identidad del evento</h3><p><code>work_id + event_at + event_code</code>. Dos personas pueden marcar en el mismo segundo.</p></div>
-        <div class="card accent-rose"><h3>Defectos corregidos</h3><p>D1 tarjeta, D2 preview, D3 delimitador, D4 ruta, D5 timestamp global, D6 transacción, D7 nulos.</p></div>
-      </div>
-      <div class="note">El dispositivo envía todas las marcas con <code>in_out = IN</code>; la salida se infiere cronológicamente, como en el legacy.</div>
-    </div>
-  </section>
-
-  <!-- 6 HORARIOS -->
-  <section class="slide">
-    <div class="slide-inner">
-      <div class="eyebrow">05 · Horarios</div>
-      <h2>Jerarquía y asignación por rol</h2>
-      <div class="grid g2">
-        <div class="card accent-emerald">
-          <h3>Estructura</h3>
-          <div class="tree">
-<b>assit_schedules</b> <span class="em">(18 catálogo legacy)</span>
-└─ <b>assit_weeks</b>
-   └─ <b>assit_days</b>
-      └─ <b>assit_turns</b>
-         └─ <b>assit_hours</b> <span class="em">H:MM · Ent./Sal.</span>
-          </div>
-          <p style="margin-top:12px">Baja lógica con <code>status='false'</code>: se conserva el histórico y se evitan cascadas.</p>
-        </div>
-        <div class="card accent-cyan">
-          <h3>Asignación</h3>
-          <ul class="clean">
-            <li>Un único criterio de trabajador hábil compartido por reportes y asignación.</li>
-            <li>Rol vigente: <code>finicial ≤ hoy ≤ ffinal</code>.</li>
-            <li><code>group='imployeds'</code> y <code>status_schedule=true</code>.</li>
-            <li>Orden de impresión por <code>rols.area</code> y <code>worker_order</code>.</li>
-            <li>Catálogo sembrado por migración con IDs 1–18.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 7 REPORTES -->
-  <section class="slide">
-    <div class="slide-inner">
-      <div class="eyebrow">06 · Reportes</div>
-      <h2>Tres formatos, una sola lógica</h2>
-      <div class="grid g3">
-        <div class="card accent-emerald"><h3>Grupal</h3><p>Una tarjeta por fecha con columnas <b>N · UNIDAD OPERATIVA · NOMBRE · CÉDULA · CARGO · ENTRADA/SALIDA</b>.</p></div>
-        <div class="card accent-cyan"><h3>Personal</h3><p>Un trabajador y rango; una fila por día con fecha y nombre del día.</p></div>
-        <div class="card accent-amber"><h3>Imprimir / PDF</h3><p>Membrete, título con horario/periodo, matriz <code>H.ENT / H.SAL</code>, firma, sello y sección <b>Ausentes</b>.</p></div>
-      </div>
-      <table>
-        <thead><tr><th>Trabajador</th><th>Lunes 02-11</th><th>Martes 03-11</th><th>Miércoles 04-11</th></tr></thead>
-        <tbody>
-          <tr><td>RUBINETTI MARQUEZ IDALMIS</td><td class="ok">06:41 / 15:02</td><td class="ok">06:49 / 16:28</td><td class="ok">06:50 / 15:07</td></tr>
-          <tr><td>DEL CARMEN VANESSA</td><td class="ok">07:11 / 13:33</td><td class="ok">07:01 / 15:09</td><td class="ok">07:04 / 14:17</td></tr>
-        </tbody>
-      </table>
-      <div class="note">"Sin marcación" se muestra como información; nunca se declara ausencia automáticamente.</div>
-    </div>
-  </section>
-
-  <!-- 8 PERSONAL -->
-  <section class="slide">
-    <div class="slide-inner">
-      <div class="eyebrow">07 · Gestión de personal</div>
-      <h2>Pantalla única, alcance asistencia</h2>
-      <div class="grid g3">
-        <div class="card accent-emerald">
-          <h3>Trabajadores</h3>
-          <ul class="clean">
-            <li>Campos mínimos: usuario, work ID, tarjeta, ident, cédula, orden y estado.</li>
-            <li>Contraseña generada automáticamente.</li>
-            <li>Excluye a <code>is_admin</code>; solo empleados con <code>work_id</code>.</li>
-          </ul>
-        </div>
-        <div class="card accent-cyan">
-          <h3>Roles y cargos</h3>
-          <ul class="clean">
-            <li>Roles hábiles: área, rol, cargo, horario y vigencia.</li>
-            <li>Cargos: alta, edición y desactivación lógica.</li>
-            <li>Sin eliminación física de registros.</li>
-          </ul>
-        </div>
-        <div class="card accent-violet">
-          <h3>Flags y paginación</h3>
-          <ul class="clean">
-            <li>Flags de empleado editables solo por administradores.</li>
-            <li>Paginadores nombrados por pestaña.</li>
-            <li>Búsqueda o cambio de tamaño vuelve a la página 1.</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 9 NOTAS -->
-  <section class="slide">
-    <div class="slide-inner">
-      <div class="eyebrow">08 · Reglas de negocio</div>
-      <h2>Permisos y observaciones</h2>
-      <div class="flow">
-        <div class="step"><small>QUIÉN</small><b>Admin + is_attendance</b><p>Cualquier usuario con acceso al módulo puede registrar.</p></div>
-        <div class="arrow">→</div>
-        <div class="step"><small>QUÉ</small><b>Trabajador + fecha/rango</b><p>Asociado a la persona y a un rango horario opcional.</p></div>
-        <div class="arrow">→</div>
-        <div class="step"><small>APROBACIÓN</small><b>Inmediata</b><p>Sin aprobación previa, con auditoría de alta y anulación.</p></div>
-        <div class="arrow">→</div>
-        <div class="step"><small>EFECTO</small><b>Solo informativo</b><p>No crea marcaciones ni modifica conteos del reporte.</p></div>
-      </div>
-      <div class="grid g2" style="margin-top:18px">
-        <div class="card accent-emerald"><h3>Auditoría</h3><p><code>attendance_note_created</code> y <code>attendance_note_annulled</code> en bitácora. Anulación con <code>soft delete</code>.</p></div>
-        <div class="card accent-amber"><h3>Reportes</h3><p>Las notas aparecen en la consulta y en el PDF en bloque separado, sin alterar <code>H.ENT/H.SAL</code>.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 10 DATOS -->
-  <section class="slide">
-    <div class="slide-inner">
-      <div class="eyebrow">09 · Datos</div>
-      <h2>Esquema y portabilidad</h2>
-      <table>
-        <thead><tr><th>Tabla</th><th>Propósito</th><th>Clave / índice</th><th>Estado</th></tr></thead>
-        <tbody>
-          <tr><td><code>attendance_marks</code></td><td>Marcaciones nuevas</td><td><code>(work_id, event_at, event_code)</code></td><td class="ok">Activa</td></tr>
-          <tr><td><code>attendance_notes</code></td><td>Permisos y observaciones</td><td><code>(user_id, date)</code></td><td class="ok">Activa</td></tr>
-          <tr><td><code>assit_schedules…hours</code></td><td>Jerarquía de horarios</td><td>FK en cascada</td><td class="ok">Legacy intacto</td></tr>
-          <tr><td><code>assit_attendances</code></td><td>Histórico s2526</td><td><code>timestamp UNIQUE</code></td><td>Sin cambios</td></tr>
-          <tr><td><code>rols · users · profiles · cargos</code></td><td>Personal y asignación</td><td>Índices existentes</td><td class="ok">Reutilizados</td></tr>
-        </tbody>
-      </table>
-      <div class="grid g2" style="margin-top:18px">
-        <div class="card accent-cyan"><h3>Migraciones aditivas</h3><p>6 migraciones. Ninguna destructiva: no <code>migrate:fresh</code>, <code>db:wipe</code> ni truncados.</p></div>
-        <div class="card accent-emerald"><h3>Portabilidad</h3><p>El tipo de FK se resuelve en runtime (<code>users.id</code> es INT en s2627, BIGINT en installs Laravel 10).</p></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 11 ESTADO -->
-  <section class="slide">
-    <div class="slide-inner">
-      <div class="eyebrow">10 · Estado</div>
-      <h2>Entregado y pendiente</h2>
-      <div class="grid g2">
-        <div class="card accent-emerald">
-          <h3>Entregado</h3>
-          <ul class="clean">
-            <li>Fases 1–5 del plan implementadas.</li>
-            <li>7 rutas y 6 vistas Livewire del módulo.</li>
-            <li>67 pruebas / 153 aserciones verdes.</li>
-            <li>Contrato CSV, idempotencia y PDF real.</li>
-            <li>Documentación operativa y blueprint actualizados.</li>
-          </ul>
-        </div>
-        <div class="card accent-amber">
-          <h3>Pendiente</h3>
-          <ul class="clean">
-            <li>Ensayo con CSV anonimizado real y conciliación de conteos.</li>
-            <li>Verificación de backup antes de habilitar flags a nominados.</li>
-            <li>Cierre de preguntas abiertas del blueprint (formato CSV definitivo, históricos).</li>
-          </ul>
-        </div>
-      </div>
-      <div class="note">Referencias: <code>blueprint/asistencia/PLAN-ASISTENCIA-001.md</code> · <code>OPERACION-ASISTENCIA-001.md</code></div>
-    </div>
-  </section>
-
+<div class="mt-4">
+    <p class="text-sm font-bold text-brand-600 tracking-wide mb-2">UNA FORMA MÁS CLARA DE LLEVAR EL CONTROL</p>
+    <h1 class="text-4xl sm:text-5xl font-extrabold text-ink-900 leading-[1.08] tracking-tight">
+        Asistencia del Personal
+        <span class="block text-brand-600">Marcas, horarios y reportes</span>
+    </h1>
+    <p class="mt-4 text-base sm:text-lg text-ink-600 max-w-2xl leading-relaxed">
+        Una presentación sencilla para entender cómo se registran las marcaciones, se organizan los horarios y se consultan los resultados.
+    </p>
 </div>
+<dl class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 mt-8">
+    <div class="card px-5 py-4"><dt class="text-2xl font-extrabold text-brand-600 font-mono">18</dt><dd class="text-sm font-semibold text-ink-600 mt-0.5">Tipos de horario disponibles</dd></div>
+    <div class="card px-5 py-4"><dt class="text-2xl font-extrabold text-gold-600 font-mono">5</dt><dd class="text-sm font-semibold text-ink-600 mt-0.5">Etapas terminadas</dd></div>
+    <div class="card px-5 py-4"><dt class="text-2xl font-extrabold text-brand-600 font-mono">7</dt><dd class="text-sm font-semibold text-ink-600 mt-0.5">Pantallas del módulo</dd></div>
+    <div class="card px-5 py-4"><dt class="text-2xl font-extrabold text-ink-900 font-mono">Listo</dt><dd class="text-sm font-semibold text-ink-600 mt-0.5">Para uso administrativo</dd></div>
+</dl>
+<p class="no-print mt-8 flex items-center gap-2 text-sm text-ink-400">
+    <span class="inline-flex items-center gap-1">
+        <kbd class="px-2 py-1 bg-white border border-ink-200 rounded text-xs font-semibold text-ink-600">←</kbd>
+        <kbd class="px-2 py-1 bg-white border border-ink-200 rounded text-xs font-semibold text-ink-600">→</kbd>
+    </span>
+    Usa las flechas, el teclado o desliza para navegar
+</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- SLIDE 1 · Qué hace el módulo -->
+        <section id="slide-1" class="slide hidden-slide" role="group" aria-roledescription="diapositiva" aria-label="Qué hace el módulo" aria-hidden="true">
+            <div class="slide-inner">
+                <div class="w-full max-w-6xl">
+                    <div class="reveal">
 
-<div class="nav">
-  <button id="prev">← Anterior</button>
-  <div class="dots" id="dots"></div>
-  <button id="next">Siguiente →</button>
+<p class="eyebrow mb-2">01 · Panorama</p>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-ink-900 tracking-tight mb-3">¿Qué hace este módulo?</h2>
+<p class="text-base text-ink-600 max-w-3xl mb-6">Ayuda a registrar la hora de entrada y salida del personal, mantener sus horarios y consultar la información en un formato claro para imprimir.</p>
+<div class="grid md:grid-cols-2 gap-4">
+    <div class="card p-5 border-t-4 border-t-brand-500">
+        <div class="flex items-center gap-3 mb-3"><span class="icon-tile"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7"/></svg></span><h3 class="text-lg font-bold text-ink-900">Lo que sí hace</h3></div>
+        <ul class="space-y-2 text-sm text-ink-600">
+            <li class="flex gap-2"><span class="list-check">✓</span> Recibe el archivo de marcaciones del reloj.</li>
+            <li class="flex gap-2"><span class="list-check">✓</span> Permite revisarlo antes de guardarlo.</li>
+            <li class="flex gap-2"><span class="list-check">✓</span> Organiza los horarios por semana, día y turno.</li>
+            <li class="flex gap-2"><span class="list-check">✓</span> Muestra reportes por persona o por fecha.</li>
+            <li class="flex gap-2"><span class="list-check">✓</span> Permite dejar notas explicativas.</li>
+        </ul>
+    </div>
+    <div class="card p-5 border-t-4 border-t-rose-500">
+        <div class="flex items-center gap-3 mb-3"><span class="icon-tile-rose icon-tile"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 18L18 6M6 6l12 12"/></svg></span><h3 class="text-lg font-bold text-ink-900">Lo que no hace</h3></div>
+        <ul class="space-y-2 text-sm text-ink-600">
+            <li class="flex gap-2"><span class="list-check-gold list-check">·</span> No calcula tardanzas ni sanciones.</li>
+            <li class="flex gap-2"><span class="list-check-gold list-check">·</span> No decide quién faltó.</li>
+            <li class="flex gap-2"><span class="list-check-gold list-check">·</span> No reemplaza al reloj biométrico.</li>
+            <li class="flex gap-2"><span class="list-check-gold list-check">·</span> No modifica el historial anterior.</li>
+        </ul>
+    </div>
 </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- SLIDE 2 · Cómo está organizado -->
+        <section id="slide-2" class="slide hidden-slide" role="group" aria-roledescription="diapositiva" aria-label="Cómo está organizado" aria-hidden="true">
+            <div class="slide-inner">
+                <div class="w-full max-w-6xl">
+                    <div class="reveal">
+
+<p class="eyebrow mb-2">02 · Cómo está organizado</p>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-ink-900 tracking-tight mb-3">Tres áreas, un solo lugar</h2>
+<div class="grid md:grid-cols-3 gap-4">
+    <div class="card p-5"><span class="section-number">1</span><h3 class="text-base font-bold text-ink-900 mt-3">Cargar marcaciones</h3><p class="text-sm text-ink-600">Se sube el archivo del reloj, se revisa y se confirma.</p></div>
+    <div class="card p-5"><span class="section-number">2</span><h3 class="text-base font-bold text-ink-900 mt-3">Organizar horarios</h3><p class="text-sm text-ink-600">Se definen los horarios y se asignan a cada persona.</p></div>
+    <div class="card p-5"><span class="section-number">3</span><h3 class="text-base font-bold text-ink-900 mt-3">Consultar y gestionar</h3><p class="text-sm text-ink-600">Se consultan los reportes y se administra el personal.</p></div>
+</div>
+<div class="card p-5 mt-5 bg-ink-50">
+    <p class="text-xs font-bold text-ink-500 uppercase tracking-wider mb-3">Pantallas principales</p>
+    <pre class="font-mono text-xs sm:text-sm text-ink-700 leading-relaxed overflow-x-auto">Asistencia
+├── Inicio
+├── Cargar marcaciones
+├── Horarios de trabajo
+├── Gestión del personal
+├── Permisos y observaciones
+└── Reportes e impresión</pre>
+</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- SLIDE 3 · Quién puede entrar -->
+        <section id="slide-3" class="slide hidden-slide" role="group" aria-roledescription="diapositiva" aria-label="Quién puede entrar" aria-hidden="true">
+            <div class="slide-inner">
+                <div class="w-full max-w-6xl">
+                    <div class="reveal">
+
+<p class="eyebrow mb-2">03 · Acceso</p>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-ink-900 tracking-tight mb-3">Quién puede entrar</h2>
+<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+    <div class="card p-4"><p class="text-[11px] font-bold text-brand-600 tracking-widest mb-1">PERMISO</p><h3 class="text-sm font-bold text-ink-900">Solo personas autorizadas</h3><p class="text-xs text-ink-600 mt-1">Un administrador decide quién tiene acceso.</p></div>
+    <div class="card p-4"><p class="text-[11px] font-bold text-brand-600 tracking-widest mb-1">RUTAS</p><h3 class="text-sm font-bold text-ink-900">Todo queda protegido</h3><p class="text-xs text-ink-600 mt-1">Pantallas, acciones y reportes.</p></div>
+    <div class="card p-4"><p class="text-[11px] font-bold text-brand-600 tracking-widest mb-1">CAMBIOS</p><h3 class="text-sm font-bold text-ink-900">Quedan registrados</h3><p class="text-xs text-ink-600 mt-1">Siempre se sabe quién dio el acceso.</p></div>
+    <div class="card p-4"><p class="text-[11px] font-bold text-brand-600 tracking-widest mb-1">SIN ROL</p><h3 class="text-sm font-bold text-ink-900">Página de bienvenida</h3><p class="text-xs text-ink-600 mt-1">Nadie queda sin destino al entrar.</p></div>
+</div>
+<div class="grid md:grid-cols-2 gap-4 mt-5">
+    <div class="card p-5 border-t-4 border-t-brand-500"><h3 class="text-base font-bold text-ink-900 mb-2">Uso diario</h3><p class="text-sm text-ink-600">El personal autorizado entra directamente a la pantalla de asistencia al iniciar sesión.</p></div>
+    <div class="card p-5 border-t-4 border-t-gold-500"><h3 class="text-base font-bold text-ink-900 mb-2">Límite claro</h3><p class="text-sm text-ink-600">Tener acceso a asistencia no da permisos para otras áreas del sistema.</p></div>
+</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- SLIDE 4 · Cargar marcaciones -->
+        <section id="slide-4" class="slide hidden-slide" role="group" aria-roledescription="diapositiva" aria-label="Cargar marcaciones" aria-hidden="true">
+            <div class="slide-inner">
+                <div class="w-full max-w-6xl">
+                    <div class="reveal">
+
+<p class="eyebrow mb-2">04 · Carga de datos</p>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-ink-900 tracking-tight mb-3">Cargar marcaciones sin sustos</h2>
+<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+    <div class="card p-4"><span class="section-number">1</span><h3 class="text-sm font-bold text-ink-900 mt-3">Elegir archivo</h3><p class="text-xs text-ink-600">Se selecciona el archivo del reloj y se indica cómo viene separado.</p></div>
+    <div class="card p-4"><span class="section-number">2</span><h3 class="text-sm font-bold text-ink-900 mt-3">Revisar</h3><p class="text-xs text-ink-600">Se ven cuántas filas se registrarán, cuántas se repetirán y cuáles no sirven.</p></div>
+    <div class="card p-4"><span class="section-number">3</span><h3 class="text-sm font-bold text-ink-900 mt-3">Confirmar</h3><p class="text-xs text-ink-600">Solo entonces se guarda la información.</p></div>
+    <div class="card p-4"><span class="section-number">4</span><h3 class="text-sm font-bold text-ink-900 mt-3">Ver resultado</h3><p class="text-xs text-ink-600">Se muestra un resumen claro de lo ocurrido.</p></div>
+</div>
+<div class="grid md:grid-cols-2 gap-4 mt-5">
+    <div class="card p-5"><h3 class="text-base font-bold text-ink-900 mb-2">Tranquilidad</h3><p class="text-sm text-ink-600">Nada se guarda durante la revisión. Si un archivo se carga dos veces, no se duplican las marcaciones.</p></div>
+    <div class="card p-5"><h3 class="text-base font-bold text-ink-900 mb-2">Explicación de cada fila</h3><p class="text-sm text-ink-600">Cuando una fila no se registra, se indica el motivo: persona no encontrada, fecha fuera de rango o dato incompleto.</p></div>
+</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- SLIDE 5 · Horarios de trabajo -->
+        <section id="slide-5" class="slide hidden-slide" role="group" aria-roledescription="diapositiva" aria-label="Horarios de trabajo" aria-hidden="true">
+            <div class="slide-inner">
+                <div class="w-full max-w-6xl">
+                    <div class="reveal">
+
+<p class="eyebrow mb-2">05 · Horarios</p>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-ink-900 tracking-tight mb-3">Horarios fáciles de entender</h2>
+<div class="grid md:grid-cols-2 gap-4">
+    <div class="card p-5">
+        <h3 class="text-lg font-bold text-ink-900 mb-3">Cómo se organizan</h3>
+        <pre class="font-mono text-xs sm:text-sm text-ink-700 leading-relaxed bg-ink-50 rounded-xl p-4 overflow-x-auto">Tipo de horario
+└─ Semana
+   └─ Día
+      └─ Turno
+         └─ Hora de entrada y salida</pre>
+        <p class="text-sm text-ink-600 mt-3">Se pueden tener varios horarios y dejarlos inactivos sin borrarlos.</p>
+    </div>
+    <div class="card p-5">
+        <h3 class="text-lg font-bold text-ink-900 mb-3">Asignación a las personas</h3>
+        <ul class="space-y-2 text-sm text-ink-600">
+            <li class="flex gap-2"><span class="list-check">✓</span> Se elige el horario desde la ficha de la persona.</li>
+            <li class="flex gap-2"><span class="list-check">✓</span> Solo se muestran personas con rol vigente.</li>
+            <li class="flex gap-2"><span class="list-check">✓</span> El orden de impresión es el mismo para todos.</li>
+            <li class="flex gap-2"><span class="list-check">✓</span> Los cambios quedan registrados.</li>
+        </ul>
+    </div>
+</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- SLIDE 6 · Ver y compartir la información -->
+        <section id="slide-6" class="slide hidden-slide" role="group" aria-roledescription="diapositiva" aria-label="Ver y compartir la información" aria-hidden="true">
+            <div class="slide-inner">
+                <div class="w-full max-w-6xl">
+                    <div class="reveal">
+
+<p class="eyebrow mb-2">06 · Reportes</p>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-ink-900 tracking-tight mb-3">Ver y compartir la información</h2>
+<div class="grid md:grid-cols-3 gap-4">
+    <div class="card p-5"><h3 class="text-base font-bold text-ink-900">Por fecha</h3><p class="text-sm text-ink-600 mt-2">Una tarjeta por día con la información de cada persona.</p></div>
+    <div class="card p-5"><h3 class="text-base font-bold text-ink-900">Por persona</h3><p class="text-sm text-ink-600 mt-2">Una fila por día, con la fecha escrita completa.</p></div>
+    <div class="card p-5"><h3 class="text-base font-bold text-ink-900">Para imprimir</h3><p class="text-sm text-ink-600 mt-2">Un formato con membrete, firma y sello, listo para entregar.</p></div>
+</div>
+<table class="w-full text-sm mt-5 card overflow-hidden">
+    <thead class="bg-ink-100 text-ink-700"><tr><th class="p-3 text-left">Persona</th><th class="p-3 text-left">Lunes</th><th class="p-3 text-left">Martes</th><th class="p-3 text-left">Miércoles</th></tr></thead>
+    <tbody>
+        <tr class="border-t border-ink-100"><td class="p-3 font-semibold text-ink-800">María R. del Carmen</td><td class="p-3 text-brand-700 font-mono">06:41 / 15:02</td><td class="p-3 text-brand-700 font-mono">06:49 / 16:28</td><td class="p-3 text-brand-700 font-mono">06:50 / 15:07</td></tr>
+        <tr class="border-t border-ink-100"><td class="p-3 font-semibold text-ink-800">Ana del Carmen</td><td class="p-3 text-brand-700 font-mono">07:11 / 13:33</td><td class="p-3 text-brand-700 font-mono">07:01 / 15:09</td><td class="p-3 text-brand-700 font-mono">07:04 / 14:17</td></tr>
+    </tbody>
+</table>
+<div class="card px-5 py-3 mt-4 border-gold-200 bg-gold-50 text-xs text-gold-800"><b>Importante:</b> si una persona no tiene marcación, se muestra el dato vacío. El sistema no dice que faltó.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- SLIDE 7 · Gestión del personal -->
+        <section id="slide-7" class="slide hidden-slide" role="group" aria-roledescription="diapositiva" aria-label="Gestión del personal" aria-hidden="true">
+            <div class="slide-inner">
+                <div class="w-full max-w-6xl">
+                    <div class="reveal">
+
+<p class="eyebrow mb-2">07 · Personal</p>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-ink-900 tracking-tight mb-3">Gestión del personal</h2>
+<div class="grid md:grid-cols-3 gap-4">
+    <div class="card p-5"><div class="flex items-center gap-3 mb-3"><span class="icon-tile">P</span><h3 class="text-base font-bold text-ink-900">Personas</h3></div><ul class="space-y-2 text-sm text-ink-600"><li class="flex gap-2"><span class="list-check">✓</span> Datos básicos de identificación.</li><li class="flex gap-2"><span class="list-check">✓</span> Contraseña creada automáticamente.</li><li class="flex gap-2"><span class="list-check">✓</span> Se desactiva, no se borra.</li></ul></div>
+    <div class="card p-5"><div class="flex items-center gap-3 mb-3"><span class="icon-tile-gold icon-tile">R</span><h3 class="text-base font-bold text-ink-900">Roles y cargos</h3></div><ul class="space-y-2 text-sm text-ink-600"><li class="flex gap-2"><span class="list-check">✓</span> Puesto, cargo y horario asignado.</li><li class="flex gap-2"><span class="list-check">✓</span> Fechas de inicio y fin del rol.</li><li class="flex gap-2"><span class="list-check">✓</span> Los cargos se pueden desactivar.</li></ul></div>
+    <div class="card p-5"><div class="flex items-center gap-3 mb-3"><span class="icon-tile-ink icon-tile">L</span><h3 class="text-base font-bold text-ink-900">Listas claras</h3></div><ul class="space-y-2 text-sm text-ink-600"><li class="flex gap-2"><span class="list-check">✓</span> Búsqueda por nombre o identificación.</li><li class="flex gap-2"><span class="list-check">✓</span> Paginación y conteo de resultados.</li><li class="flex gap-2"><span class="list-check">✓</span> Cambios sensibles solo por administrador.</li></ul></div>
+</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- SLIDE 8 · Permisos y observaciones -->
+        <section id="slide-8" class="slide hidden-slide" role="group" aria-roledescription="diapositiva" aria-label="Permisos y observaciones" aria-hidden="true">
+            <div class="slide-inner">
+                <div class="w-full max-w-6xl">
+                    <div class="reveal">
+
+<p class="eyebrow mb-2">08 · Notas</p>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-ink-900 tracking-tight mb-3">Permisos y observaciones</h2>
+<p class="text-base text-ink-600 max-w-3xl mb-5">Son notas breves para explicar una situación: un permiso, una salida autorizada o un comentario sobre la jornada.</p>
+<div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-3">
+    <div class="card p-4"><p class="text-[11px] font-bold text-brand-600 tracking-widest mb-1">QUIÉN</p><h3 class="text-sm font-bold text-ink-900">Personal autorizado</h3><p class="text-xs text-ink-600 mt-1">Puede registrarlas desde el módulo.</p></div>
+    <div class="card p-4"><p class="text-[11px] font-bold text-brand-600 tracking-widest mb-1">A QUIÉN</p><h3 class="text-sm font-bold text-ink-900">A una persona y fecha</h3><p class="text-xs text-ink-600 mt-1">Con un rango de horas si se necesita.</p></div>
+    <div class="card p-4"><p class="text-[11px] font-bold text-brand-600 tracking-widest mb-1">CUÁNDO</p><h3 class="text-sm font-bold text-ink-900">Al momento</h3><p class="text-xs text-ink-600 mt-1">Sin esperar aprobación adicional.</p></div>
+    <div class="card p-4"><p class="text-[11px] font-bold text-brand-600 tracking-widest mb-1">EFECTO</p><h3 class="text-sm font-bold text-ink-900">Solo informativo</h3><p class="text-xs text-ink-600 mt-1">No cambia las horas registradas.</p></div>
+</div>
+<div class="grid md:grid-cols-2 gap-4 mt-5">
+    <div class="card p-5"><h3 class="text-base font-bold text-ink-900 mb-2">Seguridad</h3><p class="text-sm text-ink-600">Cada nota queda registrada con quién la creó y cuándo. Si se anula, se conserva el historial.</p></div>
+    <div class="card p-5"><h3 class="text-base font-bold text-ink-900 mb-2">En los reportes</h3><p class="text-sm text-ink-600">Aparecen en un bloque aparte, sin mezclarse con las horas de entrada y salida.</p></div>
+</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- SLIDE 9 · Información guardada -->
+        <section id="slide-9" class="slide hidden-slide" role="group" aria-roledescription="diapositiva" aria-label="Información guardada" aria-hidden="true">
+            <div class="slide-inner">
+                <div class="w-full max-w-6xl">
+                    <div class="reveal">
+
+<p class="eyebrow mb-2">09 · Información guardada</p>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-ink-900 tracking-tight mb-3">Dónde queda la información</h2>
+<table class="w-full text-sm card overflow-hidden">
+    <thead class="bg-ink-100 text-ink-700"><tr><th class="p-3 text-left">Datos</th><th class="p-3 text-left">Para qué sirven</th><th class="p-3 text-left">Cuidado</th></tr></thead>
+    <tbody>
+        <tr class="border-t border-ink-100"><td class="p-3 font-semibold text-ink-800">Marcaciones</td><td class="p-3">Registro de entradas y salidas.</td><td class="p-3 text-brand-700 font-bold">No se repiten</td></tr>
+        <tr class="border-t border-ink-100"><td class="p-3 font-semibold text-ink-800">Notas</td><td class="p-3">Explicaciones y observaciones.</td><td class="p-3 text-brand-700 font-bold">Con historial</td></tr>
+        <tr class="border-t border-ink-100"><td class="p-3 font-semibold text-ink-800">Horarios</td><td class="p-3">Organización de la jornada.</td><td class="p-3 text-brand-700 font-bold">Se conservan</td></tr>
+        <tr class="border-t border-ink-100"><td class="p-3 font-semibold text-ink-800">Historial anterior</td><td class="p-3">Datos del sistema anterior.</td><td class="p-3 text-brand-700 font-bold">Intacto</td></tr>
+    </tbody>
+</table>
+<div class="grid md:grid-cols-2 gap-4 mt-5">
+    <div class="card p-5"><h3 class="text-base font-bold text-ink-900 mb-2">Sin sustos</h3><p class="text-sm text-ink-600">Ningún cambio borra información existente. Las personas y los horarios solo se desactivan.</p></div>
+    <div class="card p-5"><h3 class="text-base font-bold text-ink-900 mb-2">Preparado para otros equipos</h3><p class="text-sm text-ink-600">La información se adapta sin problemas si el sistema se instala en otro servidor.</p></div>
+</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- SLIDE 10 · Qué está listo y qué sigue -->
+        <section id="slide-10" class="slide hidden-slide" role="group" aria-roledescription="diapositiva" aria-label="Qué está listo y qué sigue" aria-hidden="true">
+            <div class="slide-inner">
+                <div class="w-full max-w-6xl">
+                    <div class="reveal">
+
+<p class="eyebrow mb-2">10 · Estado</p>
+<h2 class="text-3xl sm:text-4xl font-extrabold text-ink-900 tracking-tight mb-3">Qué está listo y qué sigue</h2>
+<div class="grid md:grid-cols-2 gap-4">
+    <div class="card p-5 border-t-4 border-t-brand-500"><h3 class="text-lg font-bold text-ink-900 mb-3">Listo para usar</h3><ul class="space-y-2 text-sm text-ink-600"><li class="flex gap-2"><span class="list-check">✓</span> Carga y revisión de marcaciones.</li><li class="flex gap-2"><span class="list-check">✓</span> Horarios y asignación al personal.</li><li class="flex gap-2"><span class="list-check">✓</span> Reportes y formato para imprimir.</li><li class="flex gap-2"><span class="list-check">✓</span> Gestión de personas, roles y cargos.</li><li class="flex gap-2"><span class="list-check">✓</span> Notas y permisos informativos.</li></ul></div>
+    <div class="card p-5 border-t-4 border-t-gold-500"><h3 class="text-lg font-bold text-ink-900 mb-3">Siguientes pasos</h3><ul class="space-y-2 text-sm text-ink-600"><li class="flex gap-2"><span class="list-check-gold list-check">·</span> Probar con un archivo real proporcionado por el colegio.</li><li class="flex gap-2"><span class="list-check-gold list-check">·</span> Confirmar la copia de seguridad antes del uso amplio.</li><li class="flex gap-2"><span class="list-check-gold list-check">·</span> Capacitar al personal autorizado.</li></ul></div>
+</div>
+<div class="card px-5 py-3 mt-4 border-gold-200 bg-gold-50 text-xs text-gold-800">Más información: blueprint/asistencia/OPERACION-ASISTENCIA-001.md</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div><!-- /deck -->
+
+    <button id="prevBtn" aria-label="Diapositiva anterior"
+        class="no-print deck-chrome hidden md:flex items-center justify-center fixed left-4 sm:left-6 top-1/2 -translate-y-1/2 z-40 w-11 h-11 rounded-full bg-white border border-ink-100 shadow-lg text-ink-600 hover:text-ink-900 nav-btn">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"/></svg>
+    </button>
+    <button id="nextBtn" aria-label="Diapositiva siguiente"
+        class="no-print deck-chrome hidden md:flex items-center justify-center fixed right-4 sm:right-6 top-1/2 -translate-y-1/2 z-40 w-11 h-11 rounded-full bg-white border border-ink-100 shadow-lg text-ink-600 hover:text-ink-900 nav-btn">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"/></svg>
+    </button>
+
+    <div class="no-print deck-chrome fixed bottom-0 left-0 right-0 z-40 px-4 sm:px-8 py-3 bg-white/85 backdrop-blur border-t border-ink-100 flex items-center gap-4">
+        <div id="progressBar" class="flex-1 flex gap-1.5" role="group" aria-label="Progreso de la presentación">
+            <button type="button" class="progress-segment active" data-slide="0" aria-label="Ir a la diapositiva 1"></button>
+            <button type="button" class="progress-segment" data-slide="1" aria-label="Ir a la diapositiva 2"></button>
+            <button type="button" class="progress-segment" data-slide="2" aria-label="Ir a la diapositiva 3"></button>
+            <button type="button" class="progress-segment" data-slide="3" aria-label="Ir a la diapositiva 4"></button>
+            <button type="button" class="progress-segment" data-slide="4" aria-label="Ir a la diapositiva 5"></button>
+            <button type="button" class="progress-segment" data-slide="5" aria-label="Ir a la diapositiva 6"></button>
+            <button type="button" class="progress-segment" data-slide="6" aria-label="Ir a la diapositiva 7"></button>
+            <button type="button" class="progress-segment" data-slide="7" aria-label="Ir a la diapositiva 8"></button>
+            <button type="button" class="progress-segment" data-slide="8" aria-label="Ir a la diapositiva 9"></button>
+            <button type="button" class="progress-segment" data-slide="9" aria-label="Ir a la diapositiva 10"></button>
+            <button type="button" class="progress-segment" data-slide="10" aria-label="Ir a la diapositiva 11"></button>
+        </div>
+        <div id="slideCounter" class="text-xs font-bold text-ink-600 tabular-nums whitespace-nowrap">01 / 11</div>
+    </div>
 
 <script>
-(function(){
-  const slides=[...document.querySelectorAll('.slide')];
-  const prev=document.getElementById('prev'), next=document.getElementById('next');
-  const dots=document.getElementById('dots'), progress=document.getElementById('progress');
-  const current=document.getElementById('current');
-  let i=0;
-  document.getElementById('total').textContent=slides.length;
-  slides.forEach((_,n)=>{
-    const d=document.createElement('div');
-    d.className='dot'+(n===0?' on':'');
-    d.addEventListener('click',()=>go(n));
-    dots.appendChild(d);
-  });
-  function go(n){
-    i=Math.max(0,Math.min(slides.length-1,n));
-    slides.forEach((s,k)=>s.classList.toggle('active',k===i));
-    [...dots.children].forEach((d,k)=>d.classList.toggle('on',k===i));
-    current.textContent=i+1;
-    progress.style.width=((i+1)/slides.length*100)+'%';
-    prev.disabled=i===0; next.disabled=i===slides.length-1;
-  }
-  prev.addEventListener('click',()=>go(i-1));
-  next.addEventListener('click',()=>go(i+1));
-  document.addEventListener('keydown',e=>{
-    if(e.key==='ArrowRight') go(i+1);
-    if(e.key==='ArrowLeft') go(i-1);
-  });
-  go(0);
-})();
-</script>
+        (function () {
+            var root = document.documentElement;
+            root.classList.add('js');
+
+            var totalSlides = 11;
+            var current = 0;
+            var deck = document.getElementById('deck');
+            var live = document.getElementById('slideLive');
+            var counter = document.getElementById('slideCounter');
+            var lastSetHash = null;
+
+            function isPrintView() {
+                return document.body.classList.contains('print-view');
+            }
+
+            function slideFromHash() {
+                var m = window.location.hash.match(/^#slide=(\d+)$/);
+                if (!m) return null;
+                var n = parseInt(m[1], 10) - 1;
+                return (n >= 0 && n < totalSlides) ? n : null;
+            }
+
+            function updateHash(n) {
+                if (isPrintView()) return;
+                var target = '#slide=' + (n + 1);
+                if (window.location.hash === target) return;
+                if (window.location.hash === '') {
+                    history.replaceState(null, '', target);
+                } else {
+                    lastSetHash = target;
+                    window.location.hash = target;
+                }
+            }
+
+            function showSlide(n) {
+                if (isPrintView()) return;
+                if (n < 0) n = 0;
+                if (n >= totalSlides) n = totalSlides - 1;
+                current = n;
+                updateHash(n);
+
+                for (var i = 0; i < totalSlides; i++) {
+                    var el = document.getElementById('slide-' + i);
+                    if (!el) continue;
+                    if (i === current) {
+                        el.classList.remove('hidden-slide');
+                        el.classList.add('active-slide');
+                        el.setAttribute('aria-hidden', 'false');
+                        el.scrollTop = 0;
+                        var reveal = el.querySelector('.reveal');
+                        if (reveal) {
+                            reveal.style.animation = 'none';
+                            void reveal.offsetHeight;
+                            reveal.style.animation = '';
+                            Array.prototype.forEach.call(reveal.children, function (child) {
+                                child.style.animation = 'none';
+                                void child.offsetHeight;
+                                child.style.animation = '';
+                            });
+                        }
+                    } else {
+                        el.classList.remove('active-slide');
+                        el.classList.add('hidden-slide');
+                        el.setAttribute('aria-hidden', 'true');
+                    }
+                }
+
+                counter.textContent = String(current + 1).padStart(2, '0') + ' / ' + String(totalSlides).padStart(2, '0');
+                var title = document.getElementById('slide-' + current);
+                live.textContent = (title ? title.getAttribute('aria-label') : '') + ' · diapositiva ' + (current + 1) + ' de ' + totalSlides;
+
+                var segments = document.querySelectorAll('.progress-segment');
+                segments.forEach(function (seg, idx) {
+                    seg.classList.remove('active', 'past');
+                    if (idx < current) seg.classList.add('past');
+                    else if (idx === current) seg.classList.add('active');
+                });
+
+                deck.scrollTop = 0;
+            }
+
+            document.getElementById('nextBtn').addEventListener('click', function () { showSlide(current + 1); });
+            document.getElementById('prevBtn').addEventListener('click', function () { showSlide(current - 1); });
+
+            document.querySelectorAll('.progress-segment').forEach(function (seg) {
+                seg.addEventListener('click', function () { showSlide(parseInt(seg.dataset.slide, 10)); });
+            });
+
+            document.querySelectorAll('[data-goto]').forEach(function (btn) {
+                btn.addEventListener('click', function () { showSlide(parseInt(btn.dataset.goto, 10)); });
+            });
+
+            document.addEventListener('keydown', function (e) {
+                if (isCargasModalOpen()) {
+                    if (e.key === 'Escape') { e.preventDefault(); closeCargasModal(); }
+                    return;
+                }
+                if (isPrintView()) return;
+                if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); showSlide(current + 1); }
+                else if (e.key === 'ArrowLeft') { e.preventDefault(); showSlide(current - 1); }
+                else if (e.key === 'Home') { e.preventDefault(); showSlide(0); }
+                else if (e.key === 'End') { e.preventDefault(); showSlide(totalSlides - 1); }
+            });
+
+            window.addEventListener('hashchange', function () {
+                if (window.location.hash === lastSetHash) { lastSetHash = null; return; }
+                var n = slideFromHash();
+                if (n !== null) showSlide(n);
+            });
+
+            var touchStartX = 0;
+            document.addEventListener('touchstart', function (e) { touchStartX = e.changedTouches[0].screenX; }, { passive: true });
+            document.addEventListener('touchend', function (e) {
+                if (isPrintView() || isCargasModalOpen()) return;
+                var diff = touchStartX - e.changedTouches[0].screenX;
+                if (Math.abs(diff) > 50) {
+                    if (diff > 0) showSlide(current + 1);
+                    else showSlide(current - 1);
+                }
+            }, { passive: true });
+
+            var cargasModal = document.getElementById('cargasDetailModal');
+            var openCargasBtn = document.getElementById('openCargasModalBtn');
+            var closeCargasX = document.getElementById('closeCargasModalX');
+            var closeCargasBtn = document.getElementById('closeCargasModalBtn');
+            var cargasBackdrop = document.getElementById('cargasModalBackdrop');
+
+            function isCargasModalOpen() {
+                return cargasModal && !cargasModal.classList.contains('hidden');
+            }
+            function openCargasModal() {
+                if (!cargasModal) return;
+                cargasModal.classList.remove('hidden');
+                cargasModal.classList.add('flex');
+                if (closeCargasBtn) closeCargasBtn.focus();
+            }
+            function closeCargasModal() {
+                if (!cargasModal) return;
+                cargasModal.classList.remove('flex');
+                cargasModal.classList.add('hidden');
+                if (openCargasBtn) openCargasBtn.focus();
+            }
+
+            if (openCargasBtn) openCargasBtn.addEventListener('click', openCargasModal);
+            if (closeCargasX) closeCargasX.addEventListener('click', closeCargasModal);
+            if (closeCargasBtn) closeCargasBtn.addEventListener('click', closeCargasModal);
+            if (cargasBackdrop) cargasBackdrop.addEventListener('click', closeCargasModal);
+
+            document.getElementById('printBtn').addEventListener('click', function () {
+                document.body.classList.add('print-view');
+                window.scrollTo(0, 0);
+                setTimeout(function () { window.print(); }, 200);
+            });
+
+            document.getElementById('exitPrintBtn').addEventListener('click', function () {
+                document.body.classList.remove('print-view');
+                deck.scrollTop = 0;
+                showSlide(current);
+            });
+
+            var initial = slideFromHash();
+            showSlide(initial === null ? 0 : initial);
+        })();
+    </script>
 </body>
 </html>
