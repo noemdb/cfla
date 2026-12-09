@@ -899,7 +899,7 @@
             <div class="fixed inset-0 bg-black/70 backdrop-blur-sm" wire:click="closeS2526Modal"></div>
 
             <div class="relative min-h-screen flex items-start justify-center p-4 pt-8 pb-24">
-                <div class="relative w-[95vw] max-w-[95vw] bg-gray-900 border border-white/10 rounded-lg shadow-2xl overflow-hidden" @click.away="closeS2526Modal">
+                <div class="relative w-[95vw] max-w-[95vw] bg-gray-900 border border-white/10 rounded-lg shadow-2xl overflow-hidden">
 
                     {{-- Header --}}
                     <div class="px-6 py-2 border-b border-white/5 flex items-center justify-between bg-violet-500/5 shrink-0">

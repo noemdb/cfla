@@ -87,17 +87,41 @@ class ActivityForm extends Form
             'teachingEnd' => 'CIERRE',
         ];
 
+        // 1) Marcadores exactos en mayúsculas con dos puntos (formato canónico).
+        // 2) Marcadores case-insensitive con dos puntos o guion (p. ej. "Inicio:", "Desarrollo:").
+        // 3) Encabezados en línea propia (p. ej. "INICIO\n...\nDESARROLLO\n...\nCIERRE").
+        $strategies = [
+            fn (string $label) => '/\b'.preg_quote($label, '/').'\b\s*:\s*/u',
+            fn (string $label) => '/\b'.preg_quote($label, '/').'\b\s*[:\-]\s*/iu',
+            fn (string $label) => '/(?:^|\R)\s*'.preg_quote($label, '/').'\s*(?:\R|$)/iu',
+        ];
+
         $found = [];
-        $cursor = 0;
-        foreach ($labels as $property => $label) {
-            $pattern = '/\b'.preg_quote($label, '/').'\b\s*:\s*/u';
-            if (preg_match($pattern, $text, $matches, PREG_OFFSET_CAPTURE, $cursor)) {
-                $found[$property] = [
-                    'marker_start' => $matches[0][1],
-                    'content_start' => $matches[0][1] + strlen($matches[0][0]),
-                ];
-                $cursor = $found[$property]['content_start'];
+        foreach ($strategies as $patternBuilder) {
+            $found = [];
+            $cursor = 0;
+            foreach ($labels as $property => $label) {
+                $pattern = $patternBuilder($label);
+                if (preg_match($pattern, $text, $matches, PREG_OFFSET_CAPTURE, $cursor)) {
+                    $found[$property] = [
+                        'marker_start' => $matches[0][1],
+                        'content_start' => $matches[0][1] + strlen($matches[0][0]),
+                    ];
+                    $cursor = $found[$property]['content_start'];
+                }
             }
+
+            if (! empty($found)) {
+                break;
+            }
+        }
+
+        // 4) Fallback para actividades legacy sin marcadores (p. ej. s2526):
+        // conservar el texto íntegro en DESARROLLO en lugar de perderlo.
+        if (empty($found)) {
+            $this->teachingContent = trim($text);
+
+            return;
         }
 
         $order = array_keys($labels);

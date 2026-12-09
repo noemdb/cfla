@@ -183,6 +183,69 @@ class ActivityImprovementTest extends TestCase
         $this->assertSame($end, $sections['CIERRE']);
     }
 
+    public function test_parse_teaching_handles_s2526_mixed_case_headings_and_unstructured_text(): void
+    {
+        [$pevaluacionId, $profesorId] = $this->createEvaluacionChain();
+        $user = $this->createProfesorUser($profesorId);
+
+        // 1) Marcadores en minúsculas/título con dos puntos (frecuentes en s2526)
+        $mixedCase = \App\Models\app\Academy\Activity::create([
+            'pevaluacion_id' => $pevaluacionId,
+            'finicial' => now()->toDateString(),
+            'ffinal' => now()->addDay()->toDateString(),
+            'topic' => 'Tema 1',
+            'thematic' => 'Tejido',
+            'references' => 'Ref',
+            'teaching' => 'Inicio: Saludo inicial. Desarrollo: Práctica guiada. Cierre: Reflexión grupal.',
+            'observations' => 'Obs',
+        ]);
+
+        Livewire::actingAs($user)
+            ->test(IndexComponent::class, ['id' => $pevaluacionId])
+            ->call('setEditActivity', $mixedCase->id)
+            ->assertSet('activityForm.teachingStart', 'Saludo inicial.')
+            ->assertSet('activityForm.teachingContent', 'Práctica guiada.')
+            ->assertSet('activityForm.teachingEnd', 'Reflexión grupal.');
+
+        // 2) Encabezados en línea propia sin dos puntos
+        $lineHeadings = \App\Models\app\Academy\Activity::create([
+            'pevaluacion_id' => $pevaluacionId,
+            'finicial' => now()->toDateString(),
+            'ffinal' => now()->addDay()->toDateString(),
+            'topic' => 'Tema 2',
+            'thematic' => 'Tejido',
+            'references' => 'Ref',
+            'teaching' => "INICIO\nPreguntas previas.\nDESARROLLO\nTrabajo en equipo.\nCIERRE\nConclusiones.",
+            'observations' => 'Obs',
+        ]);
+
+        Livewire::actingAs($user)
+            ->test(IndexComponent::class, ['id' => $pevaluacionId])
+            ->call('setEditActivity', $lineHeadings->id)
+            ->assertSet('activityForm.teachingStart', 'Preguntas previas.')
+            ->assertSet('activityForm.teachingContent', 'Trabajo en equipo.')
+            ->assertSet('activityForm.teachingEnd', 'Conclusiones.');
+
+        // 3) Texto libre legacy sin marcadores: se preserva en DESARROLLO en lugar de quedar vacío
+        $unstructured = \App\Models\app\Academy\Activity::create([
+            'pevaluacion_id' => $pevaluacionId,
+            'finicial' => now()->toDateString(),
+            'ffinal' => now()->addDay()->toDateString(),
+            'topic' => 'Tema 3',
+            'thematic' => 'Tejido',
+            'references' => 'Ref',
+            'teaching' => 'Video corto y discusión socializada en clase.',
+            'observations' => 'Obs',
+        ]);
+
+        Livewire::actingAs($user)
+            ->test(IndexComponent::class, ['id' => $pevaluacionId])
+            ->call('setEditActivity', $unstructured->id)
+            ->assertSet('activityForm.teachingStart', null)
+            ->assertSet('activityForm.teachingContent', 'Video corto y discusión socializada en clase.')
+            ->assertSet('activityForm.teachingEnd', null);
+    }
+
     // ─── Helpers (misma cadena FK que StudentResourceTest) ────────────
 
     private static int $chainCounter = 0;
