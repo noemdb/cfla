@@ -162,11 +162,12 @@
                     </select>
                     <button wire:click="resetFilters"
                         @click="localStorage.removeItem('pevaluacion_filters')"
-                        class="shrink-0 -ml-px inline-flex items-center justify-center gap-2 px-3 py-2 bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 rounded-r-lg rounded-l-none border border-amber-500/20 transition-all duration-300 text-sm font-bold whitespace-nowrap">
+                        title="Limpiar filtros"
+                        aria-label="Limpiar filtros"
+                        class="shrink-0 -ml-px inline-flex items-center justify-center px-3 py-2 bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 rounded-r-lg rounded-l-none border border-amber-500/20 transition-all duration-300 text-sm font-bold whitespace-nowrap">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                         </svg>
-                        Limpiar Filtros
                     </button>
                 </div>
             </div>
