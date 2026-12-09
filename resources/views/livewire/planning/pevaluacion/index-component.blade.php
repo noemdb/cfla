@@ -61,6 +61,13 @@
                 </svg>
                 Refrescar
             </button>
+            <button type="button" wire:click="openReplicateWizard"
+                class="inline-flex items-center gap-2 px-5 py-2.5 bg-cyan-500/10 hover:bg-cyan-500/20 text-cyan-400 rounded-lg border border-cyan-500/20 transition-all duration-300 text-sm font-bold">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2h-2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-2"/>
+                </svg>
+                Replicar Carga
+            </button>
         </div>
     </div>
 
@@ -627,88 +634,126 @@
     </x-modal>
 
     <!-- ===== MODAL: Vista Previa ===== -->
-    <x-modal title="Detalles de la Carga Académica" blur="lg" wire:model="previewMode" max-width="2xl">
+    <x-modal blur="lg" wire:model="previewMode" max-width="2xl">
         @if($previewPevaluacion)
-        <div class="relative p-6 space-y-6">
-            <button type="button" wire:click="closePreview"
-                class="absolute top-6 right-6 p-1.5 bg-white/10 hover:bg-red-500/20 rounded-lg text-gray-400 hover:text-red-400 transition-all duration-200 z-10"
-                title="Cerrar">
-                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                </svg>
-            </button>
+            @php $previewLapsoClosed = $previewPevaluacion->is_lapso_closed; @endphp
+            <div class="w-full bg-gray-900 border border-white/10 rounded-2xl shadow-2xl shadow-black/70 overflow-hidden">
+                {{-- Header sólido --}}
+                <div class="flex items-start justify-between gap-4 px-6 py-5 bg-gray-950/70 border-b border-white/10">
+                    <div class="flex items-center gap-3.5 min-w-0">
+                        <div class="w-11 h-11 rounded-xl bg-emerald-500/15 border border-emerald-500/25 flex items-center justify-center text-emerald-400 text-sm font-extrabold shrink-0">
+                            {{ strtoupper(substr($previewPevaluacion->profesor?->name ?? '?', 0, 1)) }}{{ strtoupper(substr($previewPevaluacion->profesor?->lastname ?? '', 0, 1)) }}
+                        </div>
+                        <div class="min-w-0">
+                            <div class="flex flex-wrap items-center gap-2">
+                                <span class="text-[10px] font-mono font-bold px-2 py-0.5 rounded-md bg-white/5 border border-white/10 text-gray-400">#{{ $previewPevaluacion->id }}</span>
+                                @if($previewPevaluacion->status_official)
+                                    <span class="inline-flex items-center px-2 py-0.5 bg-emerald-500/10 text-emerald-400 text-[10px] font-bold rounded-md border border-emerald-500/20">Oficial</span>
+                                @endif
+                                @if($previewPevaluacion->status_note_report)
+                                    <span class="inline-flex items-center px-2 py-0.5 bg-blue-500/10 text-blue-400 text-[10px] font-bold rounded-md border border-blue-500/20">En Inf. Notas</span>
+                                @endif
+                                @if($previewLapsoClosed)
+                                    <span class="inline-flex items-center px-2 py-0.5 bg-red-500/10 text-red-400 text-[10px] font-bold rounded-md border border-red-500/20">Lapso Cerrado</span>
+                                @endif
+                            </div>
+                            <h3 class="text-base font-extrabold text-white mt-1.5 truncate">{{ $previewPevaluacion->profesor?->full_name ?? 'Sin docente asignado' }}</h3>
+                            <p class="text-xs text-gray-400 truncate">{{ $previewPevaluacion->pensum?->asignatura?->full_name ?? '—' }}</p>
+                        </div>
+                    </div>
+                    <button type="button" wire:click="closePreview"
+                        class="p-2 rounded-xl bg-white/5 hover:bg-red-500/15 border border-white/10 hover:border-red-500/25 text-gray-400 hover:text-red-400 transition-all duration-200 shrink-0"
+                        title="Cerrar" aria-label="Cerrar">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
 
-            <div class="grid grid-cols-2 gap-3">
-                <div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-gray-500">Profesor</span>
-                    <p class="text-sm text-white font-bold mt-1">{{ $previewPevaluacion->profesor?->full_name ?? '—' }}</p>
+                {{-- Body --}}
+                <div class="p-6 space-y-5 max-h-[70vh] overflow-y-auto">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div class="p-3.5 rounded-xl bg-gray-800/70 border border-white/5">
+                            <span class="block text-[10px] font-bold uppercase tracking-widest text-gray-500">Área de Formación</span>
+                            <p class="text-sm text-gray-100 font-semibold mt-1">{{ $previewPevaluacion->pensum?->asignatura?->full_name ?? '—' }}</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-gray-800/70 border border-white/5">
+                            <span class="block text-[10px] font-bold uppercase tracking-widest text-gray-500">Plan de Estudio</span>
+                            <p class="text-sm text-gray-100 font-semibold mt-1">{{ $previewPevaluacion->pensum?->pestudio?->full_name ?? '—' }}</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+                        <div class="p-3.5 rounded-xl bg-gray-800/50 border border-white/5">
+                            <span class="block text-[10px] font-bold uppercase tracking-widest text-gray-500">Sección</span>
+                            <p class="text-sm text-gray-200 font-medium mt-1">{{ $previewPevaluacion->seccion?->full_name ?? '—' }}</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-gray-800/50 border border-white/5">
+                            <span class="block text-[10px] font-bold uppercase tracking-widest text-gray-500">Momento</span>
+                            <p class="text-sm text-gray-200 font-medium mt-1">{{ $previewPevaluacion->lapso?->full_name ?? '—' }}</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-gray-800/50 border border-white/5">
+                            <span class="block text-[10px] font-bold uppercase tracking-widest text-gray-500">Actividades</span>
+                            <p class="text-sm text-emerald-400 font-bold mt-1">{{ $previewPevaluacion->activities_count }}</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-gray-800/50 border border-white/5">
+                            <span class="block text-[10px] font-bold uppercase tracking-widest text-gray-500">Tipo de Nota</span>
+                            <p class="text-sm text-gray-200 font-medium mt-1">{{ $previewPevaluacion->nota_type ?? '—' }}</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-gray-800/50 border border-white/5">
+                            <span class="block text-[10px] font-bold uppercase tracking-widest text-gray-500">Escala</span>
+                            <p class="text-sm text-gray-200 font-medium mt-1">{{ $previewPevaluacion->escala?->name ?? '—' }}</p>
+                        </div>
+                        <div class="p-3.5 rounded-xl bg-gray-800/50 border border-white/5">
+                            <span class="block text-[10px] font-bold uppercase tracking-widest text-gray-500">Grupo Estable</span>
+                            <p class="text-sm text-gray-200 font-medium mt-1">{{ $previewPevaluacion->grupoEstable?->name ?? '—' }}</p>
+                        </div>
+                    </div>
+
+                    @if($previewPevaluacion->objetivo || $previewPevaluacion->description || $previewPevaluacion->observations || $previewPevaluacion->category)
+                        <div class="space-y-3 pt-1 border-t border-white/5">
+                            @if($previewPevaluacion->objetivo)
+                                <div class="p-3.5 rounded-xl bg-gray-800/50 border border-white/5">
+                                    <span class="block text-[10px] font-bold uppercase tracking-widest text-gray-500">Objetivo</span>
+                                    <p class="text-sm text-gray-300 mt-1">{{ $previewPevaluacion->objetivo }}</p>
+                                </div>
+                            @endif
+                            @if($previewPevaluacion->description)
+                                <div class="p-3.5 rounded-xl bg-gray-800/50 border border-white/5">
+                                    <span class="block text-[10px] font-bold uppercase tracking-widest text-gray-500">Descripción</span>
+                                    <p class="text-sm text-gray-300 mt-1">{{ $previewPevaluacion->description }}</p>
+                                </div>
+                            @endif
+                            @if($previewPevaluacion->observations)
+                                <div class="p-3.5 rounded-xl bg-gray-800/50 border border-white/5">
+                                    <span class="block text-[10px] font-bold uppercase tracking-widest text-gray-500">Observaciones</span>
+                                    <p class="text-sm text-gray-300 mt-1">{{ $previewPevaluacion->observations }}</p>
+                                </div>
+                            @endif
+                            @if($previewPevaluacion->category)
+                                <div class="p-3.5 rounded-xl bg-gray-800/50 border border-white/5">
+                                    <span class="block text-[10px] font-bold uppercase tracking-widest text-gray-500">Categoría</span>
+                                    <p class="text-sm text-gray-300 mt-1">{{ $previewPevaluacion->category }}</p>
+                                </div>
+                            @endif
+                        </div>
+                    @endif
                 </div>
-                <div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-gray-500">Estado</span>
-                    <p class="mt-1">
-                        @if($previewPevaluacion->status_official)
-                            <span class="inline-flex items-center gap-1 px-2 py-0.5 bg-emerald-500/10 text-emerald-400 text-[10px] font-bold rounded-md border border-emerald-500/20">Oficial</span>
-                        @endif
-                        @if($previewPevaluacion->status_note_report)
-                            <span class="inline-flex items-center gap-1 px-2 py-0.5 bg-blue-500/10 text-blue-400 text-[10px] font-bold rounded-md border border-blue-500/20 ml-1">En Inf. Notas</span>
-                        @endif
-                    </p>
+
+                {{-- Footer sólido --}}
+                <div class="flex items-center justify-end gap-2 px-6 py-4 bg-gray-950/70 border-t border-white/10">
+                    @if(!$previewLapsoClosed)
+                        <button type="button" wire:click="edit({{ $previewPevaluacion->id }})"
+                            class="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/20 text-xs font-bold transition-all">
+                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                            </svg>
+                            Editar
+                        </button>
+                    @endif
+                    <x-button flat label="Cerrar" wire:click="closePreview" />
                 </div>
             </div>
-            <div class="grid grid-cols-2 gap-3">
-                <div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-gray-500">Área de Formación</span>
-                    <p class="text-sm text-gray-300 mt-1">{{ $previewPevaluacion->pensum?->asignatura?->full_name ?? '—' }}</p>
-                </div>
-                <div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-gray-500">Plan de Estudio</span>
-                    <p class="text-sm text-gray-300 mt-1">{{ $previewPevaluacion->pensum?->pestudio?->full_name ?? '—' }}</p>
-                </div>
-            </div>
-            <div class="grid grid-cols-3 gap-3">
-                <div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-gray-500">Sección</span>
-                    <p class="text-sm text-gray-300 mt-1">{{ $previewPevaluacion->seccion?->full_name ?? '—' }}</p>
-                </div>
-                <div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-gray-500">Momento</span>
-                    <p class="text-sm text-gray-300 mt-1">{{ $previewPevaluacion->lapso?->full_name ?? '—' }}</p>
-                </div>
-                <div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-gray-500">Tipo de Nota</span>
-                    <p class="text-sm text-gray-300 mt-1">{{ $previewPevaluacion->nota_type ?? '—' }}</p>
-                </div>
-            </div>
-            <div class="grid grid-cols-3 gap-3">
-                <div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-gray-500">Actividades</span>
-                    <p class="text-sm text-gray-300 mt-1">{{ $previewPevaluacion->activities_count }}</p>
-                </div>
-                <div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-gray-500">Grupo Estable</span>
-                    <p class="text-sm text-gray-300 mt-1">{{ $previewPevaluacion->grupoEstable?->name ?? '—' }}</p>
-                </div>
-                <div>
-                    <span class="text-[10px] font-bold uppercase tracking-widest text-gray-500">Escala</span>
-                    <p class="text-sm text-gray-300 mt-1">{{ $previewPevaluacion->escala?->name ?? '—' }}</p>
-                </div>
-            </div>
-            @if($previewPevaluacion->description)
-            <div>
-                <span class="text-[10px] font-bold uppercase tracking-widest text-gray-500">Descripción</span>
-                <p class="text-sm text-gray-300 mt-1">{{ $previewPevaluacion->description }}</p>
-            </div>
-            @endif
-            @if($previewPevaluacion->observations)
-            <div>
-                <span class="text-[10px] font-bold uppercase tracking-widest text-gray-500">Observaciones</span>
-                <p class="text-sm text-gray-300 mt-1">{{ $previewPevaluacion->observations }}</p>
-            </div>
-            @endif
-            <div class="flex justify-end border-t border-white/5 pt-4">
-                <x-button flat label="Cerrar" wire:click="closePreview" />
-            </div>
-        </div>
         @endif
     </x-modal>
 
@@ -996,6 +1041,362 @@
             <div class="flex justify-end gap-x-4">
                 <x-button flat label="Cancelar" x-on:click="$wire.modeForm = false" />
                 <x-button primary label="{{ $form->isEditing ? 'Actualizar Asignación' : 'Guardar Asignación' }}" wire:click="save" spinner="save" />
+            </div>
+        </x-slot>
+    </x-modal-card>
+
+    <!-- ===== MODAL: Asistente de Réplica de Carga Académica (Momento 1 → Momento 2) ===== -->
+    <x-modal-card title="Asistente de Réplica de Carga Académica" blur="lg" wire:model="modeReplicate" max-width="7xl" persistent class="border border-white/10 rounded-xl bg-gray-900 dark:bg-gray-900">
+        <x-slot name="action">
+            <button type="button" wire:click="closeReplicateWizard"
+                class="cursor-pointer p-1.5 rounded-full hover:bg-red-500/10 text-gray-400 hover:text-red-400 transition-all duration-200"
+                tabindex="-1" title="Cerrar">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                </svg>
+            </button>
+        </x-slot>
+
+        <div class="space-y-5">
+            {{-- Stepper --}}
+            <div class="flex items-center gap-1.5">
+                @foreach([1 => 'Origen y Alcance', 2 => 'Reglas y Opciones', 3 => 'Vista Previa', 4 => 'Resultado'] as $n => $label)
+                    <button type="button" wire:click="repGoToStep({{ $n }})"
+                        @disabled($n === 4 && !$repResult)
+                        class="flex-1 flex items-center justify-center gap-1.5 px-2 py-2 rounded-lg border text-[10px] font-bold uppercase tracking-widest transition-all disabled:opacity-40 disabled:cursor-not-allowed
+                        {{ $repStep === $n ? 'bg-cyan-500/15 text-cyan-400 border-cyan-500/30' : ($repStep > $n ? 'bg-emerald-500/10 text-emerald-400 border-emerald-500/20' : 'bg-white/5 text-gray-500 border-white/5 hover:text-gray-300') }}">
+                        <span class="inline-flex items-center justify-center w-5 h-5 rounded-full text-[10px] {{ $repStep === $n ? 'bg-cyan-500 text-gray-950 font-black' : ($repStep > $n ? 'bg-emerald-500 text-gray-950 font-black' : 'bg-white/10 text-gray-400') }}">{{ $n }}</span>
+                        <span class="hidden sm:inline">{{ $label }}</span>
+                    </button>
+                    @if($n < 4)
+                        <div class="w-2 h-px {{ $repStep > $n ? 'bg-emerald-500' : 'bg-white/10' }}"></div>
+                    @endif
+                @endforeach
+            </div>
+
+            {{-- PASO 1: Origen y Alcance --}}
+            @if($repStep === 1)
+                <div class="space-y-5">
+                    <div class="p-3.5 rounded-lg border border-cyan-500/20 bg-cyan-500/5 text-xs text-cyan-200">
+                        Replica la carga académica (asignación de docentes, secciones y áreas de formación) desde el <strong>Momento origen</strong> hacia el <strong>Momento destino</strong>. La carga origen nunca se modifica.
+                    </div>
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1.5">Momento Origen *</label>
+                            <select wire:model.live="repFromLapsoId"
+                                class="w-full bg-white/5 border border-white/10 text-gray-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500/50 outline-none transition-all">
+                                @foreach($lapsos as $id => $name)
+                                    <option value="{{ $id }}">{{ $name }}</option>
+                                @endforeach
+                            </select>
+                            @error('repFromLapsoId') <p class="text-red-400 text-[11px] mt-1">{{ $message }}</p> @enderror
+                        </div>
+                        <div>
+                            <label class="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1.5">Momento Destino *</label>
+                            <select wire:model.live="repToLapsoId"
+                                class="w-full bg-white/5 border border-white/10 text-gray-200 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500/50 outline-none transition-all">
+                                @foreach($lapsos as $id => $name)
+                                    <option value="{{ $id }}">{{ $name }}</option>
+                                @endforeach
+                            </select>
+                            @error('repToLapsoId') <p class="text-red-400 text-[11px] mt-1">{{ $message }}</p> @enderror
+                        </div>
+                    </div>
+
+                    <div class="border-t border-white/5 pt-4">
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-3">Alcance (opcional — deja en "Todos" para replicar toda la carga)</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1.5">Plan de Estudio</label>
+                                <select wire:model.live="repPestudioId"
+                                    class="w-full bg-white/5 border border-white/10 text-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500/50 outline-none transition-all">
+                                    <option value="">Todos los planes</option>
+                                    @foreach($pestudios as $id => $name)
+                                        <option value="{{ $id }}">{{ $name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1.5">Profesor</label>
+                                <select wire:model.live="repProfesorId"
+                                    class="w-full bg-white/5 border border-white/10 text-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500/50 outline-none transition-all">
+                                    <option value="">Todos los profesores</option>
+                                    @foreach($profesors as $id => $name)
+                                        <option value="{{ $id }}">{{ $name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1.5">Grado / Año</label>
+                                <select wire:model.live="repGradoId" @disabled(!$repPestudioId)
+                                    class="w-full bg-white/5 border border-white/10 text-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500/50 outline-none transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+                                    <option value="">{{ $repPestudioId ? 'Todos los grados' : 'Seleccione un plan primero' }}</option>
+                                    @foreach($repGrados as $id => $name)
+                                        <option value="{{ $id }}">{{ $name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1.5">Sección</label>
+                                <select wire:model.live="repSeccionId" @disabled(!$repPestudioId || !$repGradoId)
+                                    class="w-full bg-white/5 border border-white/10 text-gray-300 rounded-lg px-3 py-2 text-sm focus:ring-2 focus:ring-cyan-500/50 focus:border-cyan-500/50 outline-none transition-all disabled:opacity-40 disabled:cursor-not-allowed">
+                                    <option value="">{{ !$repPestudioId ? 'Seleccione un plan' : ($repGradoId ? 'Todas las secciones' : 'Seleccione un grado') }}</option>
+                                    @foreach($repSecciones as $id => $name)
+                                        <option value="{{ $id }}">{{ $name }}</option>
+                                    @endforeach
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            @endif
+
+            {{-- PASO 2: Reglas y Opciones --}}
+            @if($repStep === 2)
+                <div class="space-y-5">
+                    <div>
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-3">Filtros de integridad de la carga origen</p>
+                        <div class="space-y-2.5">
+                            <label class="flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/[0.02] cursor-pointer hover:bg-white/[0.04] transition-colors">
+                                <input type="checkbox" wire:model="repOnlyPlanningModule" class="mt-0.5 w-4 h-4 text-cyan-500 bg-white/5 border-white/10 rounded focus:ring-cyan-500/50">
+                                <div>
+                                    <span class="text-xs font-bold text-gray-200 block">Solo planes habilitados en Planificación</span>
+                                    <span class="text-[11px] text-gray-500">Limita la réplica a planes de estudio con <code class="text-gray-400">planning_module = true</code>.</span>
+                                </div>
+                            </label>
+                            <label class="flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/[0.02] cursor-pointer hover:bg-white/[0.04] transition-colors">
+                                <input type="checkbox" wire:model="repOnlyActivePensum" class="mt-0.5 w-4 h-4 text-cyan-500 bg-white/5 border-white/10 rounded focus:ring-cyan-500/50">
+                                <div>
+                                    <span class="text-xs font-bold text-gray-200 block">Solo pensums activos</span>
+                                    <span class="text-[11px] text-gray-500">Evita replicar áreas de formación marcadas como inactivas en el pensum.</span>
+                                </div>
+                            </label>
+                            <label class="flex items-start gap-3 p-3 rounded-lg border border-white/10 bg-white/[0.02] cursor-pointer hover:bg-white/[0.04] transition-colors">
+                                <input type="checkbox" wire:model="repOnlyActiveChain" class="mt-0.5 w-4 h-4 text-cyan-500 bg-white/5 border-white/10 rounded focus:ring-cyan-500/50">
+                                <div>
+                                    <span class="text-xs font-bold text-gray-200 block">Solo cadena académica vigente y activa</span>
+                                    <span class="text-[11px] text-gray-500">Requiere profesor, sección, grado y plan de estudio activos (<code class="text-gray-400">status_active = true</code>).</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-white/5 pt-4">
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-3">Política ante cargas ya existentes en destino</p>
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                            <label class="flex items-start gap-3 p-3.5 rounded-lg border cursor-pointer transition-all {{ $repOnConflict === 'skip' ? 'border-cyan-500/40 bg-cyan-500/10' : 'border-white/10 bg-white/[0.02]' }}">
+                                <input type="radio" wire:model.live="repOnConflict" value="skip" class="mt-0.5 w-4 h-4 text-cyan-500 focus:ring-cyan-500/50">
+                                <div>
+                                    <span class="text-xs font-bold text-gray-200 block">Omitir existentes (Recomendado)</span>
+                                    <span class="text-[11px] text-gray-400">Idempotente: si ya existe la combinación sección + área + grupo estable en el destino, no se modifica.</span>
+                                </div>
+                            </label>
+                            <label class="flex items-start gap-3 p-3.5 rounded-lg border cursor-pointer transition-all {{ $repOnConflict === 'update_profesor' ? 'border-amber-500/40 bg-amber-500/10' : 'border-white/10 bg-white/[0.02]' }}">
+                                <input type="radio" wire:model.live="repOnConflict" value="update_profesor" class="mt-0.5 w-4 h-4 text-amber-500 focus:ring-amber-500/50">
+                                <div>
+                                    <span class="text-xs font-bold text-gray-200 block">Actualizar docente si cambió</span>
+                                    <span class="text-[11px] text-gray-400">Si ya existe en destino pero con otro profesor, actualiza el <code class="text-gray-300">profesor_id</code> al del momento origen.</span>
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-white/5 pt-4">
+                        <p class="text-[10px] font-bold uppercase tracking-widest text-gray-400 mb-1">Campos descriptivos opcionales</p>
+                        <p class="text-[11px] text-gray-500 mb-3">Marca los campos que deseas conservar del momento origen; los desmarcados se inicializan en blanco.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                            <label class="flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/[0.02] cursor-pointer hover:bg-white/[0.04] transition-colors">
+                                <input type="checkbox" wire:model="repCopyObjetivo" class="w-4 h-4 text-cyan-500 bg-white/5 border-white/10 rounded focus:ring-cyan-500/50">
+                                <span class="text-xs font-bold text-gray-200">Objetivo</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/[0.02] cursor-pointer hover:bg-white/[0.04] transition-colors">
+                                <input type="checkbox" wire:model="repCopyDescription" class="w-4 h-4 text-cyan-500 bg-white/5 border-white/10 rounded focus:ring-cyan-500/50">
+                                <span class="text-xs font-bold text-gray-200">Descripción</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/[0.02] cursor-pointer hover:bg-white/[0.04] transition-colors">
+                                <input type="checkbox" wire:model="repCopyObservations" class="w-4 h-4 text-cyan-500 bg-white/5 border-white/10 rounded focus:ring-cyan-500/50">
+                                <span class="text-xs font-bold text-gray-200">Observaciones</span>
+                            </label>
+                            <label class="flex items-center gap-3 p-3 rounded-lg border border-white/10 bg-white/[0.02] cursor-pointer hover:bg-white/[0.04] transition-colors">
+                                <input type="checkbox" wire:model="repCopyCategory" class="w-4 h-4 text-cyan-500 bg-white/5 border-white/10 rounded focus:ring-cyan-500/50">
+                                <span class="text-xs font-bold text-gray-200">Categoría</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            @endif
+
+            {{-- PASO 3: Vista Previa y Selección --}}
+            @if($repStep === 3)
+                <div class="space-y-4">
+                    @if($repPreviewError)
+                        <div class="p-3.5 bg-red-500/10 border border-red-500/20 rounded-lg text-xs text-red-300 font-medium">
+                            {{ $repPreviewError }}
+                        </div>
+                    @endif
+
+                    @if($repPreview)
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div class="p-3 rounded-lg border border-white/10 bg-white/[0.03]">
+                                <p class="text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-0.5">Origen (Lapso #{{ $repPreview['from_lapso_id'] }})</p>
+                                <p class="text-xs font-bold text-white">{{ $repPreview['from_lapso_name'] }}</p>
+                            </div>
+                            <div class="p-3 rounded-lg border border-cyan-500/25 bg-cyan-500/5">
+                                <p class="text-[10px] font-bold uppercase tracking-widest text-cyan-400 mb-0.5">Destino (Lapso #{{ $repPreview['to_lapso_id'] }})</p>
+                                <p class="text-xs font-bold text-white">{{ $repPreview['to_lapso_name'] }}</p>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex flex-wrap gap-2 text-[11px] font-bold">
+                                <span class="px-2.5 py-1 rounded-lg bg-white/5 text-gray-300 border border-white/10">{{ $repPreview['total_source'] }} en origen</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">{{ count($repPreview['to_create']) }} a crear</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-400 border border-cyan-500/20">{{ count($repPreview['to_update']) }} a actualizar</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-amber-500/10 text-amber-400 border border-amber-500/20">{{ count($repPreview['skipped']) }} omitidas</span>
+                                <span class="px-2.5 py-1 rounded-lg bg-purple-500/10 text-purple-300 border border-purple-500/20">{{ count($repSelectedIds) }} seleccionadas</span>
+                            </div>
+                            @if(count($repPreview['to_create']) + count($repPreview['to_update']) > 0)
+                                <div class="flex items-center gap-2">
+                                    <button type="button" wire:click="repSelectAll" class="text-[11px] font-bold text-cyan-400 hover:text-cyan-300 transition-colors">Seleccionar todas</button>
+                                    <span class="text-gray-600">·</span>
+                                    <button type="button" wire:click="repDeselectAll" class="text-[11px] font-bold text-gray-400 hover:text-gray-200 transition-colors">Ninguna</button>
+                                </div>
+                            @endif
+                        </div>
+
+                        @if(!empty($repPreview['by_pestudio']))
+                            <div class="border border-white/10 rounded-lg overflow-hidden">
+                                <table class="w-full text-xs">
+                                    <thead class="bg-white/[0.03] border-b border-white/5">
+                                        <tr>
+                                            <th class="text-left px-3 py-2 text-[10px] font-bold uppercase tracking-widest text-gray-400">Plan de Estudio</th>
+                                            <th class="text-center px-3 py-2 text-[10px] font-bold uppercase tracking-widest text-emerald-400">Crear</th>
+                                            <th class="text-center px-3 py-2 text-[10px] font-bold uppercase tracking-widest text-cyan-400">Actualizar</th>
+                                            <th class="text-center px-3 py-2 text-[10px] font-bold uppercase tracking-widest text-amber-400">Omitir</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody class="divide-y divide-white/5">
+                                        @foreach($repPreview['by_pestudio'] as $group)
+                                            <tr>
+                                                <td class="px-3 py-1.5 text-gray-200 font-medium">{{ $group['name'] }}</td>
+                                                <td class="px-3 py-1.5 text-center font-mono text-emerald-400">{{ $group['to_create'] }}</td>
+                                                <td class="px-3 py-1.5 text-center font-mono text-cyan-400">{{ $group['to_update'] }}</td>
+                                                <td class="px-3 py-1.5 text-center font-mono text-amber-400">{{ $group['skipped'] }}</td>
+                                            </tr>
+                                        @endforeach
+                                    </tbody>
+                                </table>
+                            </div>
+                        @endif
+
+                        <div class="max-h-64 overflow-y-auto border border-white/10 rounded-lg divide-y divide-white/5">
+                            @forelse($repPreview['to_create'] as $row)
+                                <label class="flex items-start gap-2.5 px-3 py-2 hover:bg-white/[0.02] cursor-pointer">
+                                    <input type="checkbox" wire:model.live="repSelectedIds" value="{{ $row['id'] }}"
+                                        class="mt-0.5 w-4 h-4 text-emerald-500 bg-white/5 border-white/10 rounded focus:ring-emerald-500/50">
+                                    <span class="mt-0.5 inline-flex items-center justify-center px-1.5 py-0.5 rounded bg-emerald-500/15 text-emerald-400 text-[9px] font-bold uppercase shrink-0">Crear</span>
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs font-bold text-white truncate">#{{ $row['id'] }} · {{ $row['label'] }}</p>
+                                        <p class="text-[11px] text-gray-400 truncate">{{ $row['profesor'] }} · {{ $row['pestudio'] }}</p>
+                                    </div>
+                                </label>
+                            @empty
+                                @if(empty($repPreview['to_update']))
+                                    <p class="text-xs text-gray-400 text-center py-4">No hay cargas pendientes por crear ni actualizar en el momento destino.</p>
+                                @endif
+                            @endforelse
+
+                            @foreach($repPreview['to_update'] as $row)
+                                <label class="flex items-start gap-2.5 px-3 py-2 hover:bg-white/[0.02] cursor-pointer">
+                                    <input type="checkbox" wire:model.live="repSelectedIds" value="{{ $row['id'] }}"
+                                        class="mt-0.5 w-4 h-4 text-cyan-500 bg-white/5 border-white/10 rounded focus:ring-cyan-500/50">
+                                    <span class="mt-0.5 inline-flex items-center justify-center px-1.5 py-0.5 rounded bg-cyan-500/15 text-cyan-400 text-[9px] font-bold uppercase shrink-0">Docente</span>
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs font-bold text-white truncate">#{{ $row['id'] }} → #{{ $row['target_id'] }} · {{ $row['label'] }}</p>
+                                        <p class="text-[11px] text-gray-400 truncate">{{ $row['old_profesor'] }} → <span class="text-cyan-300">{{ $row['profesor'] }}</span></p>
+                                    </div>
+                                </label>
+                            @endforeach
+
+                            @foreach($repPreview['skipped'] as $row)
+                                <div class="flex items-start gap-2.5 px-3 py-2 opacity-60">
+                                    <span class="mt-0.5 inline-flex items-center justify-center px-1.5 py-0.5 rounded bg-amber-500/15 text-amber-400 text-[9px] font-bold uppercase shrink-0">Omitir</span>
+                                    <div class="min-w-0 flex-1">
+                                        <p class="text-xs font-medium text-gray-300 truncate">#{{ $row['id'] }} · {{ $row['label'] }}</p>
+                                        <p class="text-[11px] text-gray-500 truncate">{{ $row['profesor'] }} · {{ $row['reason'] }}</p>
+                                    </div>
+                                </div>
+                            @endforeach
+                        </div>
+
+                        @error('repSelectedIds') <p class="text-xs text-red-400 font-medium">{{ $message }}</p> @enderror
+
+                        @if(count($repPreview['to_create']) + count($repPreview['to_update']) > 0)
+                            <label class="flex items-start gap-2.5 p-3 rounded-lg border border-amber-500/30 bg-amber-500/5 cursor-pointer">
+                                <input type="checkbox" wire:model="repConfirm" class="mt-0.5 w-4 h-4 text-cyan-500 bg-white/5 border-white/10 rounded focus:ring-cyan-500/50">
+                                <span class="text-xs text-amber-200">Confirmo la réplica de las <strong>{{ count($repSelectedIds) }}</strong> carga(s) seleccionada(s) hacia <strong>{{ $repPreview['to_lapso_name'] }}</strong>. La operación es transaccional e idempotente por sección + área + grupo estable.</span>
+                            </label>
+                            @error('repConfirm') <p class="text-xs text-red-400 font-medium">{{ $message }}</p> @enderror
+                        @endif
+                    @endif
+                </div>
+            @endif
+
+            {{-- PASO 4: Resultado --}}
+            @if($repStep === 4 && $repResult)
+                <div class="space-y-4">
+                    <div class="p-4 rounded-lg border border-emerald-500/25 bg-emerald-500/5 text-center">
+                        <p class="text-sm font-black text-emerald-400">¡Réplica de Carga Académica Completada!</p>
+                        <p class="text-xs text-gray-300 mt-1">{{ $repResult['from_lapso_name'] }} → {{ $repResult['to_lapso_name'] }}</p>
+                        <div class="flex flex-wrap justify-center gap-2 mt-3 text-[11px] font-bold">
+                            <span class="px-2.5 py-1 rounded-lg bg-emerald-500/15 text-emerald-400 border border-emerald-500/20">{{ $repResult['created'] }} creadas</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-cyan-500/15 text-cyan-400 border border-cyan-500/20">{{ $repResult['updated'] }} docente actualizado</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 text-amber-400 border border-amber-500/20">{{ $repResult['skipped'] }} omitidas</span>
+                        </div>
+                    </div>
+
+                    <div class="max-h-56 overflow-y-auto border border-white/10 rounded-lg divide-y divide-white/5">
+                        @foreach($repResult['details'] as $detail)
+                            <div class="px-3 py-1.5 text-xs flex items-center justify-between gap-2 {{ $detail['status'] === 'created' ? 'text-gray-200' : ($detail['status'] === 'updated' ? 'text-cyan-300' : 'text-gray-500') }}">
+                                <span class="truncate">
+                                    @if($detail['status'] === 'created')
+                                        ✓ #{{ $detail['source_id'] }} → #{{ $detail['target_id'] }} · {{ $detail['label'] }}
+                                    @elseif($detail['status'] === 'updated')
+                                        ↻ #{{ $detail['source_id'] }} → #{{ $detail['target_id'] }} · {{ $detail['label'] }} ({{ $detail['old_profesor'] }} → {{ $detail['profesor'] }})
+                                    @elseif($detail['status'] === 'unselected')
+                                        − #{{ $detail['source_id'] }} · {{ $detail['label'] }} (desmarcada)
+                                    @else
+                                        → #{{ $detail['source_id'] }} · {{ $detail['label'] }} ({{ $detail['reason'] ?? 'omitida' }})
+                                    @endif
+                                </span>
+                                <span class="text-[11px] text-gray-400 shrink-0">{{ $detail['profesor'] }}</span>
+                            </div>
+                        @endforeach
+                    </div>
+                </div>
+            @endif
+        </div>
+
+        <x-slot name="footer">
+            <div class="flex justify-between gap-3">
+                <x-button flat label="Cerrar" wire:click="closeReplicateWizard" />
+                <div class="flex gap-2">
+                    @if($repStep === 1)
+                        <x-button primary label="Siguiente →" wire:click="repGoToStep(2)" />
+                    @elseif($repStep === 2)
+                        <x-button flat label="← Atrás" wire:click="repGoToStep(1)" />
+                        <x-button primary label="Vista Previa" wire:click="loadReplicatePreview" spinner="loadReplicatePreview" />
+                    @elseif($repStep === 3)
+                        <x-button flat label="← Atrás" wire:click="repGoToStep(2)" />
+                        @if($repPreview && (count($repPreview['to_create']) + count($repPreview['to_update']) > 0))
+                            <x-button primary label="Replicar Ahora" wire:click="runReplicate" spinner="runReplicate" />
+                        @endif
+                    @elseif($repStep === 4)
+                        <x-button flat label="Ver Momento Destino" wire:click="viewReplicatedTargetLapso" />
+                        <x-button primary label="Listo" wire:click="closeReplicateWizard" />
+                    @endif
+                </div>
             </div>
         </x-slot>
     </x-modal-card>

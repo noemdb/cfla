@@ -12,6 +12,7 @@ use App\Models\app\Academy\Pestudio;
 use App\Models\app\Academy\Pevaluacion;
 use App\Models\app\Academy\Profesor;
 use App\Models\app\Academy\Seccion;
+use App\Services\Planning\PevaluacionReplicateService;
 use Livewire\Attributes\Layout;
 use Livewire\Component;
 use Livewire\WithPagination;
@@ -86,6 +87,54 @@ class IndexComponent extends Component
     public $previewMode = false;
 
     public $previewPevaluacion = null;
+
+    // Wizard: Réplica de carga académica (Momento 1 → Momento 2)
+    public bool $modeReplicate = false;
+
+    public int $repStep = 1;
+
+    public int $repFromLapsoId = 1;
+
+    public int $repToLapsoId = 2;
+
+    public $repPestudioId = '';
+
+    public $repGradoId = '';
+
+    public $repSeccionId = '';
+
+    public $repProfesorId = '';
+
+    public array $repGrados = [];
+
+    public array $repSecciones = [];
+
+    public bool $repOnlyPlanningModule = true;
+
+    public bool $repOnlyActivePensum = true;
+
+    public bool $repOnlyActiveChain = true;
+
+    public bool $repCopyObjetivo = false;
+
+    public bool $repCopyDescription = false;
+
+    public bool $repCopyObservations = false;
+
+    public bool $repCopyCategory = false;
+
+    public string $repOnConflict = PevaluacionReplicateService::CONFLICT_SKIP;
+
+    public ?array $repPreview = null;
+
+    public ?string $repPreviewError = null;
+
+    /** @var array<int> */
+    public array $repSelectedIds = [];
+
+    public bool $repConfirm = false;
+
+    public ?array $repResult = null;
 
     // Pagination
     public $paginate = 15;
@@ -635,6 +684,306 @@ class IndexComponent extends Component
         $this->previewPevaluacion = null;
     }
 
+    // ─── WIZARD: RÉPLICA DE CARGA ACADÉMICA ─────────────────────
+
+    public function openReplicateWizard(): void
+    {
+        $this->close();
+        $this->resetValidation();
+
+        $this->repStep = 1;
+        $this->repFromLapsoId = $this->lapsos->has(1) ? 1 : (int) ($this->lapsos->keys()->first() ?? 1);
+        $this->repToLapsoId = $this->lapsos->has(2) ? 2 : (int) ($this->lapsos->keys()->skip(1)->first() ?? 2);
+        $this->repPestudioId = $this->filter_pestudio ?: '';
+        $this->repGradoId = $this->filter_grado ?: '';
+        $this->repSeccionId = $this->filter_seccion ?: '';
+        $this->repProfesorId = $this->filter_profesor ?: '';
+
+        $this->repGrados = $this->repPestudioId
+            ? Grado::where('pestudio_id', $this->repPestudioId)
+                ->where('status_active', 'true')
+                ->orderBy('name')
+                ->get()
+                ->pluck('full_name', 'id')
+                ->toArray()
+            : [];
+
+        $this->repSecciones = ($this->repPestudioId && $this->repGradoId)
+            ? Seccion::where('grado_id', $this->repGradoId)
+                ->where('status_active', true)
+                ->orderBy('name')
+                ->get()
+                ->pluck('full_name', 'id')
+                ->toArray()
+            : [];
+
+        $this->repOnlyPlanningModule = true;
+        $this->repOnlyActivePensum = true;
+        $this->repOnlyActiveChain = true;
+        $this->repCopyObjetivo = false;
+        $this->repCopyDescription = false;
+        $this->repCopyObservations = false;
+        $this->repCopyCategory = false;
+        $this->repOnConflict = PevaluacionReplicateService::CONFLICT_SKIP;
+        $this->repPreview = null;
+        $this->repPreviewError = null;
+        $this->repSelectedIds = [];
+        $this->repConfirm = false;
+        $this->repResult = null;
+        $this->modeReplicate = true;
+    }
+
+    public function closeReplicateWizard(): void
+    {
+        $this->modeReplicate = false;
+        $this->repPreview = null;
+        $this->repPreviewError = null;
+        $this->repResult = null;
+        $this->repConfirm = false;
+        $this->resetValidation();
+    }
+
+    public function updatedRepPestudioId($value): void
+    {
+        $this->repGradoId = '';
+        $this->repSeccionId = '';
+        $this->repSecciones = [];
+
+        if ($value) {
+            $this->repGrados = Grado::where('pestudio_id', $value)
+                ->where('status_active', 'true')
+                ->orderBy('name')
+                ->get()
+                ->pluck('full_name', 'id')
+                ->toArray();
+        } else {
+            $this->repGrados = [];
+        }
+    }
+
+    public function updatedRepGradoId($value): void
+    {
+        $this->repSeccionId = '';
+
+        if ($value && $this->repPestudioId) {
+            $this->repSecciones = Seccion::where('grado_id', $value)
+                ->where('status_active', true)
+                ->orderBy('name')
+                ->get()
+                ->pluck('full_name', 'id')
+                ->toArray();
+        } else {
+            $this->repSecciones = [];
+        }
+    }
+
+    public function repGoToStep(int $step): void
+    {
+        $this->resetValidation();
+
+        if ($step < 1 || $step > 4) {
+            return;
+        }
+
+        if ($step === 2 && ! $this->validateReplicateStepOne()) {
+            return;
+        }
+
+        if ($step === 3) {
+            $this->loadReplicatePreview(app(PevaluacionReplicateService::class));
+
+            return;
+        }
+
+        if ($step === 4 && $this->repResult === null) {
+            return;
+        }
+
+        $this->repStep = $step;
+    }
+
+    public function loadReplicatePreview(PevaluacionReplicateService $service): void
+    {
+        $this->resetValidation();
+
+        if (! $this->validateReplicateStepOne()) {
+            $this->repStep = 1;
+
+            return;
+        }
+
+        $this->repPreviewError = null;
+        $this->repConfirm = false;
+
+        try {
+            $preview = $service->preview($this->buildReplicateOptions());
+        } catch (\InvalidArgumentException $e) {
+            $this->repPreview = null;
+            $this->repPreviewError = $e->getMessage();
+            $this->repStep = 3;
+
+            return;
+        }
+
+        $toCreateRows = $preview['toCreate']->map(fn (Pevaluacion $p) => [
+            'id' => (int) $p->id,
+            'action' => 'create',
+            'label' => $service->formatLabel($p),
+            'profesor' => $p->profesor?->full_name ?? '—',
+            'pestudio' => $p->pensum?->pestudio?->name ?? '—',
+        ])->values()->all();
+
+        $toUpdateRows = $preview['toUpdate']->map(fn (array $pair) => [
+            'id' => (int) $pair['source']->id,
+            'target_id' => (int) $pair['target']->id,
+            'action' => 'update',
+            'label' => $service->formatLabel($pair['source']),
+            'profesor' => $pair['source']->profesor?->full_name ?? '—',
+            'old_profesor' => $pair['target']->profesor?->full_name ?? '—',
+            'pestudio' => $pair['source']->pensum?->pestudio?->name ?? '—',
+        ])->values()->all();
+
+        $skippedRows = $preview['skipped']->map(fn (array $item) => [
+            'id' => (int) $item['source']->id,
+            'target_id' => (int) $item['target']->id,
+            'label' => $service->formatLabel($item['source']),
+            'profesor' => $item['source']->profesor?->full_name ?? '—',
+            'reason' => $item['reason'],
+        ])->values()->all();
+
+        $this->repPreview = [
+            'from_lapso_id' => (int) $preview['fromLapso']->id,
+            'from_lapso_name' => $preview['fromLapso']->full_name,
+            'to_lapso_id' => (int) $preview['toLapso']->id,
+            'to_lapso_name' => $preview['toLapso']->full_name,
+            'total_source' => (int) $preview['totalSource'],
+            'to_create' => $toCreateRows,
+            'to_update' => $toUpdateRows,
+            'skipped' => $skippedRows,
+            'by_pestudio' => $preview['byPestudio'],
+        ];
+
+        $this->repSelectedIds = array_merge(
+            array_column($toCreateRows, 'id'),
+            array_column($toUpdateRows, 'id')
+        );
+
+        $this->repStep = 3;
+    }
+
+    public function repSelectAll(): void
+    {
+        if (! $this->repPreview) {
+            return;
+        }
+
+        $this->repSelectedIds = array_merge(
+            array_column($this->repPreview['to_create'], 'id'),
+            array_column($this->repPreview['to_update'], 'id')
+        );
+    }
+
+    public function repDeselectAll(): void
+    {
+        $this->repSelectedIds = [];
+    }
+
+    public function runReplicate(PevaluacionReplicateService $service): void
+    {
+        $this->resetValidation();
+
+        if (! $this->repConfirm) {
+            $this->addError('repConfirm', 'Debes confirmar que deseas ejecutar la réplica de carga académica.');
+
+            return;
+        }
+
+        if (empty($this->repSelectedIds)) {
+            $this->addError('repSelectedIds', 'Selecciona al menos una carga académica para replicar o actualizar.');
+
+            return;
+        }
+
+        try {
+            $options = $this->buildReplicateOptions();
+            $options['selected_ids'] = array_map('intval', $this->repSelectedIds);
+
+            $result = $service->replicate($options);
+        } catch (\Throwable $e) {
+            $this->repPreviewError = $e->getMessage();
+
+            return;
+        }
+
+        $this->repResult = [
+            'from_lapso_name' => $result['fromLapso']->full_name,
+            'to_lapso_id' => (int) $result['toLapso']->id,
+            'to_lapso_name' => $result['toLapso']->full_name,
+            'total_source' => (int) $result['totalSource'],
+            'created' => (int) $result['created'],
+            'updated' => (int) $result['updated'],
+            'skipped' => (int) $result['skipped'],
+            'details' => $result['details'],
+        ];
+
+        $this->repStep = 4;
+
+        $this->notification()->success(
+            title: 'Réplica Completada',
+            description: "Creadas: {$result['created']} · Actualizadas: {$result['updated']} · Omitidas: {$result['skipped']}."
+        );
+    }
+
+    public function viewReplicatedTargetLapso(): void
+    {
+        if ($this->repResult && ! empty($this->repResult['to_lapso_id'])) {
+            $this->filter_lapso = (string) $this->repResult['to_lapso_id'];
+            $this->resetPage();
+        }
+
+        $this->closeReplicateWizard();
+    }
+
+    private function validateReplicateStepOne(): bool
+    {
+        if (! $this->repFromLapsoId || ! $this->repToLapsoId) {
+            $this->addError('repFromLapsoId', 'Debes seleccionar tanto el momento origen como el destino.');
+
+            return false;
+        }
+
+        if ((int) $this->repFromLapsoId === (int) $this->repToLapsoId) {
+            $this->addError('repToLapsoId', 'El momento destino debe ser distinto al momento origen.');
+
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
+     * @return array<string, mixed>
+     */
+    private function buildReplicateOptions(): array
+    {
+        return [
+            'from_lapso_id' => (int) $this->repFromLapsoId,
+            'to_lapso_id' => (int) $this->repToLapsoId,
+            'pestudio_id' => $this->repPestudioId ?: null,
+            'grado_id' => $this->repGradoId ?: null,
+            'seccion_id' => $this->repSeccionId ?: null,
+            'profesor_id' => $this->repProfesorId ?: null,
+            'only_planning_module' => $this->repOnlyPlanningModule,
+            'only_active_pensum' => $this->repOnlyActivePensum,
+            'only_active_chain' => $this->repOnlyActiveChain,
+            'copy_objetivo' => $this->repCopyObjetivo,
+            'copy_description' => $this->repCopyDescription,
+            'copy_observations' => $this->repCopyObservations,
+            'copy_category' => $this->repCopyCategory,
+            'on_conflict' => $this->repOnConflict,
+        ];
+    }
+
     // ─── HELPERS ──────────────────────────────────────────────────
 
     public function resetFilters()
@@ -651,6 +1000,7 @@ class IndexComponent extends Component
     {
         $this->modeForm = false;
         $this->previewMode = false;
+        $this->modeReplicate = false;
     }
 
     #[Layout('planning.layouts.app')]

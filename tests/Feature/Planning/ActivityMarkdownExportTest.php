@@ -143,6 +143,23 @@ class ActivityMarkdownExportTest extends TestCase
         self::assertSame($expected, $response->getContent());
     }
 
+    public function test_root_alpine_expression_is_not_truncated_by_an_unescaped_quote(): void
+    {
+        $planner = User::factory()->create(['is_planner' => true]);
+
+        $html = Livewire::actingAs($planner)->test(ActivitiesIndex::class)->html();
+
+        // El atributo x-data del componente raíz se delimita con comillas dobles.
+        // Una comilla sin escapar en la expresión lo cierra antes de tiempo y
+        // Alpine recibe código truncado ("Invalid or unexpected token"), además
+        // de perder todos los métodos definidos después del punto de corte.
+        preg_match('/x-data="([^"]*)"/', $html, $matches);
+
+        self::assertNotEmpty($matches[1] ?? '', 'No se encontró la expresión x-data del componente raíz.');
+        self::assertStringContainsString('openPromptDialog()', $matches[1]);
+        self::assertStringContainsString('saveFilters()', $matches[1]);
+    }
+
     /**
      * @return array<string, mixed>
      */
