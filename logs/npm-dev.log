@@ -2725,3 +2725,17 @@ warn - https://tailwindcss.com/docs/content-configuration#safelisting-classes
 9:15:12 PM [vite] page reload docs/infografia/flujoAsistenciaControlPersonal.html
 9:17:36 PM [vite] page reload docs/infografia/flujoAsistenciaControlPersonal.html
 9:18:06 PM [vite] page reload docs/infografia/flujoAsistenciaControlPersonal.html
+
+> dev
+> vite
+
+
+  VITE v5.4.21  ready in 589 ms
+
+  ➜  Local:   http://localhost:5173/
+  ➜  Network: use --host to expose
+  ➜  press h + enter to show help
+
+  LARAVEL v10.50.0  plugin v1.3.0
+
+  ➜  APP_URL: http://localhost:8000
