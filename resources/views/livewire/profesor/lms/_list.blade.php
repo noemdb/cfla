@@ -673,10 +673,10 @@
                                             </div>
 
                                             {{-- Teaching full text (toggle) --}}
-                                            <p class="text-sm text-gray-200 leading-relaxed" x-show="showFullTeaching" x-cloak x-transition:enter.duration.200ms>{{ $detailActivity->teaching }}</p>
+                                            <p class="text-sm text-gray-200 leading-relaxed whitespace-pre-line" x-show="showFullTeaching" x-cloak x-transition:enter.duration.200ms>{{ $detailActivity->teaching }}</p>
                                         @else
                                             {{-- No structure detected: show plain text --}}
-                                            <p class="text-sm text-gray-200 leading-relaxed">{{ $detailActivity->teaching }}</p>
+                                            <p class="text-sm text-gray-200 leading-relaxed whitespace-pre-line">{{ $detailActivity->teaching }}</p>
                                         @endif
                                     </div>
 

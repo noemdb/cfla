@@ -7,6 +7,7 @@ use App\Models\app\Academy\Pevaluacion;
 use App\Models\app\Academy\Profesor;
 use App\Models\app\Instrument\DiagCompetency;
 use App\Models\app\Instrument\DiagReferent;
+use App\Support\TeachingFormatter;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Str;
 
@@ -603,26 +604,11 @@ PROMPT;
      */
     private function parseTeachingString(string $teaching): array
     {
-        $pattern = '/\b(INICIO|DESARROLLO|CIERRE)\b\s*:?\s*/ui';
-        $parts = preg_split($pattern, $teaching, -1, PREG_SPLIT_NO_EMPTY | PREG_SPLIT_DELIM_CAPTURE);
+        $parsed = TeachingFormatter::parseForEditing($teaching);
 
-        if (count($parts) < 5) { // al menos 3 labels + 2 contenidos
-            return [];
-        }
-
-        $sections = [];
-        $current = null;
-
-        foreach ($parts as $part) {
-            $upper = mb_strtoupper(trim($part));
-            if (in_array($upper, ['INICIO', 'DESARROLLO', 'CIERRE'], true)) {
-                $current = $upper;
-                $sections[$current] = '';
-            } elseif ($current !== null) {
-                $sections[$current] .= $part;
-            }
-        }
-
-        return array_map('trim', $sections);
+        return array_filter(
+            $parsed,
+            fn (?string $value) => $value !== null && $value !== ''
+        );
     }
 }

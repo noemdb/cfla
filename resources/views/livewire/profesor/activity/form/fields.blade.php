@@ -111,8 +111,37 @@
     </div>
 </div>
 
+@php
+    $maxTeaching = \App\Livewire\Profesor\Activity\ActivityForm::MAX_TEACHING_LENGTH;
+    $maxText = \App\Livewire\Profesor\Activity\ActivityForm::MAX_TEXT_FIELD_LENGTH;
+    $tabErrorCounts = [];
+    foreach (\App\Livewire\Profesor\Activity\ActivityForm::TAB_FIELDS as $tabKey => $tabFields) {
+        $count = 0;
+        foreach ($tabFields as $field) {
+            if ($errors->has('activityForm.'.$field) || $errors->has($field)) {
+                $count++;
+            }
+        }
+        $tabErrorCounts[$tabKey] = $count;
+    }
+@endphp
+
 {{-- Tabbed Form Container (Alpine.js, sin recarga Livewire) --}}
-<div x-data="{ activeTab: 'general' }" class="space-y-4">
+<div x-data="{
+        activeTab: 'general',
+        maxTeaching: {{ $maxTeaching }},
+        maxText: {{ $maxText }},
+        charLen(val) {
+            return Array.from((val || '').toString()).length;
+        },
+        counterClass(len, max) {
+            if (len > max) return 'text-red-400 font-bold';
+            if (len > Math.floor(max * 0.85)) return 'text-amber-400';
+            return 'text-gray-500';
+        }
+     }"
+     x-on:activity-form-validation-failed.window="if ($event.detail?.tab) activeTab = $event.detail.tab"
+     class="space-y-4">
 
     {{-- ═══════════════ TAB NAVIGATION ═══════════════ --}}
     <div class="flex border-b border-white/10">
@@ -125,6 +154,9 @@
             </svg>
             <span class="hidden sm:inline">{{ $list_comment['teaching_assessment'] ?? 'Enseñanza y Evaluación' }}</span>
             <span class="inline sm:hidden">Enseñanza</span>
+            @if(($tabErrorCounts['teaching'] ?? 0) > 0)
+                <span class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-bold bg-red-500/20 text-red-400 border border-red-500/40">{{ $tabErrorCounts['teaching'] }}</span>
+            @endif
         </button>
 
         {{-- Tab 2: Datos Básicos --}}
@@ -136,6 +168,9 @@
             </svg>
             <span class="hidden sm:inline">Datos Básicos</span>
             <span class="inline sm:hidden">Básicos</span>
+            @if(($tabErrorCounts['general'] ?? 0) > 0)
+                <span class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-bold bg-red-500/20 text-red-400 border border-red-500/40">{{ $tabErrorCounts['general'] }}</span>
+            @endif
         </button>
 
         {{-- Tab 3: Contenido Pedagógico --}}
@@ -147,6 +182,9 @@
             </svg>
             <span class="hidden sm:inline">Contenido Pedagógico</span>
             <span class="inline sm:hidden">Contenido</span>
+            @if(($tabErrorCounts['content'] ?? 0) > 0)
+                <span class="inline-flex items-center justify-center min-w-[18px] h-[18px] px-1 rounded-full text-[10px] font-bold bg-red-500/20 text-red-400 border border-red-500/40">{{ $tabErrorCounts['content'] }}</span>
+            @endif
         </button>
     </div>
 
@@ -165,7 +203,7 @@
                     if (s !== '') parts.push('INICIO: ' + s);
                     if (d !== '') parts.push('DESARROLLO: ' + d);
                     if (e !== '') parts.push('CIERRE: ' + e);
-                    return parts.join(' ').length;
+                    return Array.from(parts.join('\n\n')).length;
                 }
              }">
 
@@ -220,8 +258,8 @@
             {{-- Contador de caracteres de la enseñanza --}}
             <div class="flex items-center justify-end">
                 <span class="text-[10px] tabular-nums font-medium"
-                      :class="teachingLength > 30000 ? 'text-red-400' : 'text-gray-500'"
-                      x-text="`${teachingLength}/30000 caracteres`"></span>
+                      :class="counterClass(teachingLength, maxTeaching)"
+                      x-text="`${teachingLength}/${maxTeaching} caracteres`"></span>
             </div>
 
             @error('activityForm.teaching') <span class="text-red-400 text-[10px] mt-1 block">{{ $message }}</span> @enderror
@@ -231,7 +269,13 @@
 
             {{-- ODS / Sistematización --}}
             <div>
-                <label class="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-1.5">{{ $list_comment['observations'] ?? 'ODS / Sistematización' }}</label>
+                <div class="flex items-center justify-between mb-1.5">
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-gray-500">{{ $list_comment['observations'] ?? 'ODS / Sistematización' }}</label>
+                    <span class="text-[10px] tabular-nums"
+                          :class="counterClass(charLen($wire.activityForm.observations), maxText)"
+                          x-show="charLen($wire.activityForm.observations) > 0"
+                          x-text="`${charLen($wire.activityForm.observations)}/${maxText}`"></span>
+                </div>
                 <textarea wire:model="activityForm.observations" rows="4"
                     class="w-full bg-gray-800/50 border border-white/10 rounded-lg px-3 py-2 text-xs text-gray-300 focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/20 transition-all duration-200 resize-y"
                     placeholder="{{ $list_comment['observations'] ?? '' }}"></textarea>
@@ -266,7 +310,13 @@
 
             {{-- Actividad Evaluativa --}}
             <div class="md:col-span-2">
-                <label class="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-1.5">{{ $list_comment['description'] ?? 'Actividad Evaluativa' }}</label>
+                <div class="flex items-center justify-between mb-1.5">
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-gray-500">{{ $list_comment['description'] ?? 'Actividad Evaluativa' }}</label>
+                    <span class="text-[10px] tabular-nums"
+                          :class="counterClass(charLen($wire.activityForm.description), maxText)"
+                          x-show="charLen($wire.activityForm.description) > 0"
+                          x-text="`${charLen($wire.activityForm.description)}/${maxText}`"></span>
+                </div>
                 <textarea wire:model="activityForm.description" rows="6"
                     class="w-full bg-gray-800/50 border border-white/10 rounded-lg px-3 py-2 text-xs text-gray-300 focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/20 transition-all duration-200 resize-y"
                     placeholder="{{ $list_comment['description'] ?? '' }}"></textarea>
@@ -275,7 +325,13 @@
 
             {{-- Aprendizaje --}}
             <div class="md:col-span-2">
-                <label class="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-1.5">{{ $list_comment['learning'] ?? 'Aprendizaje' }}</label>
+                <div class="flex items-center justify-between mb-1.5">
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-gray-500">{{ $list_comment['learning'] ?? 'Aprendizaje' }}</label>
+                    <span class="text-[10px] tabular-nums"
+                          :class="counterClass(charLen($wire.activityForm.learning), maxText)"
+                          x-show="charLen($wire.activityForm.learning) > 0"
+                          x-text="`${charLen($wire.activityForm.learning)}/${maxText}`"></span>
+                </div>
                 <textarea wire:model="activityForm.learning" rows="6"
                     class="w-full bg-gray-800/50 border border-white/10 rounded-lg px-3 py-2 text-xs text-gray-300 focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/20 transition-all duration-200 resize-y"
                     placeholder="{{ $list_comment['learning'] ?? '' }}"></textarea>
@@ -294,7 +350,13 @@
 
             {{-- Tema generador --}}
             <div class="md:col-span-2">
-                <label class="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-1.5">{{ $list_comment['topic'] ?? 'Tema Generador y Énfasis' }}</label>
+                <div class="flex items-center justify-between mb-1.5">
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-gray-500">{{ $list_comment['topic'] ?? 'Tema Generador y Énfasis' }}</label>
+                    <span class="text-[10px] tabular-nums"
+                          :class="counterClass(charLen($wire.activityForm.topic), maxText)"
+                          x-show="charLen($wire.activityForm.topic) > 0"
+                          x-text="`${charLen($wire.activityForm.topic)}/${maxText}`"></span>
+                </div>
                 <textarea wire:model="activityForm.topic" rows="6"
                     class="w-full bg-gray-800/50 border border-white/10 rounded-lg px-3 py-2 text-xs text-gray-300 focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/20 transition-all duration-200 resize-y"
                     placeholder="{{ $list_comment['topic'] ?? '' }}"></textarea>
@@ -303,7 +365,13 @@
 
             {{-- Tejido temático --}}
             <div class="md:col-span-2">
-                <label class="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-1.5">{{ $list_comment['thematic'] ?? 'Tejido Temático' }}</label>
+                <div class="flex items-center justify-between mb-1.5">
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-gray-500">{{ $list_comment['thematic'] ?? 'Tejido Temático' }}</label>
+                    <span class="text-[10px] tabular-nums"
+                          :class="counterClass(charLen($wire.activityForm.thematic), maxText)"
+                          x-show="charLen($wire.activityForm.thematic) > 0"
+                          x-text="`${charLen($wire.activityForm.thematic)}/${maxText}`"></span>
+                </div>
                 <textarea wire:model="activityForm.thematic" rows="6"
                     class="w-full bg-gray-800/50 border border-white/10 rounded-lg px-3 py-2 text-xs text-gray-300 focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/20 transition-all duration-200 resize-y"
                     placeholder="{{ $list_comment['thematic'] ?? '' }}"></textarea>
@@ -312,7 +380,13 @@
 
             {{-- Referentes --}}
             <div class="md:col-span-2">
-                <label class="block text-[10px] font-bold uppercase tracking-widest text-gray-500 mb-1.5">{{ $list_comment['references'] ?? 'Referentes Teórico-Prácticos y Éticos' }}</label>
+                <div class="flex items-center justify-between mb-1.5">
+                    <label class="block text-[10px] font-bold uppercase tracking-widest text-gray-500">{{ $list_comment['references'] ?? 'Referentes Teórico-Prácticos y Éticos' }}</label>
+                    <span class="text-[10px] tabular-nums"
+                          :class="counterClass(charLen($wire.activityForm.references), maxText)"
+                          x-show="charLen($wire.activityForm.references) > 0"
+                          x-text="`${charLen($wire.activityForm.references)}/${maxText}`"></span>
+                </div>
                 <textarea wire:model="activityForm.references" rows="6"
                     class="w-full bg-gray-800/50 border border-white/10 rounded-lg px-3 py-2 text-xs text-gray-300 focus:border-emerald-500/50 focus:ring-1 focus:ring-emerald-500/20 transition-all duration-200 resize-y"
                     placeholder="{{ $list_comment['references'] ?? '' }}"></textarea>

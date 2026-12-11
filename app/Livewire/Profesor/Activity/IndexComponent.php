@@ -521,6 +521,11 @@ class IndexComponent extends Component
         try {
             $this->activityForm->validate();
         } catch (\Illuminate\Validation\ValidationException $e) {
+            $firstTab = ActivityForm::firstTabWithError($e->validator->errors()->keys());
+            if ($firstTab !== null) {
+                $this->dispatch('activity-form-validation-failed', tab: $firstTab);
+            }
+
             // Mostrar errores como toast notifications
             foreach ($e->validator->errors()->all() as $msg) {
                 $this->notification()->error('Error de validación', $msg);
@@ -528,6 +533,8 @@ class IndexComponent extends Component
             // Re-lanzar para que Livewire gestione los errores inline
             throw $e;
         }
+
+        $draftKey = 'cfla:activity-draft:'.$this->pevaluacion_id.':'.($this->activity_id ?: 'new');
 
         $this->activityForm->pevaluacion_id = $this->pevaluacion->id;
         $this->activityForm->applyToModel($this->activity);
@@ -544,6 +551,8 @@ class IndexComponent extends Component
             }
             $this->s2526PendingAchievements = [];
         }
+
+        $this->dispatch('activity-form-saved', draftKey: $draftKey);
 
         $this->notification()->success(
             '¡Excelente, buen trabajo!',

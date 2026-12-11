@@ -3,10 +3,22 @@
 namespace App\Livewire\Profesor\Activity;
 
 use App\Models\app\Academy\Activity;
+use App\Support\TeachingFormatter;
 use Livewire\Form;
 
 class ActivityForm extends Form
 {
+    public const MAX_TEACHING_LENGTH = 30000;
+
+    public const MAX_TEXT_FIELD_LENGTH = 16000;
+
+    /** @var array<string, array<int, string>> Mapeo de pestaña => campos del formulario */
+    public const TAB_FIELDS = [
+        'teaching' => ['teachingStart', 'teachingContent', 'teachingEnd', 'teaching', 'observations'],
+        'general' => ['finicial', 'ffinal', 'description', 'learning'],
+        'content' => ['topic', 'thematic', 'references'],
+    ];
+
     public ?string $finicial = null;
 
     public ?string $ffinal = null;
@@ -42,18 +54,11 @@ class ActivityForm extends Form
      */
     public function composeTeaching(): ?string
     {
-        $parts = [];
-        if ($this->teachingStart !== null && trim($this->teachingStart) !== '') {
-            $parts[] = 'INICIO: '.trim($this->teachingStart);
-        }
-        if ($this->teachingContent !== null && trim($this->teachingContent) !== '') {
-            $parts[] = 'DESARROLLO: '.trim($this->teachingContent);
-        }
-        if ($this->teachingEnd !== null && trim($this->teachingEnd) !== '') {
-            $parts[] = 'CIERRE: '.trim($this->teachingEnd);
-        }
-
-        return ! empty($parts) ? implode(' ', $parts) : null;
+        return TeachingFormatter::compose(
+            $this->teachingStart,
+            $this->teachingContent,
+            $this->teachingEnd,
+        );
     }
 
     public function buildTeaching(): void
@@ -62,136 +67,77 @@ class ActivityForm extends Form
     }
 
     /**
-     * Descompone el teaching completo en los tres segmentos.
-     *
-     * Solo reconoce los marcadores que produce {@see composeTeaching()}
-     * ("INICIO:", "DESARROLLO:", "CIERRE:"), en ese orden, y toma la primera
-     * aparición de cada uno a partir del marcador anterior. Así el contenido
-     * no se corrompe cuando el texto pedagógico menciona palabras sueltas como
-     * "el inicio de la jornada", "durante el desarrollo" o "como cierre".
+     * Descompone el teaching completo en los tres segmentos delegando en
+     * {@see TeachingFormatter::parseForEditing()} para garantizar cero pérdida
+     * de texto y compatibilidad con el formato canónico (\n\n) y legacy.
      */
     protected function parseTeaching(): void
     {
-        $this->teachingStart = null;
-        $this->teachingContent = null;
-        $this->teachingEnd = null;
+        $parsed = TeachingFormatter::parseForEditing($this->teaching);
 
-        $text = (string) $this->teaching;
-        if (trim($text) === '') {
-            return;
-        }
-
-        $labels = [
-            'teachingStart' => 'INICIO',
-            'teachingContent' => 'DESARROLLO',
-            'teachingEnd' => 'CIERRE',
-        ];
-
-        // 1) Marcadores exactos en mayúsculas con dos puntos (formato canónico).
-        // 2) Marcadores case-insensitive con dos puntos o guion (p. ej. "Inicio:", "Desarrollo:").
-        // 3) Encabezados en línea propia (p. ej. "INICIO\n...\nDESARROLLO\n...\nCIERRE").
-        $strategies = [
-            fn (string $label) => '/\b'.preg_quote($label, '/').'\b\s*:\s*/u',
-            fn (string $label) => '/\b'.preg_quote($label, '/').'\b\s*[:\-]\s*/iu',
-            fn (string $label) => '/(?:^|\R)\s*'.preg_quote($label, '/').'\s*(?:\R|$)/iu',
-        ];
-
-        $bestFound = [];
-        foreach ($strategies as $patternBuilder) {
-            $candidate = [];
-            $cursor = 0;
-            foreach ($labels as $property => $label) {
-                $pattern = $patternBuilder($label);
-                if (preg_match($pattern, $text, $matches, PREG_OFFSET_CAPTURE, $cursor)) {
-                    $candidate[$property] = [
-                        'marker_start' => $matches[0][1],
-                        'content_start' => $matches[0][1] + strlen($matches[0][0]),
-                    ];
-                    $cursor = $candidate[$property]['content_start'];
-                }
-            }
-
-            if (count($candidate) > count($bestFound)) {
-                $bestFound = $candidate;
-            }
-
-            // Si ya encontramos los tres marcadores con la estrategia más estricta, parar.
-            if (count($bestFound) === count($labels)) {
-                break;
-            }
-        }
-
-        $found = $bestFound;
-
-        // 4) Fallback para actividades legacy sin marcadores (p. ej. s2526):
-        // conservar el texto íntegro en DESARROLLO en lugar de perderlo.
-        if (empty($found)) {
-            $this->teachingContent = trim($text);
-
-            return;
-        }
-
-        $order = array_keys($labels);
-        $firstMarkerStart = null;
-
-        foreach ($order as $index => $property) {
-            if (! isset($found[$property])) {
-                continue;
-            }
-
-            if ($firstMarkerStart === null) {
-                $firstMarkerStart = $found[$property]['marker_start'];
-            }
-
-            $start = $found[$property]['content_start'];
-            $end = strlen($text);
-            foreach ($order as $nextIndex => $nextProperty) {
-                if ($nextIndex > $index && isset($found[$nextProperty])) {
-                    $end = $found[$nextProperty]['marker_start'];
-                    break;
-                }
-            }
-
-            $this->{$property} = trim(substr($text, $start, $end - $start));
-        }
-
-        // Nunca descartar texto previo al primer marcador encontrado
-        // (p. ej. encabezados como "ORACIÓN:", typo "INCIO:" o actividades que solo tienen "CIERRE:").
-        if ($firstMarkerStart !== null && $firstMarkerStart > 0) {
-            $prefix = trim(substr($text, 0, $firstMarkerStart));
-            if ($prefix !== '') {
-                if ($this->teachingStart === null || $this->teachingStart === '') {
-                    $this->teachingStart = $prefix;
-                } else {
-                    $this->teachingStart = $prefix."\n".$this->teachingStart;
-                }
-            }
-        }
+        $this->teachingStart = $parsed['INICIO'];
+        $this->teachingContent = $parsed['DESARROLLO'];
+        $this->teachingEnd = $parsed['CIERRE'];
     }
 
     public function rules()
     {
+        $maxText = self::MAX_TEXT_FIELD_LENGTH;
+        $maxTeaching = self::MAX_TEACHING_LENGTH;
+
         return [
             'finicial' => 'required|date',
             'ffinal' => 'required|date',
-            'topic' => 'required|string',
-            'thematic' => 'required|string',
-            'references' => 'required|string',
+            'topic' => "required|string|max:{$maxText}",
+            'thematic' => "required|string|max:{$maxText}",
+            'references' => "required|string|max:{$maxText}",
             'teachingStart' => 'required|string',
             'teachingContent' => 'required|string',
             'teachingEnd' => 'required|string',
-            'teaching' => 'nullable|string|max:30000',
-            'learning' => 'nullable|string',
-            'observations' => 'required|string',
-            'description' => 'nullable|string',
+            'teaching' => "nullable|string|max:{$maxTeaching}",
+            'learning' => "nullable|string|max:{$maxText}",
+            'observations' => "required|string|max:{$maxText}",
+            'description' => "nullable|string|max:{$maxText}",
         ];
     }
 
     public function messages()
     {
+        $maxText = self::MAX_TEXT_FIELD_LENGTH;
+        $maxTeaching = self::MAX_TEACHING_LENGTH;
+
         return [
-            'teaching.max' => 'La enseñanza no debe superar los 30000 caracteres. Sintetiza el contenido (inicio, desarrollo y cierre).',
+            'teaching.max' => "La enseñanza no debe superar los {$maxTeaching} caracteres. Sintetiza el contenido (inicio, desarrollo y cierre).",
+            'topic.max' => "El campo :attribute no debe superar los {$maxText} caracteres.",
+            'thematic.max' => "El campo :attribute no debe superar los {$maxText} caracteres.",
+            'references.max' => "El campo :attribute no debe superar los {$maxText} caracteres.",
+            'learning.max' => "El campo :attribute no debe superar los {$maxText} caracteres.",
+            'observations.max' => "El campo :attribute no debe superar los {$maxText} caracteres.",
+            'description.max' => "El campo :attribute no debe superar los {$maxText} caracteres.",
         ];
+    }
+
+    /**
+     * Devuelve la primera pestaña del formulario que contiene alguno de los campos con error.
+     *
+     * @param  array<int, string>  $errorKeys
+     */
+    public static function firstTabWithError(array $errorKeys): ?string
+    {
+        $normalized = array_map(
+            fn (string $key) => str_starts_with($key, 'activityForm.') ? substr($key, strlen('activityForm.')) : $key,
+            $errorKeys
+        );
+
+        foreach (self::TAB_FIELDS as $tab => $fields) {
+            foreach ($fields as $field) {
+                if (in_array($field, $normalized, true)) {
+                    return $tab;
+                }
+            }
+        }
+
+        return null;
     }
 
     public function validationAttributes()

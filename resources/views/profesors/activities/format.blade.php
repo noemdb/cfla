@@ -80,7 +80,7 @@
                         <div style="font-weight:bold;border-top:1px #ccc solid;margin-top:4px;">Referentes teórico prácticos y Éticos</div>
                         <div style="margin-left:4px;">{{ $item->references }}</div>
                     </td>
-                    <td>{{ $item->teaching }}</td>
+                    <td style="white-space: pre-line;">{{ $item->teaching }}</td>
                     <td>{{ $item->learning }}</td>
                     <td>{{ $item->description }}</td>
                     <td>

@@ -7,6 +7,7 @@ use App\Models\app\Academy\Lms\LmsActivityLog;
 use App\Models\app\Academy\Lms\LmsActivityPublication;
 use App\Models\app\Academy\Lms\LmsActivityResource;
 use App\Models\app\Academy\Lms\LmsActivitySection;
+use App\Support\TeachingFormatter;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
@@ -222,46 +223,7 @@ class Activity extends Model implements \App\Contracts\Auditable
      */
     public function parseTeachingSections(): array
     {
-        $text = (string) $this->teaching;
-        $labels = ['INICIO', 'DESARROLLO', 'CIERRE'];
-
-        if (trim($text) === '') {
-            return ['sections' => [], 'missing' => $labels];
-        }
-
-        $found = [];
-        foreach ($labels as $label) {
-            $pattern = '/\b'.preg_quote($label, '/').'\b\s*:\s*/u';
-            if (preg_match($pattern, $text, $matches, PREG_OFFSET_CAPTURE)) {
-                $found[$label] = [
-                    'marker_start' => $matches[0][1],
-                    'content_start' => $matches[0][1] + strlen($matches[0][0]),
-                ];
-            }
-        }
-
-        // Orden documental: si los marcadores aparecen fuera de orden, cada
-        // sección termina donde empieza el siguiente marcador encontrado.
-        uasort($found, fn (array $a, array $b) => $a['marker_start'] <=> $b['marker_start']);
-
-        $ordered = array_keys($found);
-        $sections = [];
-
-        foreach ($ordered as $index => $label) {
-            $start = $found[$label]['content_start'];
-            $end = strlen($text);
-
-            if (isset($ordered[$index + 1])) {
-                $end = $found[$ordered[$index + 1]]['marker_start'];
-            }
-
-            $sections[$label] = trim(substr($text, $start, $end - $start));
-        }
-
-        return [
-            'sections' => $sections,
-            'missing' => array_values(array_diff($labels, array_keys($sections))),
-        ];
+        return TeachingFormatter::parseStrict($this->teaching);
     }
 
     /**

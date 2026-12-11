@@ -617,7 +617,7 @@
                                     </div>
 
                                     {{-- Teaching full text (default visible) --}}
-                                    <p class="text-sm text-gray-200 leading-relaxed" x-show="!showTeaching">{{ $detailActivity->teaching }}</p>
+                                    <p class="text-sm text-gray-200 leading-relaxed whitespace-pre-line" x-show="!showTeaching">{{ $detailActivity->teaching }}</p>
 
                                     {{-- Teaching structured view (toggle) --}}
                                     @if($detailActivity->hasTeachingStructure())
@@ -722,66 +722,9 @@
         </div>
     @endif
 
-    {{-- EDIT MODAL --}}
-    @if($modeEdit && $activity_id)
-        <div class="fixed inset-0 z-[9998] overflow-y-auto" wire:key="edit-modal-{{ $activity_id }}">
-            {{-- Backdrop --}}
-            <div class="fixed inset-0 bg-black/70 backdrop-blur-sm" wire:click="close"></div>
-
-            {{-- Modal panel --}}
-            <div class="relative min-h-screen flex items-center justify-center p-4">
-                <div class="relative w-full max-w-6xl bg-gray-900 border border-white/10 rounded-lg shadow-2xl overflow-hidden">
-
-                    {{-- Header --}}
-                    <div class="flex items-center justify-between px-6 py-2 border-b border-white/5 bg-gray-800/50">
-                        <div class="flex items-center gap-3">
-                            <div class="w-8 h-8 rounded-lg bg-amber-500/10 flex items-center justify-center">
-                                <svg class="w-4 h-4 text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"></path>
-                                </svg>
-                            </div>
-                            <div>
-                                <h3 class="text-sm font-bold text-white uppercase tracking-wider">Editar Actividad</h3>
-                                <p class="text-xs text-gray-500">
-                                    {{ $pevaluacion->pensum?->asignatura?->name }} —
-                                    {{ $pevaluacion->pensum?->grado?->name }} {{ $pevaluacion->seccion?->name }}
-                                </p>
-                            </div>
-                        </div>
-                        <button wire:click="close"
-                            class="p-1.5 text-gray-500 hover:text-white hover:bg-white/5 rounded-lg transition-all duration-200">
-                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                            </svg>
-                        </button>
-                    </div>
-
-                    {{-- Body: form fields --}}
-                    <div class="px-4 sm:px-6 py-5 max-h-[70vh] overflow-y-auto">
-                        @include('livewire.profesor.activity.form.fields')
-                    </div>
-
-                    {{-- Footer --}}
-                    <div class="px-6 py-2 border-t border-white/5 bg-gray-800/30 flex items-center justify-between">
-                        <button type="button" wire:click="close"
-                            class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold bg-gray-700/50 text-gray-300 hover:bg-gray-700 border border-white/10 transition-all duration-200">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
-                            </svg>
-                            Cancelar
-                        </button>
-                        <button type="button" wire:click="save"
-                            wire:loading.attr="disabled" wire:target="save"
-                            class="inline-flex items-center gap-2 px-5 py-2 rounded-lg text-xs font-bold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 hover:text-emerald-300 border border-emerald-500/20 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed">
-                            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
-                            </svg>
-                            Guardar Cambios
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
+    {{-- UNIFIED CREATE / EDIT ACTIVITY MODAL --}}
+    @if($modeCreator || ($modeEdit && $activity_id))
+        @include('livewire.profesor.activity.partials.activity-modal')
     @endif
 
     {{-- ACHIEVEMENT MODAL --}}
@@ -1759,10 +1702,7 @@
         </script>
     @endscript
 
-    {{-- Create Activity Modal (root level) --}}
-    @if($modeCreator)
-        @include('livewire.profesor.activity.partials.create')
-    @endif
+    {{-- (El modal unificado de creación/edición se renderiza arriba vía partials.activity-modal) --}}
 
     {{-- Confirmación de eliminación (una sola instancia para toda la lista) --}}
     <x-dialog id="activity-delete" title="Eliminar actividad" width="md" blur="lg">
