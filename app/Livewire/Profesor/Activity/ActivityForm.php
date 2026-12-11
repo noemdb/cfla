@@ -96,25 +96,32 @@ class ActivityForm extends Form
             fn (string $label) => '/(?:^|\R)\s*'.preg_quote($label, '/').'\s*(?:\R|$)/iu',
         ];
 
-        $found = [];
+        $bestFound = [];
         foreach ($strategies as $patternBuilder) {
-            $found = [];
+            $candidate = [];
             $cursor = 0;
             foreach ($labels as $property => $label) {
                 $pattern = $patternBuilder($label);
                 if (preg_match($pattern, $text, $matches, PREG_OFFSET_CAPTURE, $cursor)) {
-                    $found[$property] = [
+                    $candidate[$property] = [
                         'marker_start' => $matches[0][1],
                         'content_start' => $matches[0][1] + strlen($matches[0][0]),
                     ];
-                    $cursor = $found[$property]['content_start'];
+                    $cursor = $candidate[$property]['content_start'];
                 }
             }
 
-            if (! empty($found)) {
+            if (count($candidate) > count($bestFound)) {
+                $bestFound = $candidate;
+            }
+
+            // Si ya encontramos los tres marcadores con la estrategia más estricta, parar.
+            if (count($bestFound) === count($labels)) {
                 break;
             }
         }
+
+        $found = $bestFound;
 
         // 4) Fallback para actividades legacy sin marcadores (p. ej. s2526):
         // conservar el texto íntegro en DESARROLLO en lugar de perderlo.
@@ -125,9 +132,15 @@ class ActivityForm extends Form
         }
 
         $order = array_keys($labels);
+        $firstMarkerStart = null;
+
         foreach ($order as $index => $property) {
             if (! isset($found[$property])) {
                 continue;
+            }
+
+            if ($firstMarkerStart === null) {
+                $firstMarkerStart = $found[$property]['marker_start'];
             }
 
             $start = $found[$property]['content_start'];
@@ -140,6 +153,19 @@ class ActivityForm extends Form
             }
 
             $this->{$property} = trim(substr($text, $start, $end - $start));
+        }
+
+        // Nunca descartar texto previo al primer marcador encontrado
+        // (p. ej. encabezados como "ORACIÓN:", typo "INCIO:" o actividades que solo tienen "CIERRE:").
+        if ($firstMarkerStart !== null && $firstMarkerStart > 0) {
+            $prefix = trim(substr($text, 0, $firstMarkerStart));
+            if ($prefix !== '') {
+                if ($this->teachingStart === null || $this->teachingStart === '') {
+                    $this->teachingStart = $prefix;
+                } else {
+                    $this->teachingStart = $prefix."\n".$this->teachingStart;
+                }
+            }
         }
     }
 

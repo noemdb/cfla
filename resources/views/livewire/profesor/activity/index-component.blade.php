@@ -252,35 +252,36 @@
                                     @endif
                                     <div><span class="font-medium text-gray-500">{{ $list_comment['topic'] ?? 'Tema' }}:</span> {{ $item->topic }}</div>
                                     <div><span class="font-medium text-gray-500">{{ $list_comment['thematic'] ?? 'T.Temático' }}:</span> {{ $item->thematic }}</div>
-                                    <div x-data="{ showTeaching: true }">
+                                    @php $hasTeachingStructure = $item->hasTeachingStructure(); @endphp
+                                    <div x-data="{ showTeaching: {{ $hasTeachingStructure ? 'true' : 'false' }} }">
                                         <div class="flex items-center justify-between">
                                             <span class="font-medium text-gray-500">{{ $list_comment['teaching'] ?? 'Enseñanza' }}:</span>
-                                            @if($item->hasTeachingStructure())
-                                                <button @click="showTeaching = !showTeaching"
+                                            @if($hasTeachingStructure)
+                                                <button type="button" @click="showTeaching = !showTeaching"
                                                     class="inline-flex items-center gap-1 px-2 py-0.5 rounded-lg text-[10px] font-bold bg-gray-700/50 text-gray-400 hover:bg-gray-700 border border-white/10 transition-all duration-200"
                                                     x-text="showTeaching ? 'Ver completo' : 'Ver estructura'">
                                                 </button>
                                             @endif
                                         </div>
                                         {{-- Full text --}}
-                                        <div x-show="!showTeaching" class="mt-1">
-                                            {{ Str::limit($item->teaching, 120) }}
+                                        <div x-show="!showTeaching" @if($hasTeachingStructure) x-cloak @endif class="mt-1 whitespace-pre-line">
+                                            {{ $item->teaching }}
                                         </div>
                                         {{-- Structured view --}}
-                                        @if($item->hasTeachingStructure())
+                                        @if($hasTeachingStructure)
                                             @php $sections = $item->getTeachingSections(); @endphp
                                             <div x-show="showTeaching" x-cloak x-transition:enter.duration.200ms class="mt-1 space-y-2">
                                                 <div class="p-2 bg-cyan-500/5 border border-cyan-500/10 rounded-lg">
                                                     <div class="text-[10px] font-bold uppercase tracking-widest text-cyan-400 mb-0.5">INICIO</div>
-                                                    <p class="text-xs text-gray-300">{{ $sections['INICIO'] ?? '' }}</p>
+                                                    <p class="text-xs text-gray-300 whitespace-pre-line">{{ $sections['INICIO'] ?? '' }}</p>
                                                 </div>
                                                 <div class="p-2 bg-emerald-500/5 border border-emerald-500/10 rounded-lg">
                                                     <div class="text-[10px] font-bold uppercase tracking-widest text-emerald-400 mb-0.5">DESARROLLO</div>
-                                                    <p class="text-xs text-gray-300">{{ $sections['DESARROLLO'] ?? '' }}</p>
+                                                    <p class="text-xs text-gray-300 whitespace-pre-line">{{ $sections['DESARROLLO'] ?? '' }}</p>
                                                 </div>
                                                 <div class="p-2 bg-amber-500/5 border border-amber-500/10 rounded-lg">
                                                     <div class="text-[10px] font-bold uppercase tracking-widest text-amber-400 mb-0.5">CIERRE</div>
-                                                    <p class="text-xs text-gray-300">{{ $sections['CIERRE'] ?? '' }}</p>
+                                                    <p class="text-xs text-gray-300 whitespace-pre-line">{{ $sections['CIERRE'] ?? '' }}</p>
                                                 </div>
                                             </div>
                                         @endif
@@ -762,15 +763,16 @@
 
                     {{-- Footer --}}
                     <div class="px-6 py-2 border-t border-white/5 bg-gray-800/30 flex items-center justify-between">
-                        <button wire:click="close"
+                        <button type="button" wire:click="close"
                             class="inline-flex items-center gap-2 px-4 py-2 rounded-lg text-xs font-bold bg-gray-700/50 text-gray-300 hover:bg-gray-700 border border-white/10 transition-all duration-200">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
                             </svg>
                             Cancelar
                         </button>
-                        <button wire:click="save"
-                            class="inline-flex items-center gap-2 px-5 py-2 rounded-lg text-xs font-bold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 hover:text-emerald-300 border border-emerald-500/20 transition-all duration-200">
+                        <button type="button" wire:click="save"
+                            wire:loading.attr="disabled" wire:target="save"
+                            class="inline-flex items-center gap-2 px-5 py-2 rounded-lg text-xs font-bold bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 hover:text-emerald-300 border border-emerald-500/20 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed">
                             <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"></path>
                             </svg>
