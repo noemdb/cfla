@@ -11,7 +11,7 @@
      @click.away="actionsOpen = false">
 
     {{-- Desktop segmented btn-group (btn-md default / btn-sm in table) --}}
-    <div class="hidden sm:inline-flex items-stretch rounded-lg overflow-hidden border border-white/10 divide-x divide-white/5"
+    <div class="hidden sm:flex items-stretch rounded-lg overflow-hidden border border-white/10 divide-x divide-white/5"
          role="group" aria-label="Acciones de la actividad">
         {{-- View Detail --}}
         <button type="button" wire:click="viewDetail({{ $item->id }})"
