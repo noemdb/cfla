@@ -160,40 +160,44 @@
 
                     {{-- Estado --}}
                     <td class="px-2 py-2.5">
-                        <div class="flex items-center justify-center gap-1">
-                            @if($hasTeaching)
-                                <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[8px] font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20" title="Contiene planificación de enseñanza">
-                                    <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
-                                    </svg>
-                                    <span>E</span>
-                                </span>
-                            @endif
-                            @if($hasEvaluative)
-                                <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[8px] font-medium bg-sky-500/10 text-sky-400 border border-sky-500/20" title="Contiene actividad evaluativa">
-                                    <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                                    </svg>
-                                    <span>Ev</span>
-                                </span>
-                            @endif
-                            @if($allApproved)
-                                <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[8px] font-medium bg-green-500/10 text-green-400 border border-green-500/20" title="Todas las actividades aprobadas">
-                                    <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                    </svg>
-                                    <span>Ok</span>
-                                </span>
-                            @endif
-                            @if($hasSupplement)
-                                <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[8px] font-medium bg-cyan-500/10 text-cyan-400 border border-cyan-500/20" title="Contiene información complementaria">
-                                    <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                                    </svg>
-                                    <span>C</span>
-                                </span>
-                            @endif
-                            @if(!$hasTeaching && !$hasEvaluative && !$allApproved && !$hasSupplement)
+                        <div class="flex items-center justify-center">
+                            @if($hasTeaching || $hasEvaluative || $allApproved || $hasSupplement)
+                                <div class="inline-flex items-stretch rounded-lg overflow-hidden border border-white/10 divide-x divide-white/5"
+                                     role="group" aria-label="Estado del plan">
+                                    @if($hasTeaching)
+                                        <span class="h-7 px-1.5 inline-flex items-center gap-1 text-[10px] font-bold bg-amber-500/10 text-amber-400" title="Contiene planificación de enseñanza">
+                                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/>
+                                            </svg>
+                                            <span>E</span>
+                                        </span>
+                                    @endif
+                                    @if($hasEvaluative)
+                                        <span class="h-7 px-1.5 inline-flex items-center gap-1 text-[10px] font-bold bg-sky-500/10 text-sky-400" title="Contiene actividad evaluativa">
+                                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                            </svg>
+                                            <span>Ev</span>
+                                        </span>
+                                    @endif
+                                    @if($allApproved)
+                                        <span class="h-7 px-1.5 inline-flex items-center gap-1 text-[10px] font-bold bg-green-500/10 text-green-400" title="Todas las actividades aprobadas">
+                                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                            </svg>
+                                            <span>Ok</span>
+                                        </span>
+                                    @endif
+                                    @if($hasSupplement)
+                                        <span class="h-7 px-1.5 inline-flex items-center gap-1 text-[10px] font-bold bg-cyan-500/10 text-cyan-400" title="Contiene información complementaria">
+                                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                            </svg>
+                                            <span>C</span>
+                                        </span>
+                                    @endif
+                                </div>
+                            @else
                                 <span class="text-gray-600 text-[9px]">—</span>
                             @endif
                         </div>
@@ -201,49 +205,52 @@
 
                     {{-- Acciones --}}
                     <td class="px-2 py-2.5">
-                        <div class="flex items-center justify-end gap-1">
-                            <a href="{{ route('app.profesors.activities.create', $pevaluacion->id) }}"
-                                title="Registrar Actividades"
-                                class="inline-flex items-center gap-1 px-2 py-1.5 rounded-lg text-[9px] font-bold transition-all duration-200 {{ $hasActivities ? 'bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20 border border-emerald-500/20' : 'bg-gray-500/10 text-gray-500 hover:bg-gray-500/20 border border-white/5' }}">
-                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
-                                </svg>
-                                <span class="hidden sm:inline">Actividades</span>
-                            </a>
-                            <a href="{{ route('app.profesors.activities.resume', $pevaluacion->id) }}"
-                                title="Resumen PDF"
-                                target="_blank"
-                                class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] w-7 h-7 rounded-lg text-xs font-bold bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 border border-blue-500/20 transition-all duration-200">
-                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-                                </svg>
-                            </a>
-                            <a href="{{ route('app.profesors.activities.format', $pevaluacion->id) }}"
-                                title="Plan Completo PDF"
-                                target="_blank"
-                                class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] w-7 h-7 rounded-lg text-xs font-bold bg-purple-500/10 text-purple-400 hover:bg-purple-500/20 border border-purple-500/20 transition-all duration-200">
-                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                                </svg>
-                            </a>
-                            {{-- Competencias button --}}
-                            <button type="button"
-                                @click="window.Livewire.dispatch('openCompetenciasDialog', { pensumId: {{ $pevaluacion->pensum_id }} })"
-                                title="Competencias / Indicadores"
-                                class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] w-7 h-7 rounded-lg text-xs font-bold bg-amber-500/10 text-amber-400 hover:bg-amber-500/20 border border-amber-500/20 transition-all duration-200">
-                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
-                                </svg>
-                            </button>
-                            {{-- Importar actividades de otra sección del mismo grado --}}
-                            <button type="button"
-                                @click="window.Livewire.dispatch('openActivityImportWizard', { pevaluacionId: {{ $pevaluacion->id }} })"
-                                title="Importar actividades de otra sección del mismo grado"
-                                class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] w-7 h-7 rounded-lg text-xs font-bold bg-cyan-500/10 text-cyan-400 hover:bg-cyan-500/20 border border-cyan-500/20 transition-all duration-200">
-                                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
-                                </svg>
-                            </button>
+                        <div class="flex items-center justify-end">
+                            <div class="inline-flex items-stretch rounded-lg overflow-hidden border border-white/10 divide-x divide-white/5"
+                                 role="group" aria-label="Acciones del plan">
+                                <a href="{{ route('app.profesors.activities.create', $pevaluacion->id) }}"
+                                    title="Registrar Actividades" aria-label="Registrar Actividades"
+                                    class="h-7 px-2.5 inline-flex items-center gap-1.5 text-[10px] font-bold text-nowrap transition-all duration-200 {{ $hasActivities ? 'bg-emerald-500/10 text-emerald-400 hover:bg-emerald-500/20' : 'bg-gray-500/10 text-gray-500 hover:bg-gray-500/20' }}">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                    </svg>
+                                    <span>Actividades</span>
+                                </a>
+                                <a href="{{ route('app.profesors.activities.resume', $pevaluacion->id) }}"
+                                    title="Resumen PDF" aria-label="Resumen PDF"
+                                    target="_blank"
+                                    class="w-7 h-7 inline-flex items-center justify-center text-xs font-bold bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 transition-all duration-200">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                                    </svg>
+                                </a>
+                                <a href="{{ route('app.profesors.activities.format', $pevaluacion->id) }}"
+                                    title="Plan Completo PDF" aria-label="Plan Completo PDF"
+                                    target="_blank"
+                                    class="w-7 h-7 inline-flex items-center justify-center text-xs font-bold bg-purple-500/10 text-purple-400 hover:bg-purple-500/20 transition-all duration-200">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                    </svg>
+                                </a>
+                                {{-- Competencias button --}}
+                                <button type="button"
+                                    @click="window.Livewire.dispatch('openCompetenciasDialog', { pensumId: {{ $pevaluacion->pensum_id }} })"
+                                    title="Competencias / Indicadores" aria-label="Competencias / Indicadores"
+                                    class="w-7 h-7 inline-flex items-center justify-center text-xs font-bold bg-amber-500/10 text-amber-400 hover:bg-amber-500/20 transition-all duration-200">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                                    </svg>
+                                </button>
+                                {{-- Importar actividades de otra sección del mismo grado --}}
+                                <button type="button"
+                                    @click="window.Livewire.dispatch('openActivityImportWizard', { pevaluacionId: {{ $pevaluacion->id }} })"
+                                    title="Importar actividades de otra sección del mismo grado" aria-label="Importar actividades"
+                                    class="w-7 h-7 inline-flex items-center justify-center text-xs font-bold bg-cyan-500/10 text-cyan-400 hover:bg-cyan-500/20 transition-all duration-200">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/>
+                                    </svg>
+                                </button>
+                            </div>
                         </div>
                     </td>
                 </tr>
