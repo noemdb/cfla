@@ -30,47 +30,48 @@
                         <p class="text-sm text-gray-500">No hay observaciones registradas.</p>
                     @endif
                 </div>
-                <div class="flex items-center gap-1 sm:gap-2 shrink-0 flex-wrap">
+                <div class="inline-flex items-stretch rounded-lg overflow-hidden border border-white/10 divide-x divide-white/5 shrink-0"
+                     role="group" aria-label="Herramientas del plan de actividades">
                     {{-- S2526: Actividades periodo anterior --}}
-                    <button wire:click="openS2526Modal"
-                        title="Actividades de períodos anteriores"
-                        class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] w-8 h-8 rounded-lg bg-violet-500/10 text-violet-400 hover:bg-violet-500/20 border border-violet-500/20 transition-all duration-200">
+                    <button type="button" wire:click="openS2526Modal"
+                        title="Actividades de períodos anteriores" aria-label="Actividades de períodos anteriores"
+                        class="w-9 h-9 inline-flex items-center justify-center bg-violet-500/10 text-violet-400 hover:bg-violet-500/20 transition-all duration-200">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path>
                         </svg>
                     </button>
                     {{-- Competencias e Indicadores --}}
-                    <button @click="window.Livewire.dispatch('openCompetenciasDialog', { pensumId: {{ $pevaluacion->pensum_id }} })"
-                        title="Competencias e Indicadores"
-                        class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] w-8 h-8 rounded-lg bg-amber-500/10 text-amber-400 hover:bg-amber-500/20 border border-amber-500/20 transition-all duration-200">
+                    <button type="button" @click="window.Livewire.dispatch('openCompetenciasDialog', { pensumId: {{ $pevaluacion->pensum_id }} })"
+                        title="Competencias e Indicadores" aria-label="Competencias e Indicadores"
+                        class="w-9 h-9 inline-flex items-center justify-center bg-amber-500/10 text-amber-400 hover:bg-amber-500/20 transition-all duration-200">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
                         </svg>
                     </button>
                     {{-- PDF Resume --}}
                     <a href="{{ route('app.profesors.activities.resume', $pevaluacion->id) }}"
-                        title="Resumen del Plan de Actividades"
+                        title="Resumen del Plan de Actividades" aria-label="Resumen del Plan de Actividades"
                         target="_blank"
-                        class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] w-8 h-8 rounded-lg bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 border border-blue-500/20 transition-all duration-200">
+                        class="w-9 h-9 inline-flex items-center justify-center bg-blue-500/10 text-blue-400 hover:bg-blue-500/20 transition-all duration-200">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21h10a2 2 0 002-2V9.414a1 1 0 00-.293-.707l-5.414-5.414A1 1 0 0012.586 3H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path>
                         </svg>
                     </a>
                     {{-- PDF Format --}}
                     <a href="{{ route('app.profesors.activities.format', $pevaluacion->id) }}"
-                        title="Plan de Actividades Completo"
+                        title="Plan de Actividades Completo" aria-label="Plan de Actividades Completo"
                         target="_blank"
-                        class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] w-8 h-8 rounded-lg bg-purple-500/10 text-purple-400 hover:bg-purple-500/20 border border-purple-500/20 transition-all duration-200">
+                        class="w-9 h-9 inline-flex items-center justify-center bg-purple-500/10 text-purple-400 hover:bg-purple-500/20 transition-all duration-200">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
                         </svg>
                     </a>
                     {{-- Empty All Activities --}}
                     @php $disabled = (!empty($pevaluacion->observations) || !$enable_edit) ? true : false; @endphp
-                    <button wire:click="emptyActivities"
-                            title="Eliminar todas las actividades"
+                    <button type="button" wire:click="emptyActivities"
+                            title="Eliminar todas las actividades" aria-label="Eliminar todas las actividades"
                             {{ $disabled ? 'disabled' : '' }}
-                            class="inline-flex items-center justify-center min-w-[44px] min-h-[44px] w-8 h-8 rounded-lg {{ $disabled ? 'bg-gray-800/50 text-gray-600 cursor-not-allowed' : 'bg-red-500/10 text-red-400 hover:bg-red-500/20 border border-red-500/20' }} transition-all duration-200">
+                            class="w-9 h-9 inline-flex items-center justify-center {{ $disabled ? 'bg-gray-800/50 text-gray-600 cursor-not-allowed' : 'bg-red-500/10 text-red-400 hover:bg-red-500/20' }} transition-all duration-200">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path>
                         </svg>
@@ -445,26 +446,28 @@
                                             </span>
                                         </td>
                                         <td class="px-2 py-2.5">
-                                            <div class="flex flex-col items-start gap-1">
+                                            <div class="inline-flex items-stretch rounded-lg overflow-hidden border border-white/10 divide-x divide-white/5"
+                                                 role="group" aria-label="Estado de la actividad">
                                                 {{-- Approval badge --}}
                                                 @if($isApproved)
-                                                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/40 shadow-sm shadow-emerald-500/10">
-                                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+                                                    <span title="Aprobada" class="h-7 px-2 inline-flex items-center gap-1 text-[10px] font-bold text-nowrap bg-emerald-500/15 text-emerald-300">
+                                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
                                                         Aprobada
                                                     </span>
                                                 @else
-                                                    <span title="En revisión" class="text-nowrap inline-flex items-center gap-1.5 px-2.5 py-1 rounded text-xs font-bold bg-amber-500/20 text-amber-300 border border-amber-400/40 shadow-sm shadow-amber-500/10">
-                                                        <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+                                                    <span title="En revisión" class="h-7 px-2 inline-flex items-center gap-1 text-[10px] font-bold text-nowrap bg-amber-500/15 text-amber-300">
+                                                        <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
                                                         Rev.
                                                     </span>
                                                 @endif
+                                                {{-- Evaluative badge --}}
                                                 @if($item->status_resume)
-                                                    <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[8px] font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/20" title="Tiene actividad evaluativa">
+                                                    <span title="Tiene actividad evaluativa" class="h-7 px-2 inline-flex items-center gap-1 text-[10px] font-bold text-nowrap bg-emerald-500/10 text-emerald-400">
                                                         <span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                                                         <span>Eval.</span>
                                                     </span>
                                                 @else
-                                                    <span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded text-[8px] font-medium bg-amber-500/10 text-amber-400 border border-amber-500/20" title="Sin actividad evaluativa">
+                                                    <span title="Sin actividad evaluativa" class="h-7 px-2 inline-flex items-center gap-1 text-[10px] font-bold text-nowrap bg-amber-500/10 text-amber-400">
                                                         <span class="w-1.5 h-1.5 rounded-full bg-amber-400"></span>
                                                         <span>S/Eval.</span>
                                                     </span>
@@ -472,7 +475,7 @@
                                             </div>
                                         </td>
                                         <td class="px-2 py-2.5 text-right">
-                                            @include('livewire.profesor.activity.partials.action-buttons')
+                                            @include('livewire.profesor.activity.partials.action-buttons', ['size' => 'sm'])
                                         </td>
                                     </tr>
                                 @empty

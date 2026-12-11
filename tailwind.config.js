@@ -150,9 +150,6 @@ export default {
       pattern: /bg-(slate|indigo|violet|pink|rose|orange|amber|emerald|teal|cyan|sky|green|lime|blue)-500\/10/,
     },
     {
-      pattern: /bg-(slate|indigo|violet|pink|rose|orange|amber|emerald|teal|cyan|sky|green|lime|blue)-500\/\[0\.04\]/,
-    },
-    {
       pattern: /text-(slate|indigo|violet|pink|rose|orange|amber|emerald|teal|cyan|sky|green|lime|blue)-300/,
     },
     {
