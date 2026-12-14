@@ -38,98 +38,44 @@
         </div>
     </div>
 
-    <!-- Global KPI Boxes -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 mb-4">
-        <div class="bg-gray-900/40 backdrop-blur-md border border-white/5 p-4 sm:p-5 rounded-lg transition-all duration-300 hover:border-purple-500/30 hover:shadow-lg hover:shadow-purple-500/5">
-            <div class="flex items-start justify-between mb-2">
-                <div class="w-9 h-9 sm:w-10 sm:h-10 bg-purple-500/10 rounded-lg flex items-center justify-center text-purple-400">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
-                    </svg>
-                </div>
-            </div>
-            <p class="text-base sm:text-lg font-bold text-white mb-1">{{ number_format($totalActivities) }}</p>
-            <p class="text-[11px] font-medium text-purple-400 uppercase tracking-wider">Actividades</p>
-            <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between gap-2 text-[10px] sm:text-[11px] text-gray-500 flex-wrap">
-                <span class="flex items-center gap-1">
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    Aprobadas: <strong class="text-purple-400 font-bold">{{ number_format($activityApproved) }}</strong>
-                </span>
-                <span class="flex items-center gap-1">
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/></svg>
-                    Con comentario: <strong class="text-sky-400 font-bold">{{ number_format($activityWithComment) }}</strong>
-                </span>
-            </div>
-        </div>
+    <!-- Global KPI: Diagnósticos (no afectado por lapso) -->
+    <div class="mb-4">
         <div class="bg-gray-900/40 backdrop-blur-md border border-white/5 p-4 sm:p-5 rounded-lg transition-all duration-300 hover:border-emerald-500/30 hover:shadow-lg hover:shadow-emerald-500/5">
-            <div class="flex items-start justify-between mb-2">
-                <div class="w-9 h-9 sm:w-10 sm:h-10 bg-emerald-500/10 rounded-lg flex items-center justify-center text-emerald-400">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
-                    </svg>
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+                <div class="lg:col-span-5">
+                    <div class="flex items-start justify-between mb-2">
+                        <div class="w-9 h-9 sm:w-10 sm:h-10 bg-emerald-500/10 rounded-lg flex items-center justify-center text-emerald-400">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                        </div>
+                    </div>
+                    <p class="text-base sm:text-lg font-bold text-white mb-1">{{ number_format($totalDiagActive) }}</p>
+                    <p class="text-[11px] font-medium text-emerald-400 uppercase tracking-wider">Diagnósticos</p>
+                    <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between gap-2 text-[10px] sm:text-[11px] text-gray-500 flex-wrap">
+                        <span class="flex items-center gap-1">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
+                            Estudiantes: <strong class="text-emerald-400 font-bold">{{ number_format($diagStudents) }}</strong>
+                        </span>
+                        <span class="flex items-center gap-1">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/></svg>
+                            Respuestas: <strong class="text-emerald-400 font-bold">{{ number_format($diagAnswers) }}</strong>
+                        </span>
+                        <span class="flex items-center gap-1">
+                            <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                            Precisión: <strong class="text-emerald-400 font-bold">{{ number_format($diagPrecision, 1) }}%</strong>
+                        </span>
+                    </div>
                 </div>
-            </div>
-            <p class="text-base sm:text-lg font-bold text-white mb-1">{{ number_format($totalDiagActive) }}</p>
-            <p class="text-[11px] font-medium text-emerald-400 uppercase tracking-wider">Diagnósticos</p>
-            <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between gap-2 text-[10px] sm:text-[11px] text-gray-500 flex-wrap">
-                <span class="flex items-center gap-1">
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"/></svg>
-                    Estudiantes: <strong class="text-emerald-400 font-bold">{{ number_format($diagStudents) }}</strong>
-                </span>
-                <span class="flex items-center gap-1">
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 21v-4m0 0V5a2 2 0 012-2h6.5l1 1H21l-3 6 3 6h-8.5l-1-1H5a2 2 0 00-2 2zm9-13.5V9"/></svg>
-                    Respuestas: <strong class="text-emerald-400 font-bold">{{ number_format($diagAnswers) }}</strong>
-                </span>
-                <span class="flex items-center gap-1">
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    Precisión: <strong class="text-emerald-400 font-bold">{{ number_format($diagPrecision, 1) }}%</strong>
-                </span>
-            </div>
-        </div>
-        <div class="bg-gray-900/40 backdrop-blur-md border border-white/5 p-4 sm:p-5 rounded-lg transition-all duration-300 hover:border-amber-500/30 hover:shadow-lg hover:shadow-amber-500/5">
-            <div class="flex items-start justify-between mb-2">
-                <div class="w-9 h-9 sm:w-10 sm:h-10 bg-amber-500/10 rounded-lg flex items-center justify-center text-amber-400">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
-                    </svg>
+                <div class="lg:col-span-7 lg:border-l lg:border-white/10 lg:pl-5">
+                    <div class="flex items-center justify-between mb-1.5">
+                        <span class="text-[10px] font-bold uppercase tracking-widest text-gray-400">Flujo de participación (respuestas)</span>
+                        <span class="text-[10px] text-gray-500">{{ count($diagParticipationFlow) }} día(s)</span>
+                    </div>
+                    <div wire:ignore>
+                        <div id="diag-card-participation-chart" class="w-full" style="min-height: 110px;"></div>
+                    </div>
                 </div>
-            </div>
-            <p class="text-base sm:text-lg font-bold text-white mb-1">{{ number_format($totalProfesoresActivos) }}</p>
-            <p class="text-[11px] font-medium text-amber-400 uppercase tracking-wider">Profesores Activos</p>
-            <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between gap-2 text-[10px] sm:text-[11px] text-gray-500 flex-wrap">
-                <span class="flex items-center gap-1">
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
-                    Pevaluación: <strong class="text-amber-400 font-bold">{{ number_format($profesorPevaluacions) }}</strong>
-                </span>
-                <span class="flex items-center gap-1">
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
-                    Diagnóstico: <strong class="text-emerald-400 font-bold">{{ number_format($profesorDiagnostics) }}</strong>
-                </span>
-            </div>
-        </div>
-
-        {{-- Lessons Card (global, not affected by lapso) --}}
-        <div class="bg-gray-900/40 backdrop-blur-md border border-white/5 p-4 sm:p-5 rounded-lg transition-all duration-300 hover:border-sky-500/30 hover:shadow-lg hover:shadow-sky-500/5">
-            <div class="flex items-start justify-between mb-2">
-                <div class="w-9 h-9 sm:w-10 sm:h-10 bg-sky-500/10 rounded-lg flex items-center justify-center text-sky-400">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
-                    </svg>
-                </div>
-            </div>
-            <p class="text-base sm:text-lg font-bold text-white mb-1">{{ number_format($lessonTotal) }}</p>
-            <p class="text-[11px] font-medium text-sky-400 uppercase tracking-wider">Lecciones</p>
-            <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between text-[10px] sm:text-[11px] text-gray-500">
-                <span class="flex items-center gap-1">
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
-                    Programadas: <strong class="text-amber-400 font-bold">{{ $lessonScheduled }}</strong>
-                    <span class="text-gray-500">({{ $lessonScheduledPct }}%)</span>
-                </span>
-                <span class="flex items-center gap-1">
-                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
-                    Publicadas: <strong class="text-emerald-400 font-bold">{{ $lessonPublished }}</strong>
-                    <span class="text-gray-500">({{ $lessonPublishedPct }}%)</span>
-                </span>
             </div>
         </div>
     </div>
@@ -246,6 +192,77 @@
                     <option value="{{ $prof->id }}">{{ $prof->lastname }}, {{ $prof->name }}</option>
                 @endforeach
             </select>
+        </div>
+    </div>
+
+    <!-- Lapso KPI Boxes -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-4">
+        <div class="bg-gray-900/40 backdrop-blur-md border border-white/5 p-4 sm:p-5 rounded-lg transition-all duration-300 hover:border-purple-500/30 hover:shadow-lg hover:shadow-purple-500/5">
+            <div class="flex items-start justify-between mb-2">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 bg-purple-500/10 rounded-lg flex items-center justify-center text-purple-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                    </svg>
+                </div>
+            </div>
+            <p class="text-base sm:text-lg font-bold text-white mb-1">{{ number_format($totalActivities) }}</p>
+            <p class="text-[11px] font-medium text-purple-400 uppercase tracking-wider">Actividades</p>
+            <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between gap-2 text-[10px] sm:text-[11px] text-gray-500 flex-wrap">
+                <span class="flex items-center gap-1">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Aprobadas: <strong class="text-purple-400 font-bold">{{ number_format($activityApproved) }}</strong>
+                </span>
+                <span class="flex items-center gap-1">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/></svg>
+                    Con comentario: <strong class="text-sky-400 font-bold">{{ number_format($activityWithComment) }}</strong>
+                </span>
+            </div>
+        </div>
+        <div class="bg-gray-900/40 backdrop-blur-md border border-white/5 p-4 sm:p-5 rounded-lg transition-all duration-300 hover:border-amber-500/30 hover:shadow-lg hover:shadow-amber-500/5">
+            <div class="flex items-start justify-between mb-2">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 bg-amber-500/10 rounded-lg flex items-center justify-center text-amber-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path>
+                    </svg>
+                </div>
+            </div>
+            <p class="text-base sm:text-lg font-bold text-white mb-1">{{ number_format($totalProfesoresActivos) }}</p>
+            <p class="text-[11px] font-medium text-amber-400 uppercase tracking-wider">Profesores Activos</p>
+            <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between gap-2 text-[10px] sm:text-[11px] text-gray-500 flex-wrap">
+                <span class="flex items-center gap-1">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/></svg>
+                    Pevaluación: <strong class="text-amber-400 font-bold">{{ number_format($profesorPevaluacions) }}</strong>
+                </span>
+                <span class="flex items-center gap-1">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                    Diagnóstico: <strong class="text-emerald-400 font-bold">{{ number_format($profesorDiagnostics) }}</strong>
+                </span>
+            </div>
+        </div>
+
+        {{-- Lessons Card (scoped by selected lapso) --}}
+        <div class="bg-gray-900/40 backdrop-blur-md border border-white/5 p-4 sm:p-5 rounded-lg transition-all duration-300 hover:border-sky-500/30 hover:shadow-lg hover:shadow-sky-500/5">
+            <div class="flex items-start justify-between mb-2">
+                <div class="w-9 h-9 sm:w-10 sm:h-10 bg-sky-500/10 rounded-lg flex items-center justify-center text-sky-400">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                    </svg>
+                </div>
+            </div>
+            <p class="text-base sm:text-lg font-bold text-white mb-1">{{ number_format($lessonTotal) }}</p>
+            <p class="text-[11px] font-medium text-sky-400 uppercase tracking-wider">Lecciones</p>
+            <div class="mt-3 pt-3 border-t border-white/10 flex items-center justify-between text-[10px] sm:text-[11px] text-gray-500">
+                <span class="flex items-center gap-1">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"/></svg>
+                    Programadas: <strong class="text-amber-400 font-bold">{{ $lessonScheduled }}</strong>
+                    <span class="text-gray-500">({{ $lessonScheduledPct }}%)</span>
+                </span>
+                <span class="flex items-center gap-1">
+                    <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                    Publicadas: <strong class="text-emerald-400 font-bold">{{ $lessonPublished }}</strong>
+                    <span class="text-gray-500">({{ $lessonPublishedPct }}%)</span>
+                </span>
+            </div>
         </div>
     </div>
 
@@ -1329,5 +1346,97 @@
     initDiagnosticsFlowChart();
     $wire.$watch('chartDiagnosticsFlow', () => initDiagnosticsFlowChart());
     $wire.$watch('registrationRange', () => { setTimeout(() => initDiagnosticsFlowChart(), 100); });
+
+    let diagCardParticipationChart = null;
+
+    async function initDiagCardParticipationChart() {
+        if (window.loadApexCharts) await window.loadApexCharts();
+        if (!window.ApexCharts) return;
+
+        const el = document.getElementById('diag-card-participation-chart');
+        if (!el) return;
+
+        if (diagCardParticipationChart) diagCardParticipationChart.destroy();
+
+        const rawData = await $wire.get('diagParticipationFlow') ?? [];
+
+        diagCardParticipationChart = new window.ApexCharts(el, {
+            series: [{
+                name: 'Respuestas',
+                data: rawData,
+            }],
+            chart: {
+                type: 'area',
+                height: 110,
+                toolbar: { show: false },
+                zoom: { enabled: false },
+                fontFamily: 'Inter, system-ui, sans-serif',
+                background: 'transparent',
+                sparkline: { enabled: false },
+            },
+            colors: ['#10b981'],
+            stroke: {
+                curve: 'smooth',
+                width: 2,
+            },
+            markers: {
+                size: 0,
+                hover: { size: 4 },
+            },
+            dataLabels: { enabled: false },
+            fill: {
+                type: 'gradient',
+                gradient: {
+                    shadeIntensity: 1,
+                    inverseColors: false,
+                    opacityFrom: 0.45,
+                    opacityTo: 0,
+                    stops: [0, 95, 100],
+                },
+            },
+            xaxis: {
+                type: 'category',
+                labels: {
+                    show: true,
+                    rotate: 0,
+                    hideOverlappingLabels: true,
+                    style: { colors: '#6b7280', fontSize: '9px' },
+                },
+                axisBorder: { show: false },
+                axisTicks: { show: false },
+            },
+            yaxis: {
+                labels: {
+                    style: { colors: '#6b7280', fontSize: '9px' },
+                },
+                tickAmount: 2,
+                forceNiceScale: true,
+            },
+            grid: {
+                borderColor: '#37415130',
+                strokeDashArray: 3,
+                padding: { top: 0, right: 6, bottom: 0, left: 6 },
+            },
+            tooltip: {
+                theme: window.flowChartColors ? window.flowChartColors.tooltip.theme : 'dark',
+                y: {
+                    formatter: function(val) {
+                        return Number(val).toLocaleString() + ' respuesta(s)';
+                    },
+                },
+            },
+            noData: {
+                text: 'Sin respuestas registradas',
+                align: 'center',
+                verticalAlign: 'middle',
+                style: { color: '#6b7280', fontSize: '12px' },
+            },
+        });
+
+        diagCardParticipationChart.render();
+    }
+
+    initDiagCardParticipationChart();
+    $wire.$watch('diagParticipationFlow', () => initDiagCardParticipationChart());
 </script>
 @endscript

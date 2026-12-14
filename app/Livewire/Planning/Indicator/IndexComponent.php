@@ -57,6 +57,7 @@ class IndexComponent extends Component
     public $diagStudents = 0;
     public $diagAnswers = 0;
     public $diagPrecision = 0;
+    public $diagParticipationFlow = [];
 
     // ─── Actividades sub-metrics (global KPI box) ──────────────────────
     public $activityApproved = 0;
@@ -714,41 +715,51 @@ class IndexComponent extends Component
     }
 
     /**
-     * KPIs globales del dashboard (no dependen del lapso ni de los filtros).
+     * KPIs del dashboard afectados por el lapso seleccionado (`$this->selectedLapsoId`).
      */
     private function loadGlobalKpis(): void
     {
-        $this->totalActivities = Activity::count();
-        $this->totalProfesoresActivos = Profesor::where('status_active', 'true')
-            ->has('pevaluacions')
+        $lapsoId = $this->selectedLapsoId;
+
+        $this->totalActivities = Activity::query()
+            ->when($lapsoId, fn ($q) => $q->whereHas('pevaluacion', fn ($p) => $p->where('lapso_id', $lapsoId)))
             ->count();
+
+        $this->totalProfesoresActivos = Profesor::where('status_active', 'true')
+            ->whereHas('pevaluacions', fn ($q) => $q->when($lapsoId, fn ($p) => $p->where('lapso_id', $lapsoId)))
+            ->count();
+
         $this->totalDiagActive = DiagMain::where('active', true)->count();
 
         $this->loadDiagMetrics();
-        $this->loadActivityMetrics();
-        $this->loadProfesorMetrics();
-        $this->loadLessonStats();
+        $this->loadActivityMetrics($lapsoId);
+        $this->loadProfesorMetrics($lapsoId);
+        $this->loadLessonStats($lapsoId);
     }
 
     /**
-     * Métricas globales de Actividades (sin filtro de lapso):
+     * Métricas de Actividades filtradas por lapso:
      * aprobadas = activity.status = true, con comentario = has(comments).
      * @see Activity.php:40-42 casts: 'status' => 'boolean'
      * @see Activity.php:125 comments() HasMany ActivityComment
      */
-    private function loadActivityMetrics(): void
+    private function loadActivityMetrics($lapsoId = null): void
     {
-        $this->activityApproved = Activity::where('status', true)->count();
-        $this->activityWithComment = Activity::has('comments')->count();
+        $base = Activity::query()
+            ->when($lapsoId, fn ($q) => $q->whereHas('pevaluacion', fn ($p) => $p->where('lapso_id', $lapsoId)));
+
+        $this->activityApproved = (clone $base)->where('status', true)->count();
+        $this->activityWithComment = (clone $base)->has('comments')->count();
     }
 
     /**
-     * Métricas globales de Profesores (sin filtro de lapso):
-     * pevaluaciones = cargas académicas registradas; diagnósticos = instrumentos activos.
+     * Métricas de Profesores filtradas por lapso (pevaluaciones) y diagnósticos activos globales.
      */
-    private function loadProfesorMetrics(): void
+    private function loadProfesorMetrics($lapsoId = null): void
     {
-        $this->profesorPevaluacions = \App\Models\app\Academy\Pevaluacion::count();
+        $this->profesorPevaluacions = Pevaluacion::query()
+            ->when($lapsoId, fn ($q) => $q->where('lapso_id', $lapsoId))
+            ->count();
         $this->profesorDiagnostics = DiagMain::where('active', true)->count();
     }
 
@@ -758,33 +769,62 @@ class IndexComponent extends Component
      */
     private function loadDiagMetrics(): void
     {
-        $this->diagStudents = DiagSession::whereNotNull('estudiant_id')->distinct('estudiant_id')->count('estudiant_id');
+        $this->diagStudents = DiagSession::whereNotNull('estudiant_id')
+            ->distinct('estudiant_id')
+            ->count('estudiant_id');
+
         $this->diagAnswers = \App\Models\app\Instrument\DiagAnswer::count();
 
-        $precision = \App\Models\app\Instrument\DiagAnswer::getOverallPrecisionStats();
-        $this->diagPrecision = $precision['precision'];
+        $precisionStats = DB::table('diag_answers')
+            ->join('diag_questions', 'diag_answers.question_id', '=', 'diag_questions.id')
+            ->leftJoin('diag_options', 'diag_answers.option_id', '=', 'diag_options.id')
+            ->whereNotNull('diag_answers.completado_at')
+            ->whereNotNull('diag_answers.option_id')
+            ->where('diag_questions.activo', 1)
+            ->where('diag_questions.tipo_pregunta', 'multiple')
+            ->selectRaw('COUNT(*) as total_answered, SUM(CASE WHEN diag_options.valor = 1 THEN 1 ELSE 0 END) as correct_answers')
+            ->first();
+
+        $totalAnswered = (int) ($precisionStats->total_answered ?? 0);
+        $correctAnswers = (int) ($precisionStats->correct_answers ?? 0);
+        $this->diagPrecision = $totalAnswered > 0 ? round((100 * $correctAnswers) / $totalAnswered, 2) : 0;
+
+        $this->diagParticipationFlow = \App\Models\app\Instrument\DiagAnswer::selectRaw('DATE(created_at) as date, COUNT(*) as total')
+            ->groupBy('date')
+            ->orderBy('date')
+            ->get()
+            ->map(fn ($r) => [
+                'x' => $r->date,
+                'y' => (int) $r->total,
+            ])
+            ->toArray();
     }
 
     /**
-     * Lecciones globales (sin filtro de lapso).
+     * Lecciones filtradas por lapso.
      *
      * Total = actividades con al menos una sección o algún recurso asociado
      * (`Activity::withLmsContent()`), la misma lógica del monitor LMS.
-     * Publicadas/Programadas = publicaciones por estado, sin scope de lapso.
+     * Publicadas/Programadas = publicaciones por estado dentro del lapso.
      */
-    private function loadLessonStats(): void
+    private function loadLessonStats($lapsoId = null): void
     {
-        $this->lessonTotal = Activity::withLmsContent()->count();
+        $this->lessonTotal = Activity::withLmsContent()
+            ->when($lapsoId, fn ($q) => $q->whereHas('pevaluacion', fn ($p) => $p->where('lapso_id', $lapsoId)))
+            ->count();
 
         $this->lessonPublished = \App\Models\app\Academy\Lms\LmsActivityPublication::query()
             ->where('status', 'PUBLISHED')
             ->whereNotNull('published_at')
-            ->whereHas('activity', fn ($q) => $q->withLmsContent())
+            ->whereHas('activity', fn ($q) => $q->withLmsContent()
+                ->when($lapsoId, fn ($a) => $a->whereHas('pevaluacion', fn ($p) => $p->where('lapso_id', $lapsoId))))
             ->count();
+
         $this->lessonScheduled = \App\Models\app\Academy\Lms\LmsActivityPublication::query()
             ->whereNotNull('publish_at')
             ->where('status', '!=', 'PUBLISHED')
-            ->whereHas('activity', fn ($q) => $q->withLmsContent())
+            ->whereHas('activity', fn ($q) => $q->withLmsContent()
+                ->when($lapsoId, fn ($a) => $a->whereHas('pevaluacion', fn ($p) => $p->where('lapso_id', $lapsoId))))
             ->count();
 
         $this->lessonPublishedPct = $this->lessonTotal > 0 ? round(($this->lessonPublished / $this->lessonTotal) * 100, 1) : 0;
